@@ -8,5 +8,6 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 $routes->get('/login', 'Login::login');   // show login form
 $routes->post('login', 'Login::attemptLogin');
-$routes->get('/register', 'Register::register');
+$routes->get('/register', 'Register::index');
+$routes->post('/register/store', 'Register::store');
 

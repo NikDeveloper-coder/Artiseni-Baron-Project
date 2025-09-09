@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Models\UserModel;
+use App\Models\CustomerModel;
 
 class Login extends BaseController
 {
@@ -14,7 +14,7 @@ class Login extends BaseController
     public function attemptLogin()
     {
         $session = session();
-        $userModel = new UserModel();
+        $userModel = new CustomerModel();
 
         $email = $this->request->getPost('email');
         $password = $this->request->getPost('password');
@@ -24,11 +24,11 @@ class Login extends BaseController
         if ($user) {
             if (password_verify($password, $user['password'])) {
                 $session->set([
-                    'user_id' => $user['id'],
+                    'user_id' => $user['customer_id'],
                     'email'   => $user['email'],
                     'logged_in' => true
                 ]);
-                return redirect()->to('/dashboard'); // redirect after success
+                return redirect()->to('/'); // redirect after success
             } else {
                 $session->setFlashdata('error', 'Invalid password');
                 return redirect()->back();

@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Models\UserModel;
+use App\Models\CustomerModel;
 
 class Register extends BaseController
 {
@@ -13,7 +13,7 @@ class Register extends BaseController
 
     public function store()
     {
-        $userModel = new UserModel();
+        $userModel = new CustomerModel();
 
         $email = $this->request->getPost('email');
         $password = $this->request->getPost('password');

@@ -8,7 +8,7 @@ class Login extends BaseController
 {
     public function login()
     {
-        return view('login'); // your login view
+        return view('main'); // Load main page with modal
     }
 
     public function attemptLogin()
@@ -21,21 +21,23 @@ class Login extends BaseController
 
         $user = $userModel->where('email', $email)->first();
 
-        if ($user) {
-            if (password_verify($password, $user['password'])) {
-                $session->set([
-                    'user_id' => $user['customer_id'],
-                    'email'   => $user['email'],
-                    'logged_in' => true
-                ]);
-                return redirect()->to('/'); // redirect after success
-            } else {
-                $session->setFlashdata('error', 'Invalid password');
-                return redirect()->back();
-            }
+        if ($user && $password == $user['password']) {
+            $session->set([
+                'user_id'   => $user['customer_id'],
+                'email'     => $user['email'],
+                'full_name' => $user['full_name'],
+                'logged_in' => true
+            ]);
+            return redirect()->to('/'); // refresh main page
         } else {
-            $session->setFlashdata('error', 'Email not found');
+            $session->setFlashdata('error', 'Invalid email or password');
             return redirect()->back();
         }
+    }
+
+    public function logout()
+    {
+        session()->destroy();
+        return redirect()->to('/login');
     }
 }

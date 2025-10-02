@@ -6,25 +6,15 @@ use CodeIgniter\Model;
 
 class PackageModel extends Model
 {
-    protected $table            = 'packages';
-    protected $primaryKey       = 'package_id';
-
-    protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-
-    protected $allowedFields    = [
-        'package_name',
-        'description',
-        'price_per_person',
-        'image_url',
-        'admin_id',
-        'vendor_id',
-        'created_at',
-        'updated_at'
+    protected $table      = 'packages';
+    protected $primaryKey = 'package_id';
+    protected $allowedFields = [
+        'package_name', 'description', 'price_per_person', 'image_url',
+        'admin_id', 'vendor_id', 'created_at', 'updated_at','status'
     ];
 
-    protected $useTimestamps = true;
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
+    public function getByVendor($vendor_id)
+    {
+        return $this->where('vendor_id', $vendor_id)->findAll();
+    }
 }

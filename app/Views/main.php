@@ -1,261 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TravelLux</title>
+  <title>Travel Marketplace - Main Page</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50">
 
-<!-- Hero Section -->
-<section class="bg-teal-600 text-white py-20 px-4">
-  <div class="max-w-7xl mx-auto text-center">
-    <h1 class="text-5xl font-bold mb-4">Discover Your Perfect Getaway</h1>
-    <p class="text-lg mb-8 max-w-2xl mx-auto">
-      Explore our handpicked travel packages and exclusive promotions for unforgettable experiences
-    </p>
-    
-    <!-- Search Form -->
-    <div class="bg-white/20 backdrop-blur-md rounded-xl p-6 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-      <div>
-        <label class="block mb-1">📍 Destination</label>
-        <input type="text" placeholder="Where to?" class="w-full rounded-lg px-3 py-2 text-black">
-      </div>
-      <div>
-        <label class="block mb-1">📅 Check-in</label>
-        <input type="date" class="w-full rounded-lg px-3 py-2 text-black">
-      </div>
-      <div>
-        <label class="block mb-1">📅 Check-out</label>
-        <input type="date" class="w-full rounded-lg px-3 py-2 text-black">
-      </div>
-      <div>
-        <label class="block mb-1">👥 Guests</label>
-        <select class="w-full rounded-lg px-3 py-2 text-black">
-          <option value="">How many?</option>
-          <option value="1">1 Guest</option>
-          <option value="2">2 Guests</option>
-          <option value="3">3 Guests</option>
-          <option value="4">4 Guests</option>
-          <option value="5+">5+ Guests</option>
-        </select>
-      </div>
-      <div class="md:col-span-4 mt-4">
-        <button class="w-full bg-teal-700 hover:bg-teal-800 px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
-          🔍 Search Packages
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
+<body class="bg-white text-black">
 
-<!-- Special Promotions -->
-<section class="py-12 text-center">
-  <span class="inline-block bg-orange-500 text-white px-4 py-1 rounded-full mb-4">🔥 Special Promotions</span>
-  <h2 class="text-3xl font-bold mb-2">Limited Time Offers</h2>
-  <p class="text-gray-600 mb-8">Don't miss these exclusive deals on our most popular travel packages</p>
+  <!-- Header -->
+  <header class="bg-white shadow p-4 flex justify-between items-center sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-black">Travel Marketplace</h1>
+    <nav class="space-x-4">
+      <a href="/" class="text-black hover:underline">Home</a>
+      <a href="/discovery" class="text-black hover:underline">Packages</a>
+      <a href="/vendors" class="text-black hover:underline">Vendors</a>
+      <a href="/contact" class="text-black hover:underline">Contact</a>
 
-  <!-- Travel Packages Grid -->
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
-    <!-- Card 1 -->
-    <div class="bg-white rounded-xl shadow hover:shadow-lg transition duration-300 overflow-hidden">
-      <div class="relative">
-        <img src="https://source.unsplash.com/400x250/?beach" alt="Tropical Paradise" class="w-full h-48 object-cover">
-        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">25% OFF</span>
-        <span class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded-lg flex items-center text-sm">
-          ⭐ 4.9 (247)
+      <?php if (session()->get('logged_in')): ?>
+        <!-- If logged in, show name + logout -->
+        <span class="text-black font-semibold">
+          👋 <?= esc(session()->get('full_name')) ?>
         </span>
-      </div>
-      <div class="p-6 text-left">
-        <h3 class="font-bold text-lg mb-1 text-teal-600">Tropical Paradise Escape</h3>
-        <p class="text-gray-500 text-sm mb-3">📍 Maldives</p>
-        <div class="flex gap-4 text-gray-500 text-sm mb-3">
-          <span>📅 7 days / 6 nights</span>
-          <span>👥 Up to 4 people</span>
-        </div>
-        <ul class="text-gray-500 text-sm mb-4 space-y-1">
-          <li>• Overwater villa accommodation</li>
-          <li>• All-inclusive meals & drinks</li>
-          <li>• Snorkeling & diving excursions</li>
-        </ul>
-        <div class="flex justify-between items-center border-t border-gray-200 pt-4">
-          <div>
-            <span class="line-through text-gray-400 mr-2">$3299</span>
-            <span class="font-bold text-teal-600">$2499</span> per person
+        <a href="/logout" class="text-red-600 font-medium hover:underline">Logout</a>
+      <?php else: ?>
+        <!-- If not logged in, show login button -->
+        <button onclick="openModal()" class="text-black hover:underline">Login</button>
+      <?php endif; ?>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-[#99ccff] h-96 flex flex-col items-center justify-center text-center">
+    <h2 class="text-4xl font-bold mb-4">Discover Your Next Adventure</h2>
+    <p class="mb-6">Find tours, activities, and packages from trusted vendors worldwide</p>
+  </section>
+
+  <!-- Popular Categories -->
+  <section class="p-6">
+    <h3 class="text-2xl font-bold mb-4">Popular Categories</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div
+        class="bg-[#6699ff] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Island Tours</div>
+      <div
+        class="bg-[#6699ff] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Adventure</div>
+      <div
+        class="bg-[#6699ff] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Family Fun</div>
+      <div
+        class="bg-[#6699ff] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Cultural Trips</div>
+    </div>
+  </section>
+
+  <!-- Featured Packages -->
+  <section class="p-6">
+    <h3 class="text-2xl font-bold mb-4">Featured Packages</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div
+        class="bg-[#3366cc] h-48 flex items-center justify-center text-black font-semibold rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Package 1</div>
+      <div
+        class="bg-[#3366cc] h-48 flex items-center justify-center text-black font-semibold rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Package 2</div>
+      <div
+        class="bg-[#3366cc] h-48 flex items-center justify-center text-black font-semibold rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Package 3</div>
+    </div>
+  </section>
+
+  <!-- Top Vendors -->
+  <section class="p-6">
+    <h3 class="text-2xl font-bold mb-4">Top Vendors</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div
+        class="bg-[#003366] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Vendor A</div>
+      <div
+        class="bg-[#003366] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Vendor B</div>
+      <div
+        class="bg-[#003366] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Vendor C</div>
+      <div
+        class="bg-[#003366] h-32 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Vendor D</div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="p-6">
+    <h3 class="text-2xl font-bold mb-4">What Our Travelers Say</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div
+        class="bg-[#99ccff] h-24 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Review 1</div>
+      <div
+        class="bg-[#99ccff] h-24 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Review 2</div>
+      <div
+        class="bg-[#99ccff] h-24 flex items-center justify-center text-black rounded-lg shadow hover:scale-105 hover:shadow-xl transition">
+        Review 3</div>
+    </div>
+  </section>
+
+  <!-- Call To Action -->
+  <section class="p-6 text-center">
+    <h3 class="text-2xl font-bold mb-2">Ready to Book Your Trip?</h3>
+    <p class="mb-4">Explore hundreds of packages from trusted vendors</p>
+
+    <form action="/discovery">
+      <button
+        class="bg-[#003366] text-black px-6 py-2 rounded font-semibold shadow hover:scale-105 hover:shadow-xl transition">
+        Explore Packages
+      </button>
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#3366cc] text-black text-center text-sm py-6">
+    © <?= date('Y') ?> Travel Marketplace · All rights reserved
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <?php if (!session()->get('logged_in')): ?>
+    <div id="loginModal" class="fixed inset-0 hidden items-center justify-center bg-black bg-opacity-50 z-50">
+      <div class="bg-white rounded-lg w-96 p-6 shadow-lg">
+        <h2 class="text-xl font-bold mb-4">Login</h2>
+
+        <?php if (session()->getFlashdata('error')): ?>
+          <div class="mb-3 text-red-600 text-sm">
+            <?= session()->getFlashdata('error') ?>
           </div>
-          <button class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Book Now</button>
-        </div>
+        <?php endif; ?>
+
+        <form action="/login" method="post" class="space-y-4">
+          <div>
+            <label for="email" class="block text-sm font-medium">Email</label>
+            <input type="email" name="email" id="email" required class="w-full border rounded-lg p-2">
+          </div>
+          <div>
+            <label for="password" class="block text-sm font-medium">Password</label>
+            <input type="password" name="password" id="password" required class="w-full border rounded-lg p-2">
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 bg-gray-300 rounded-lg mr-2">Cancel</button>
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Login</button>
+          </div>
+        </form>
       </div>
     </div>
+  <?php endif; ?>
 
-    <!-- Card 2 -->
-    <div class="bg-white rounded-xl shadow hover:shadow-lg transition duration-300 overflow-hidden">
-      <div class="relative">
-        <img src="https://source.unsplash.com/400x250/?mountain" alt="Alpine Adventure" class="w-full h-48 object-cover">
-        <span class="absolute top-4 left-4 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Early Bird</span>
-        <span class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded-lg flex items-center text-sm">
-          ⭐ 4.8 (156)
-        </span>
-      </div>
-      <div class="p-6 text-left">
-        <h3 class="font-bold text-lg mb-1 text-teal-600">Alpine Adventure Retreat</h3>
-        <p class="text-gray-500 text-sm mb-3">📍 Swiss Alps</p>
-        <div class="flex gap-4 text-gray-500 text-sm mb-3">
-          <span>📅 5 days / 4 nights</span>
-          <span>👥 Up to 8 people</span>
-        </div>
-        <ul class="text-gray-500 text-sm mb-4 space-y-1">
-          <li>• Mountain lodge accommodation</li>
-          <li>• Guided hiking & climbing</li>
-          <li>• Scenic cable car rides</li>
-        </ul>
-        <div class="flex justify-between items-center border-t border-gray-200 pt-4">
-          <div>
-            <span class="line-through text-gray-400 mr-2">$2799</span>
-            <span class="font-bold text-teal-600">$2199</span> per person
-          </div>
-          <button class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Book Now</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="bg-white rounded-xl shadow hover:shadow-lg transition duration-300 overflow-hidden">
-      <div class="relative">
-        <img src="https://source.unsplash.com/400x250/?lake,mountains" alt="Mountain & Lake Adventure" class="w-full h-48 object-cover">
-        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">Limited Time</span>
-        <span class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded-lg flex items-center text-sm">
-          ⭐ 4.6 (134)
-        </span>
-      </div>
-      <div class="p-6 text-left">
-        <h3 class="font-bold text-lg mb-1 text-teal-600">Mountain & Lake Adventure</h3>
-        <p class="text-gray-500 text-sm mb-3">📍 Canadian Rockies</p>
-        <div class="flex gap-4 text-gray-500 text-sm mb-3">
-          <span>📅 7 days / 6 nights</span>
-          <span>👥 Up to 6 people</span>
-        </div>
-        <ul class="text-gray-500 text-sm mb-4 space-y-1">
-          <li>• Luxury mountain lodges</li>
-          <li>• Wildlife safari tours</li>
-          <li>• Canoeing & fishing</li>
-        </ul>
-        <div class="flex justify-between items-center border-t border-gray-200 pt-4">
-          <div>
-            <span class="line-through text-gray-400 mr-2">$2999</span>
-            <span class="font-bold text-teal-600">$2399</span> per person
-          </div>
-          <button class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Book Now</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="py-12 text-center">
-  <span class="inline-block bg-orange-500 text-white px-4 py-1 rounded-full mb-4">🔥 Special Promotions</span>
-  <h2 class="text-3xl font-bold mb-2">Limited Time Offers</h2>
-  <p class="text-gray-600 mb-8">Don't miss these exclusive deals on our most popular travel packages</p>
-
-  <!-- Travel Packages Grid -->
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
-    <!-- Card 1 -->
-    <div class="bg-white rounded-xl shadow hover:shadow-lg transition duration-300 overflow-hidden">
-      <div class="relative">
-        <img src="https://source.unsplash.com/400x250/?beach" alt="Tropical Paradise" class="w-full h-48 object-cover">
-        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">25% OFF</span>
-        <span class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded-lg flex items-center text-sm">
-          ⭐ 4.9 (247)
-        </span>
-      </div>
-      <div class="p-6 text-left">
-        <h3 class="font-bold text-lg mb-1 text-teal-600">Tropical Paradise Escape</h3>
-        <p class="text-gray-500 text-sm mb-3">📍 Maldives</p>
-        <div class="flex gap-4 text-gray-500 text-sm mb-3">
-          <span>📅 7 days / 6 nights</span>
-          <span>👥 Up to 4 people</span>
-        </div>
-        <ul class="text-gray-500 text-sm mb-4 space-y-1">
-          <li>• Overwater villa accommodation</li>
-          <li>• All-inclusive meals & drinks</li>
-          <li>• Snorkeling & diving excursions</li>
-        </ul>
-        <div class="flex justify-between items-center border-t border-gray-200 pt-4">
-          <div>
-            <span class="line-through text-gray-400 mr-2">$3299</span>
-            <span class="font-bold text-teal-600">$2499</span> per person
-          </div>
-          <button class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Book Now</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="bg-white rounded-xl shadow hover:shadow-lg transition duration-300 overflow-hidden">
-      <div class="relative">
-        <img src="https://source.unsplash.com/400x250/?mountain" alt="Alpine Adventure" class="w-full h-48 object-cover">
-        <span class="absolute top-4 left-4 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Early Bird</span>
-        <span class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded-lg flex items-center text-sm">
-          ⭐ 4.8 (156)
-        </span>
-      </div>
-      <div class="p-6 text-left">
-        <h3 class="font-bold text-lg mb-1 text-teal-600">Alpine Adventure Retreat</h3>
-        <p class="text-gray-500 text-sm mb-3">📍 Swiss Alps</p>
-        <div class="flex gap-4 text-gray-500 text-sm mb-3">
-          <span>📅 5 days / 4 nights</span>
-          <span>👥 Up to 8 people</span>
-        </div>
-        <ul class="text-gray-500 text-sm mb-4 space-y-1">
-          <li>• Mountain lodge accommodation</li>
-          <li>• Guided hiking & climbing</li>
-          <li>• Scenic cable car rides</li>
-        </ul>
-        <div class="flex justify-between items-center border-t border-gray-200 pt-4">
-          <div>
-            <span class="line-through text-gray-400 mr-2">$2799</span>
-            <span class="font-bold text-teal-600">$2199</span> per person
-          </div>
-          <button class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Book Now</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="bg-white rounded-xl shadow hover:shadow-lg transition duration-300 overflow-hidden">
-      <div class="relative">
-        <img src="https://source.unsplash.com/400x250/?lake,mountains" alt="Mountain & Lake Adventure" class="w-full h-48 object-cover">
-        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">Limited Time</span>
-        <span class="absolute top-4 right-4 bg-white/90 px-2 py-1 rounded-lg flex items-center text-sm">
-          ⭐ 4.6 (134)
-        </span>
-      </div>
-      <div class="p-6 text-left">
-        <h3 class="font-bold text-lg mb-1 text-teal-600">Mountain & Lake Adventure</h3>
-        <p class="text-gray-500 text-sm mb-3">📍 Canadian Rockies</p>
-        <div class="flex gap-4 text-gray-500 text-sm mb-3">
-          <span>📅 7 days / 6 nights</span>
-          <span>👥 Up to 6 people</span>
-        </div>
-        <ul class="text-gray-500 text-sm mb-4 space-y-1">
-          <li>• Luxury mountain lodges</li>
-          <li>• Wildlife safari tours</li>
-          <li>• Canoeing & fishing</li>
-        </ul>
-        <div class="flex justify-between items-center border-t border-gray-200 pt-4">
-          <div>
-            <span class="line-through text-gray-400 mr-2">$2999</span>
-            <span class="font-bold text-teal-600">$2399</span> per person
-          </div>
-          <button class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Book Now</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
+  <!-- JS -->
+  <script>
+    function openModal() {
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('loginModal').classList.add('flex');
+    }
+    function closeModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+  </script>
 
 </body>
+
 </html>

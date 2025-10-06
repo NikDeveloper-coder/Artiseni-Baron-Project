@@ -8,4 +8,11 @@ class Home extends BaseController
     {
         return view('main');
     }
+
+    public function packageBooking(): string
+    {
+
+        return view('Discovery/packageBooking');
+
+    }
 }

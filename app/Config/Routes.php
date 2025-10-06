@@ -53,16 +53,17 @@ $routes->get('/admin/report', 'ReportController::packageReport');
 
 
 
-$routes->get('/discovery', 'Discovery::index');
-$routes->get('/packages/(:num)', 'Discovery::details/$1');
-
-$routes->group('booking', ['namespace' => 'App\Controllers'], function($routes) {
-    // Handle booking form submission
-    $routes->post('store/(:num)', 'BookingController::store/$1');
-
-    // (Optional) If you want direct access to confirmation page by booking_id
-    $routes->get('confirmation/(:num)', 'BookingController::confirmation/$1');
+$routes->get('packageBooking', 'Home::packageBooking');
+$routes->group('booking', function($routes) {
+    $routes->post('save', 'BookingControllerV1::save');       // Save + create Bill
+    $routes->post('callback', 'BookingControllerV1::callback'); // Billplz callback
+    $routes->get('thankyou/(:num)', 'BookingControllerV1::thankyou/$1'); // Thank you page
 });
+
+$routes->get('/mailtest', 'MailTest::index');
+
+
+
 
 
 

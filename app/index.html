@@ -1,11 +1,165 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>403 Forbidden</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; }
+    html { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen bg-gradient-to-b from-sky-50 to-white dark:from-gray-900 dark:to-gray-950 text-gray-800 dark:text-gray-100">
+  <!-- Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/60 dark:bg-gray-900/60 border-b border-slate-200/60 dark:border-gray-800">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-sky-500 text-white font-bold">BK</span>
+        <span>BookIt</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600 dark:text-slate-300">
+        <a class="hover:text-slate-900 dark:hover:text-white" href="#how">How it works</a>
+        <a class="hover:text-slate-900 dark:hover:text-white" href="#packages">Packages</a>
+        <a class="hover:text-slate-900 dark:hover:text-white" href="#faq">FAQ</a>
+      </nav>
+      <button class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-slate-200 dark:border-gray-800">☰</button>
+    </div>
+  </header>
 
-<p>Directory access is forbidden.</p>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950 px-3 py-1 text-xs text-sky-700 dark:text-sky-300"> ✨ Easy • Fast • All-in-one</div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">Plan & book your next adventure in minutes</h1>
+        <p class="text-slate-600 dark:text-slate-300 max-w-prose">Pick your dates, choose a package, add extras, and you're done. No fuss—just good trips.</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-600 dark:text-slate-300">
+          <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-500"></span> Best-price guarantee</li>
+          <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-500"></span> Instant confirmation</li>
+          <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-500"></span> 24/7 support</li>
+        </ul>
+      </div>
 
+      <!-- Booking Card -->   
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <h3 class="text-2xl font-bold mb-8">How it works</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="rounded-3xl p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 shadow-sm">
+        <div class="text-3xl font-extrabold">1</div>
+        <p class="mt-2 font-semibold">Choose destination</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Browse places and pick a package that fits your style.</p>
+      </div>
+      <div class="rounded-3xl p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 shadow-sm">
+        <div class="text-3xl font-extrabold">2</div>
+        <p class="mt-2 font-semibold">Set dates & guests</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Pick check-in/out and number of travelers.</p>
+      </div>
+      <div class="rounded-3xl p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 shadow-sm">
+        <div class="text-3xl font-extrabold">3</div>
+        <p class="mt-2 font-semibold">Add extras</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Transfers, meals, tours, and more—optional.</p>
+      </div>
+      <div class="rounded-3xl p-6 bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 shadow-sm">
+        <div class="text-3xl font-extrabold">4</div>
+        <p class="mt-2 font-semibold">Confirm & enjoy</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Instant confirmation sent to your email.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex items-end justify-between mb-6">
+      <h3 class="text-2xl font-bold">Popular packages</h3>
+      <a href="#" class="text-sm text-sky-600 dark:text-sky-400 hover:underline">See all</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card -->
+      <article class="group rounded-3xl overflow-hidden border border-slate-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+        <div class="h-44 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1547825407-2d060104b8b9?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold">Island Hopping</h4>
+            <span class="rounded-full bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 text-xs px-2 py-1">Best Seller</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Half-day boat tour with snorkeling stops.</p>
+          <div class="flex items-center justify-between pt-2">
+            <div class="text-lg font-bold">RM 199 <span class="text-sm font-normal text-slate-500">/ pax</span></div>
+            <button class="rounded-xl border border-slate-200 dark:border-gray-700 px-3 py-2 text-sm hover:bg-slate-50 dark:hover:bg-gray-800">Select</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="group rounded-3xl overflow-hidden border border-slate-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+        <div class="h-44 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold">Mangrove Cruise</h4>
+            <span class="rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 text-xs px-2 py-1">Nature</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Guided tour through serene mangrove forests.</p>
+          <div class="flex items-center justify-between pt-2">
+            <div class="text-lg font-bold">RM 149 <span class="text-sm font-normal text-slate-500">/ pax</span></div>
+            <button class="rounded-xl border border-slate-200 dark:border-gray-700 px-3 py-2 text-sm hover:bg-slate-50 dark:hover:bg-gray-800">Select</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="group rounded-3xl overflow-hidden border border-slate-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+        <div class="h-44 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold">Sunset Dinner</h4>
+            <span class="rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 text-xs px-2 py-1">Romantic</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Seaside dining with live music and views.</p>
+          <div class="flex items-center justify-between pt-2">
+            <div class="text-lg font-bold">RM 299 <span class="text-sm font-normal text-slate-500">/ couple</span></div>
+            <button class="rounded-xl border border-slate-200 dark:border-gray-700 px-3 py-2 text-sm hover:bg-slate-50 dark:hover:bg-gray-800">Select</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <h3 class="text-2xl font-bold mb-6">Frequently asked questions</h3>
+    <div class="divide-y divide-slate-200 dark:divide-gray-800 rounded-3xl border border-slate-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+      <details class="p-6">
+        <summary class="cursor-pointer font-semibold">Can I change my dates later?</summary>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Yes, most bookings allow free date changes up to 48 hours before check-in.</p>
+      </details>
+      <details class="p-6">
+        <summary class="cursor-pointer font-semibold">Do you offer group discounts?</summary>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Groups of 8+ can get special rates. Contact support after selecting your package.</p>
+      </details>
+      <details class="p-6">
+        <summary class="cursor-pointer font-semibold">Is payment secure?</summary>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">We use industry-standard encryption and trusted payment partners.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-slate-200 dark:border-gray-800">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid md:grid-cols-2 gap-6 items-center">
+      <p class="text-sm text-slate-500">© 2025 BookIt. All rights reserved.</p>
+      <div class="flex md:justify-end gap-4 text-sm">
+        <a href="#" class="hover:underline">Terms</a>
+        <a href="#" class="hover:underline">Privacy</a>
+        <a href="#" class="hover:underline">Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

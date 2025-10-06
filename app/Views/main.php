@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mangrove Tour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+ 
+
+
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header 
+  <header class="bg-white shadow p-4 flex justify-between items-center sticky top-0 z-50" data-aos="fade-down">
+    <h1 class="text-2xl font-bold">Mangrove Tour</h1>
+    <nav class="space-x-4">
+      <a href="<?= base_url('/') ?>" class="text-black  hover:underline">Home</a>
+      <a href="<?= base_url('vendors') ?>" class="text-black  hover:underline">Vendor</a>
+      <a href="#footer" class="text-black  hover:underline">Contact</a>
+    </nav>
+    <button class="px-3 py-1 bg-blue-900 text-white rounded hover:bg-blue-300 hover:text-black">Login</button>
+  </header>
+  -->
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+    <!-- Background Image with Zoom Animation -->
+    <div class="absolute inset-0">
+      <img src="/assets/images/banner BG.jpg" alt="Hero Background" 
+          class="w-full h-full object-cover animate-zoom-in">
+    </div>
+
+    <!-- Dark Overlay -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+    <!-- Content Box -->
+    <div class="relative max-w-2xl border border-blue-800 p-10 bg-black bg-opacity-30" data-aos="fade-down">
+      
+      <!-- Small Line -->
+      <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
+
+      <!-- Title -->
+      <h1 class="text-5xl font-bold text-white mb-4">
+        The <span class="text-blue-400">Mangrove</span> Tour
+      </h1>
+
+      <!-- Description -->
+      <p class="text-white mb-6">
+        Set sail into the Kilim Geoforest Park, a UNESCO Network of Global Geoparks and the first of its kind in Southeast Asia. 
+        This is your gateway to ancient geological heritage, an abundance of natural wonders, and a vibrant community in Kilim Village. 
+        With 100 square kilometers of nature reserve and breathtaking landscapes, our Mangrove Tour promises an unforgettable journey.
+      </p>
+    </div>
+  </section>
+
+
+
+  <!-- -->
+  <!-- About Us -->
+   <section class="p-6 bg-cover text-center h-[500px]" style="background-image: url('/assets/images/bg-about.jpg');">
+    <h3 class="text-2xl font-bold mb-4 text-white" data-aos="fade-up">Why Choose Us</h3>
+  
+  <div class="flex flex-wrap justify-center gap-6 p-6">
+    <!-- Boat -->
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in">
+      <img src="/assets/images/boat_icon.png" class="w-12 h-12 mb-3">
+      <h3 class="font-bold text-lg mb-1">Private or Shared adventures</h3>
+      <p class=" text-sm">Tailor your experience with friends and family on a private boat, or join fellow travelers on shared tours.</p>
+    </div>
+
+    <!-- Guides -->
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="150">
+      <img src="/assets/images/people.png" class="w-12 h-12 mb-3">
+      <h3 class="font-bold text-lg mb-1">Local Expertise</h3>
+      <p class=" text-sm">With years of experience, we’ve perfected the art of safe and efficient Mangrove Tours in Langkawi.</p>
+    </div>
+
+    <!-- History -->
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="300">
+      <img src="/assets/images/leaf.png" class="w-12 h-12 mb-3">
+      <h3 class="font-bold text-lg mb-1">Trustworthy and Reliable</h3>
+      <p class=" text-sm">Our monthly bookings speak volumes about our reputation as one of the most trusted companies for Mangrove Tours in Langkawi.</p>
+    </div>
+
+    <!-- Booking -->
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="450">
+      <img src="/assets/images/booking.png" class="w-12 h-12 mb-3">
+      <h3 class="font-bold text-lg mb-1">Super Fast Booking</h3>
+      <p class=" text-sm">Planning your next adventure has never been easier! With our super fast booking system, you can reserve your spot in just a few clicks—no waiting, no hassle.</p>
+    </div>
+  </div>
+
+   </section>
+
+    <section class="p-6 flex justify-center bg-gray-900" >
+      <div class="relative rounded-lg overflow-hidden shadow-lg max-w-sm mr-5" data-aos="fade-down" data-aos-delay="150">
+        <img src="<?= base_url('assets/images/1.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square animate-zoom-in">
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        
+        <!-- Text + Button -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+          <h2 class="font-bold text-lg">Mangrove Tour</h2>
+          <p class="text-sm">by Vendor A</p>
+          <a href="<?= site_url('packageBooking') ?>" 
+            class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
+            Book Now
+          </a>
+        </div>
+      </div>
+      <div class="relative rounded-lg overflow-hidden shadow-lg max-w-sm mr-5" data-aos="fade-down" data-aos-delay="300">
+        <img src="<?= base_url('assets/images/3.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square animate-zoom-in">
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        
+        <!-- Text + Button -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+          <h2 class="font-bold text-lg">Mangrove Tour</h2>
+          <p class="text-sm">by Vendor A</p>
+          <a href="<?= site_url('packageBooking') ?>" 
+            class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
+            Book Now
+          </a>
+        </div>
+      </div>
+      <div class="relative rounded-lg overflow-hidden shadow-lg max-w-sm mr-5" data-aos="fade-down" data-aos-delay="450">
+        <img src="<?= base_url('assets/images/8.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square animate-zoom-in">
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        
+        <!-- Text + Button -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+          <h2 class="font-bold text-lg">Mangrove Tour</h2>
+          <p class="text-sm">by Vendor A</p>
+          <a href="<?= site_url('packageBooking') ?>" 
+            class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
+            Book Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+      
+
+  <!-- Carousel -->
+  <section class="py-10 bg-blue-300" data-aos="fade-up">
+  <div class="container mx-auto px-4">
+    <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-lg shadow-lg">
+      
+      <!-- Slides -->
+      <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/1.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 1">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/2.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 2">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/3.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 3">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/4.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 4">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/5.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 5">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/6.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 6">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/7.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 7">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/8.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 8">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/9.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 9">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/10.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 10">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/11.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 11">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/12.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 12">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/13.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+      </div>
+
+      <!-- Indicators -->
+      <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3">
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(0)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(1)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(2)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(3)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(4)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(5)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(6)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(7)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(8)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(9)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(10)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(11)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(12)"></button>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+  <!-- Testimonials 
+  <section class="p-6 bg-white text-center" data-aos="fade-up">
+    <h3 class="text-2xl font-bold mb-4">What Our Travelers Say</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 1</div>
+      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 2</div>
+      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 3</div>
+    </div>
+    
+  </section>
+  -->
+
+  <!-- Call To Action 
+  <section class="p-6 text-center bg-blue-400 text-white" data-aos="fade-up">
+    <h3 class="text-2xl font-bold mb-2 text-black">Ready to Book Your Trip?</h3>
+    <p class="mb-4 text-black">Explore hundreds of packages from trusted vendors</p>
+    <button class="bg-white text-black px-6 py-2 rounded hover:bg-blue-900 hover:text-white">Explore Packages</button>
+  </section>
+  -->
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-gray-900 text-white text-center text-sm py-6" data-aos="fade-down">
+    <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+        <div class="md:flex md:justify-between">
+          <div class="mb-6 md:mb-0">
+              <a href="#" class="flex items-center">
+                  <img src="" class="h-8 me-3" alt="Logo" />
+                  <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">Mangrove Tour</span>
+              </a>
+          </div>
+          <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+              
+              <div>
+                  <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
+                  <ul class="text-gray-300 dark:text-gray-400 font-medium">
+                      <li class="mb-4">
+                          <a href="#" class="hover:underline hover:text-white">Facebook</a>
+                      </li>
+                      <li>
+                          <a href="#" class="hover:underline hover:text-white">Instagram</a>
+                      </li>
+                  </ul>
+              </div>
+              <div>
+                  <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Contact</h2>
+                  <ul class="text-gray-300 dark:text-gray-400 font-medium">
+                      <li class="mb-4">
+                          <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
+                      </li>
+                      <li>
+                          <a href="#" class="hover:underline hover:text-white">Gmail</a>
+                      </li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+      <hr class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
+      <div class="sm:flex sm:items-center sm:justify-between">
+          <span class="text-sm text-gray-300 sm:text-center dark:text-gray-400">© 2025 Politeknik Kuala Terengganu</span>
+          <div class="flex mt-4 sm:justify-center sm:mt-0">
+              <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 8 19">
+                        <path fill-rule="evenodd" d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z" clip-rule="evenodd"/>
+                    </svg>
+                  <span class="sr-only">Facebook page</span>
+              </a>
+              
+              <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white ms-5">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 17">
+                    <path fill-rule="evenodd" d="M20 1.892a8.178 8.178 0 0 1-2.355.635 4.074 4.074 0 0 0 1.8-2.235 8.344 8.344 0 0 1-2.605.98A4.13 4.13 0 0 0 13.85 0a4.068 4.068 0 0 0-4.1 4.038 4 4 0 0 0 .105.919A11.705 11.705 0 0 1 1.4.734a4.006 4.006 0 0 0 1.268 5.392 4.165 4.165 0 0 1-1.859-.5v.05A4.057 4.057 0 0 0 4.1 9.635a4.19 4.19 0 0 1-1.856.07 4.108 4.108 0 0 0 3.831 2.807A8.36 8.36 0 0 1 0 14.184 11.732 11.732 0 0 0 6.291 16 11.502 11.502 0 0 0 17.964 4.5c0-.177 0-.35-.012-.523A8.143 8.143 0 0 0 20 1.892Z" clip-rule="evenodd"/>
+                </svg>
+                  <span class="sr-only">Twitter page</span>
+              </a>
+              
+          </div>
+      </div>
+    </div>
+    
+  </footer>
+  
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="<?= base_url('assets/js/script.js') ?>"></script>
+</body>
+</html>

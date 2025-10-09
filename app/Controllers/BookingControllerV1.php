@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Models\BookingModels;
 use CodeIgniter\API\ResponseTrait;
-use Config\Billplz;
+use Config\BillPlz;
 
 class BookingControllerV1 extends BaseController
 {
@@ -14,7 +14,7 @@ class BookingControllerV1 extends BaseController
 
     public function __construct()
     {
-        $this->billplz = new Billplz();
+        $this->billplz = new BillPlz();
     }
 
     public function save()
@@ -41,7 +41,7 @@ class BookingControllerV1 extends BaseController
         $collectionId = $this->billplz->collections['packageA']['collection_id'];
 
         // Step 3: Billplz URL
-        $url = "https://www.billplz-sandbox.com/api/v3/bills";
+        $url = "https://www.billplz.com/api/v3/bills";
 
         // Step 4: Create Billplz Bill
         $ch = curl_init();
@@ -126,7 +126,7 @@ class BookingControllerV1 extends BaseController
         $apiKey = $this->billplz->collections['packageA']['api_key'];
         $billId = $booking['bill_id'];
 
-        $url = "https://www.billplz-sandbox.com/api/v3/bills/{$billId}";
+        $url = "https://www.billplz.com/api/v3/bills/{$billId}";
 
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);

@@ -12,10 +12,7 @@
     <aside class="w-64 bg-gray-900 text-white min-h-screen p-4 space-y-4">
         <h2 class="text-2xl font-bold mb-6">Admin Panel</h2>
         <nav class="space-y-2"> <a href="<?= site_url('/admin/dashboard') ?>"
-                class="block p-2 rounded hover:bg-gray-700">Dashboard</a> <a href="<?= site_url('/admin/vendors') ?>"
-                class="block p-2 rounded hover:bg-gray-700">Manage Vendors</a> <a
-                href="<?= site_url('/admin/packages') ?>" class="block p-2 rounded hover:bg-gray-700">Manage
-                Packages</a> </nav>
+                class="block p-2 rounded hover:bg-gray-700">Dashboard</a> </nav>
     </aside> <!-- Main Content -->
     <main class="flex-1 p-6">
         <h1 class="text-3xl font-bold mb-6"><?= $title ?? 'Dashboard' ?></h1> <!-- Flash message -->

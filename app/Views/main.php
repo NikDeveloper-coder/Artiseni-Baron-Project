@@ -40,14 +40,14 @@
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
 
     <!-- Content Box -->
-    <div class="relative max-w-2xl border border-blue-800 p-10 bg-black bg-opacity-30" data-aos="fade-down">
+    <div class="relative max-w-2xl border border-blue-800 p-10" data-aos="fade-down" style="background: #002DFF">
       
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
       <!-- Title -->
       <h1 class="text-5xl font-bold text-white mb-4">
-        The <span class="text-blue-400">Mangrove</span> Tour
+        The <span class="" style="color: #1F2937">Mangrove</span> Tour
       </h1>
 
       <!-- Description -->
@@ -63,34 +63,34 @@
 
   <!-- -->
   <!-- About Us -->
-   <section class="p-6 bg-cover text-center h-[500px]" style="background-image: url('/assets/images/bg-about.jpg');">
-    <h3 class="text-2xl font-bold mb-4 text-white" data-aos="fade-up">Why Choose Us</h3>
+   <section class="p-6 bg-cover text-center h-[500px]" style="">
+    <h3 class="text-2xl font-bold mb-4 text-white" data-aos="fade-up" style="color: #1F2937">Why Choose Us</h3>
   
   <div class="flex flex-wrap justify-center gap-6 p-6">
     <!-- Boat -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in">
-      <img src="/assets/images/boat_icon.png" class="w-12 h-12 mb-3">
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" style="background: #002DFF">
+      <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
       <h3 class="font-bold text-lg mb-1">Private or Shared adventures</h3>
       <p class=" text-sm">Tailor your experience with friends and family on a private boat, or join fellow travelers on shared tours.</p>
     </div>
 
     <!-- Guides -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="150">
-      <img src="/assets/images/people.png" class="w-12 h-12 mb-3">
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="150" style="background: #002DFF">
+      <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
       <h3 class="font-bold text-lg mb-1">Local Expertise</h3>
       <p class=" text-sm">With years of experience, we’ve perfected the art of safe and efficient Mangrove Tours in Langkawi.</p>
     </div>
 
     <!-- History -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="300">
-      <img src="/assets/images/leaf.png" class="w-12 h-12 mb-3">
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="300" style="background: #002DFF">
+      <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
       <h3 class="font-bold text-lg mb-1">Trustworthy and Reliable</h3>
       <p class=" text-sm">Our monthly bookings speak volumes about our reputation as one of the most trusted companies for Mangrove Tours in Langkawi.</p>
     </div>
 
     <!-- Booking -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="450">
-      <img src="/assets/images/booking.png" class="w-12 h-12 mb-3">
+    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="450" style="background: #002DFF">
+      <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
       <h3 class="font-bold text-lg mb-1">Super Fast Booking</h3>
       <p class=" text-sm">Planning your next adventure has never been easier! With our super fast booking system, you can reserve your spot in just a few clicks—no waiting, no hassle.</p>
     </div>

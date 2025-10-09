@@ -19,17 +19,17 @@
 <body class="bg-gray-100 text-gray-800">
 
     <!--Package section-->
-    <section class="py-10 bg-blue-300" data-aos="fade-up">
+    <section class="py-10  data-aos=" fade-up" style="box-shadow: 10px 10px 5px lightblue;">
         <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
             <!-- Left Section: Options -->
-            <div class="lg:col-span-2  rounded-xl shadow p-6 bg-gray-100">
+            <div class="lg:col-span-2  rounded-xl shadow p-6 bg-gray-100" style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
                 <h2 class="text-xl font-bold mb-4">Package options</h2>
 
                 <!-- Button check -->
                 <button id="checkAvailability"
                     class="mt-2 bg-blue-400 hover:bg-blue-900 hover:text-white text-black px-4 py-2 rounded font-bold"
-                    data-aos="zoom-in">
+                    data-aos="zoom-in" style="background: #002DFF">
                     Check Tour Date
                 </button>
 
@@ -44,9 +44,9 @@
                 <!-- Package Type -->
                 <div class="mt-6" data-aos="zoom-in">
                     <h3 class="font-semibold mb-2">Package type</h3>
-                    <div id="packageOptions" class="grid sm:grid-cols-2 gap-3">
+                    <div id="packageOptions" class="grid sm:grid-cols-2 gap-3" >
                         <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="120"
-                            data-package="sharing-6hr">
+                            data-package="sharing-6hr" >
                             6 Hour Sharing Boat Basis for Mangrove Tour <br>
                             <span class="text-xs text-gray-500">(Meet Up at Jetty at 8:30AM)</span>
                         </button>
@@ -107,7 +107,8 @@
                     <p class="text-lg font-bold">RM <span id="totalPrice">0.00</span></p>
                     <div class="flex gap-3">
                         <button id="openBookingPopup"
-                            class="bg-blue-400 text-black px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white">Book
+                            class="bg-blue-400 text-black px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
+                            style="background: #002DFF">Book
                             now</button>
                     </div>
                 </div>
@@ -151,7 +152,8 @@
                         <input type="hidden" id="childrenInput" name="children">
                         <input type="hidden" id="totalInput" name="total">
 
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full">
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full"
+                            style="background: #002DFF">
                             Confirm Booking
                         </button>
                     </form>
@@ -160,7 +162,7 @@
             </div>
 
             <!-- Right Section: Details -->
-            <div class="bg-gray-100 rounded-xl shadow p-6" data-aos="zoom-in">
+            <div class="bg-gray-100 rounded-xl shadow p-6" data-aos="zoom-in" style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
                 <details id="itineraryDetails" class="mb-3">
                     <summary class="cursor-pointer text-lg font-semibold">Itinerary</summary>
                     <ul id="itineraryList" class="text-base text-gray-700 mt-2"></ul>

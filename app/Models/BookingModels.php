@@ -19,7 +19,8 @@ class BookingModels extends Model
         'total',
         'status',
         'bill_id',
-        'bill_url'
+        'bill_url',
+        'email_sent',
     ];
 
 }

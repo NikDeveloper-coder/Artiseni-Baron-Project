@@ -64,7 +64,8 @@ $routes->group('booking', function($routes) {
     $routes->get('thankyou/(:num)', 'BookingControllerV1::thankyou/$1'); // Thank you page
 });
 
-$routes->get('/mailtest', 'MailTest::index');
+$routes->get('test-email', 'Testmail::index');
+
 
 
 

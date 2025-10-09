@@ -5,7 +5,7 @@ use CodeIgniter\Config\BaseConfig;
 class Billplz extends BaseConfig
 {
     // Sandbox or Production
-    public string $environment = 'production'; // 'production' when live
+    public string $environment = 'sandbox'; // 'production' when live
 
     // Default API Key (optional)
     public string $apiKey = 'your-default-api-key';
@@ -13,19 +13,19 @@ class Billplz extends BaseConfig
     // Collections - you can add multiple
     public array $collections = [
         'packageA' => [
-            'api_key'       => 'ac37dbac-f4c3-469d-8fdd-13027712b2fd',
-            'collection_id' => 'fynxvtwk',
+            'api_key'       => '2b92a4d9-0d6a-488e-a6db-5260d3cf6ad2',
+            'collection_id' => 'bs7xor6t',
         ],
         'packageB' => [
-            'api_key'       => 'ac37dbac-f4c3-469d-8fdd-13027712b2fd',
+            'api_key'       => '2b92a4d9-0d6a-488e-a6db-5260d3cf6ad2',
             'collection_id' => '1d3ek5jh',
         ],
         'packageC' => [
-            'api_key'       => 'ac37dbac-f4c3-469d-8fdd-13027712b2fd',
+            'api_key'       => '2b92a4d9-0d6a-488e-a6db-5260d3cf6ad2',
             'collection_id' => 'yr_nt0dg',
         ],
         'packageD' => [
-            'api_key'       => 'ac37dbac-f4c3-469d-8fdd-13027712b2fd',
+            'api_key'       => '2b92a4d9-0d6a-488e-a6db-5260d3cf6ad2',
             'collection_id' => 'oh9cjrsf',
         ],
     ];

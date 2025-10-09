@@ -45,7 +45,7 @@
                 <div class="mt-6" data-aos="zoom-in">
                     <h3 class="font-semibold mb-2">Package type</h3>
                     <div id="packageOptions" class="grid sm:grid-cols-2 gap-3" >
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="0.01"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
                             data-package="sharing-6hr" >
                             6 Hour Sharing Boat Basis for Mangrove Tour <br>
                             <span class="text-xs text-gray-500">(Meet Up at Jetty at 8:30AM)</span>

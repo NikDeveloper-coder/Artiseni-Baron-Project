@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Models\VendorModel;
 use App\Models\PackageModel;
-use App\Models\BookingModel;
+use App\Models\BookingModels;
 
 class AdminController extends BaseController
 {
@@ -13,46 +13,38 @@ class AdminController extends BaseController
     {
         $vendorModel = new VendorModel();
         $packageModel = new PackageModel();
-        $bookingModel = new BookingModel();
+        $bookingModel = new \App\Models\BookingModels(); // use bookingsv1
 
-        // GET parameters
-        $filter = $this->request->getGet('filter');     // all | month | custom
-        $start_date = $this->request->getGet('start_date'); // custom filter
-        $end_date = $this->request->getGet('end_date');   // custom filter
-        $sortCol = $this->request->getGet('sortCol') ?? 'earnings'; // sort by earnings/bookings
-        $sortDir = $this->request->getGet('sortDir') ?? 'asc';      // asc/desc
+        $filter = $this->request->getGet('filter');
+        $start_date = $this->request->getGet('start_date');
+        $end_date = $this->request->getGet('end_date');
+        $sortCol = $this->request->getGet('sortCol') ?? 'earnings';
+        $sortDir = $this->request->getGet('sortDir') ?? 'asc';
 
-        // Earnings + Booking count query
         $builder = $bookingModel
             ->select('
-        bookings.package_id,
-        packages.package_name,
-        COUNT(bookings.booking_id) as total_bookings,
-        SUM(bookings.number_of_people * packages.price_per_person) as earnings,
-        MIN(DATE(bookings.created_at)) as start_date,
-        MAX(DATE(bookings.created_at)) as end_date
-    ')
-            ->join('packages', 'packages.package_id = bookings.package_id')
-            ->groupBy('bookings.package_id, packages.package_name');
+            package,
+            COUNT(id) as total_bookings,
+            SUM(total) as earnings,
+            MIN(DATE(created_at)) as start_date,
+            MAX(DATE(created_at)) as end_date
+        ')
+            ->groupBy('package');
 
-
-        // Filters
         if ($filter === 'month') {
-            $builder->where('MONTH(bookings.created_at)', date('m'))
-                ->where('YEAR(bookings.created_at)', date('Y'));
+            $builder->where('MONTH(created_at)', date('m'))
+                ->where('YEAR(created_at)', date('Y'));
         } elseif ($filter === 'custom' && $start_date && $end_date) {
-            $builder->where('DATE(bookings.created_at) >=', $start_date)
-                ->where('DATE(bookings.created_at) <=', $end_date);
+            $builder->where('DATE(created_at) >=', $start_date)
+                ->where('DATE(created_at) <=', $end_date);
         }
 
-        // Sorting
         if (in_array($sortCol, ['earnings', 'total_bookings']) && in_array($sortDir, ['asc', 'desc'])) {
             $builder->orderBy($sortCol, strtoupper($sortDir));
         }
 
         $earningsData = $builder->findAll();
 
-        // Dashboard counters
         $data = [
             'totalVendors' => $vendorModel->countAllResults(),
             'totalPackages' => $packageModel->countAllResults(),
@@ -68,6 +60,7 @@ class AdminController extends BaseController
 
         return view('admin/dashboard_home', $data);
     }
+
 
     // Vendors page
     public function vendors()

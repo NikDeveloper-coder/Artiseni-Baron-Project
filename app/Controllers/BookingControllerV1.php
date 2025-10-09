@@ -5,154 +5,177 @@ namespace App\Controllers;
 use App\Models\BookingModels;
 use CodeIgniter\API\ResponseTrait;
 use Config\BillPlz;
+use App\Services\EmailService;
 
 class BookingControllerV1 extends BaseController
 {
     use ResponseTrait;
 
     protected $billplz;
+    protected $emailService;
 
     public function __construct()
     {
         $this->billplz = new BillPlz();
+        $this->emailService = new EmailService();
     }
 
+    // ✅ Create booking and generate Billplz link
     public function save()
     {
         $json = $this->request->getJSON(true);
         $bookingModel = new BookingModels();
 
-        // Step 1: Insert booking
-        $bookingId = $bookingModel->insert([
-            'name' => $json['name'] ?? null,
-            'email' => $json['email'] ?? null,
-            'phone' => $json['phone'] ?? null,
-            'package' => $json['package'] ?? null,
-            'date' => $json['date'] ?? null,
-            'time' => $json['time'] ?? null,
-            'adults' => $json['adults'] ?? 0,
-            'children' => $json['children'] ?? 0,
-            'total' => $json['total'] ?? 0,
-            'status' => 'pending'
-        ], true);
-
-        // Step 2: Use the single package config
-        $apiKey = $this->billplz->collections['packageA']['api_key'];
-        $collectionId = $this->billplz->collections['packageA']['collection_id'];
-
-        // Step 3: Billplz URL
-        $url = "https://www.billplz.com/api/v3/bills";
-
-        // Step 4: Create Billplz Bill
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_USERPWD, $apiKey . ":");
-        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
-            'collection_id' => $collectionId,
-            'email' => $json['email'],
-            'name' => $json['name'],
-            'amount' => intval($json['total'] * 100), // RM → sen
-            'callback_url' => base_url('booking/callback'),
-            'redirect_url' => base_url('booking/thankyou/' . $bookingId),
-            'description' => 'Mangrove Tour Booking'
-        ]));
-
-        $result = curl_exec($ch);
-
-        // ✅ Catch curl errors
-        if (curl_errno($ch)) {
-            return $this->response->setJSON([
-                'success' => false,
-                'error' => curl_error($ch)
-            ]);
+        if (empty($json)) {
+            return $this->fail('Invalid booking data');
         }
 
+        $bookingId = $bookingModel->insert([
+            'name'     => $json['name'] ?? null,
+            'email'    => $json['email'] ?? null,
+            'phone'    => $json['phone'] ?? null,
+            'package'  => $json['package'] ?? null,
+            'date'     => $json['date'] ?? null,
+            'time'     => $json['time'] ?? null,
+            'adults'   => $json['adults'] ?? 0,
+            'children' => $json['children'] ?? 0,
+            'total'    => $json['total'] ?? 0,
+            'status'   => 'pending',
+            'email_sent' => 0, // track if emails are sent
+        ], true);
+
+        if (!$bookingId) {
+            return $this->fail('Failed to create booking record.');
+        }
+
+        $packageKey   = 'packageA';
+        $apiKey       = $this->billplz->collections[$packageKey]['api_key'];
+        $collectionId = $this->billplz->collections[$packageKey]['collection_id'];
+        $url          = "https://www.billplz-sandbox.com/api/v3/bills";
+
+        $payload = [
+            'collection_id' => $collectionId,
+            'email'         => $json['email'],
+            'name'          => $json['name'],
+            'amount'        => intval($json['total'] * 100),
+            'callback_url'  => base_url('booking/callback'),
+            'redirect_url'  => base_url('booking/thankyou/' . $bookingId),
+            'description'   => 'Mangrove Tour Booking',
+        ];
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_USERPWD        => $apiKey . ":",
+            CURLOPT_POSTFIELDS     => http_build_query($payload),
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
+        ]);
+
+        $result = curl_exec($ch);
+        if (curl_errno($ch)) {
+            return $this->fail('Billplz Error: ' . curl_error($ch));
+        }
         curl_close($ch);
 
         $bill = json_decode($result, true);
 
-        // ✅ Debug response if Billplz didn’t return an id
         if (empty($bill['id'])) {
-            return $this->response->setJSON([
-                'success' => false,
-                'billplz_response' => $bill
+            return $this->respond([
+                'success'  => false,
+                'message'  => 'Failed to create Billplz bill.',
+                'response' => $bill,
             ]);
         }
 
-        // Step 5: Save Billplz ID
         $bookingModel->update($bookingId, [
-            'bill_id' => $bill['id'],
-            'bill_url' => $bill['url']
+            'bill_id'  => $bill['id'],
+            'bill_url' => $bill['url'],
         ]);
 
-        return $this->response->setJSON([
-            'success' => true,
-            'redirect_url' => $bill['url']
+        return $this->respond([
+            'success'      => true,
+            'redirect_url' => $bill['url'],
         ]);
     }
 
+    // ✅ Billplz callback after payment
     public function callback()
-{
-    $bookingModel = new \App\Models\BookingModels();
+    {
+        $bookingModel = new BookingModels();
+        $billId = $this->request->getPost('id');
+        $paid   = $this->request->getPost('paid');
+        $status = ($paid === "true") ? "paid" : "failed";
 
-    $billId = $this->request->getPost('id');       // Billplz Bill ID
-    $paid   = $this->request->getPost('paid');     // true/false
-    $status = $paid === "true" ? "paid" : "failed";
+        if (!$billId) {
+            log_message('error', 'Callback failed: missing bill ID.');
+            return $this->fail('Invalid callback data.');
+        }
 
-    // Update DB
-    $bookingModel->where('bill_id', $billId)
-                 ->set(['status' => $status])
-                 ->update();
+        $booking = $bookingModel->where('bill_id', $billId)->first();
+        if (!$booking) {
+            log_message('error', 'Callback failed: booking not found for bill ID ' . $billId);
+            return $this->fail('Booking not found.');
+        }
 
-    return $this->response->setStatusCode(200);
-}
+        $bookingModel->where('bill_id', $billId)->set(['status' => $status])->update();
+        log_message('info', "Booking ID {$booking['id']} status updated to {$status}");
 
+        $responseLogs = [];
+        if ($status === "paid" && empty($booking['email_sent'])) {
+            $bookingModel->update($booking['id'], ['email_sent' => 1]);
+        }
+
+        return $this->respond([
+            'success' => true,
+            'booking_id' => $booking['id'],
+            'status' => $status,
+            'email_logs' => $responseLogs
+        ]);
+    }
 
     // ✅ Thank You Page
     public function thankyou($bookingId)
     {
-        $bookingModel = new \App\Models\BookingModels();
+        $bookingModel = new BookingModels();
         $booking = $bookingModel->find($bookingId);
+        if (!$booking) return "Booking not found!";
 
-        if (!$booking) {
-            return "Booking not found!";
-        }
-
-        // --- Billplz check bill status ---
+        // Check Billplz API to update status
         $apiKey = $this->billplz->collections['packageA']['api_key'];
         $billId = $booking['bill_id'];
+        $url    = "https://www.billplz-sandbox.com/api/v3/bills/{$billId}";
 
-        $url = "https://www.billplz.com/api/v3/bills/{$billId}";
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_USERPWD        => $apiKey . ":",
+            CURLOPT_SSL_VERIFYPEER => false,
+        ]);
 
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_USERPWD, $apiKey . ":");
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // disable SSL verify for localhost dev
         $result = curl_exec($ch);
-
-        if (curl_errno($ch)) {
-            return "Error: " . curl_error($ch);
+        if (!curl_errno($ch)) {
+            $bill = json_decode($result, true);
+            $status = (isset($bill['paid']) && $bill['paid']) ? 'paid' : 'failed';
+            $bookingModel->update($bookingId, ['status' => $status]);
+            $booking['status'] = $status;
         }
         curl_close($ch);
 
-        $bill = json_decode($result, true);
+        // ✅ Send emails only once if paid
+        if ($booking['status'] === 'paid' && empty($booking['email_sent'])) {
+            $customerEmailLog = $this->emailService->sendCustomerEmail($booking);
+            $adminEmailLog    = $this->emailService->sendAdminEmail($booking);
+            $bookingModel->update($bookingId, ['email_sent' => 1]);
 
-        // Update booking status
-        if (isset($bill['paid']) && $bill['paid'] == true) {
-            $bookingModel->update($bookingId, ['status' => 'paid']);
-            $booking['status'] = 'paid';
         } else {
-            $bookingModel->update($bookingId, ['status' => 'failed']);
-            $booking['status'] = 'failed';
+            $consoleLogs = "<script>console.log('Booking not yet paid or emails already sent.');</script>";
         }
 
-        // --- Load thank you view ---
-        return view('Discovery/thankyou', ['booking' => $booking, 'bill' => $bill]);
-    }
+        return view('Discovery/thankyou', [
+            'booking' => $booking,
+            'bill'    => $bill ?? [],
 
+        ]);
+    }
 }

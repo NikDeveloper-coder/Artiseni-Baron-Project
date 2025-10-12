@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-    const packages = document.querySelectorAll(".package");
+  const packages = document.querySelectorAll(".package");
   const totalPriceEl = document.getElementById("totalPrice");
 
   const itineraryList = document.getElementById("itineraryList"); // UL inside Itinerary
@@ -289,11 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
       total = selectedPrice * (quantities.solo + quantities.group24);
     } else if (selectedType === "private") {
       // price is fixed per boat
-      if (quantities.solo + quantities.group24 > 0) {
-        total = selectedPrice;
-      } else {
-        total = 0;
-      }
+      total = selectedPrice * (quantities.solo + quantities.group24);
     }
 
     totalPriceEl.textContent = total.toFixed(2);

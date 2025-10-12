@@ -51,16 +51,16 @@
                             <span class="text-xs text-gray-500">(Meet Up at Jetty at 8:30AM)</span>
                         </button>
                         <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"
-                            data-price="0.01" data-package="sharing-night">
+                            data-price="10" data-package="sharing-night">
                             5 Hour Sharing Boat Basis for Langkawi Mangrove Night Safari <br>
                             <span class="text-xs text-gray-500">(Meet Up at Jetty at 2:30PM)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="0.01"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="10"
                             data-package="private-swim">
                             4 Hour Private Chartered Boat for Mangrove Tour + Swim <br>
                             <span class="text-xs text-gray-500">(Shared Boat + No Meals + Meet Up)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="0.01"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="10"
                             data-package="private-snorkel">
                             4 Hour Private Chartered Boat for Mangrove Tour + Snorkeling <br>
                             <span class="text-xs text-gray-500">(Meet Up at Jetty)</span>

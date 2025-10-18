@@ -14,7 +14,7 @@
 
 
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="bg-white text-gray-800">
 
   <!-- Header 
   <header class="bg-white shadow p-4 flex justify-between items-center sticky top-0 z-50" data-aos="fade-down">
@@ -40,14 +40,14 @@
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
 
     <!-- Content Box -->
-    <div class="relative max-w-2xl border border-blue-800 p-10" data-aos="fade-down" style="background: #002DFF">
+    <div class="relative max-w-2xl border border-blue-800 p-10" data-aos="fade-down" style="background: #023e8a">
       
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
       <!-- Title -->
       <h1 class="text-5xl font-bold text-white mb-4">
-        The <span class="" style="color: #1F2937">Mangrove</span> Tour
+        The <span class="" style="color: #B2BEB5">Mangrove</span> Tour
       </h1>
 
       <!-- Description -->
@@ -59,100 +59,71 @@
     </div>
   </section>
 
-
-
-  <!-- -->
   <!-- About Us -->
-   <section class="p-6 bg-cover text-center h-[500px]" style="">
-    <h3 class="text-2xl font-bold mb-4 text-white" data-aos="fade-up" style="color: #1F2937">Why Choose Us</h3>
-  
-  <div class="flex flex-wrap justify-center gap-6 p-6">
-    <!-- Boat -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" style="background: #002DFF">
-      <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
-      <h3 class="font-bold text-lg mb-1">Private or Shared adventures</h3>
-      <p class=" text-sm">Tailor your experience with friends and family on a private boat, or join fellow travelers on shared tours.</p>
-    </div>
+  <section class="p-6 bg-cover text-center" style="">
+    <h3 class="text-4xl font-bold mb-6 text-gray-800" data-aos="fade-up">Why Choose Us
+    </h3>
 
-    <!-- Guides -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="150" style="background: #002DFF">
-      <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
-      <h3 class="font-bold text-lg mb-1">Local Expertise</h3>
-      <p class=" text-sm">With years of experience, we’ve perfected the art of safe and efficient Mangrove Tours in Langkawi.</p>
-    </div>
-
-    <!-- History -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="300" style="background: #002DFF">
-      <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
-      <h3 class="font-bold text-lg mb-1">Trustworthy and Reliable</h3>
-      <p class=" text-sm">Our monthly bookings speak volumes about our reputation as one of the most trusted companies for Mangrove Tours in Langkawi.</p>
-    </div>
-
-    <!-- Booking -->
-    <div class="bg-blue-900 w-64 h-72 flex flex-col items-center justify-start text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4" data-aos="zoom-in" data-aos-delay="450" style="background: #002DFF">
-      <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
-      <h3 class="font-bold text-lg mb-1">Super Fast Booking</h3>
-      <p class=" text-sm">Planning your next adventure has never been easier! With our super fast booking system, you can reserve your spot in just a few clicks—no waiting, no hassle.</p>
-    </div>
-  </div>
-
-   </section>
-
-    <section class="p-6 flex justify-center bg-gray-900" >
-      <div class="relative rounded-lg overflow-hidden shadow-lg max-w-sm mr-5" data-aos="fade-down" data-aos-delay="150">
-        <img src="<?= base_url('assets/images/1.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square animate-zoom-in">
-        
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-        
-        <!-- Text + Button -->
-        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-          <h2 class="font-bold text-lg">Mangrove Tour</h2>
-          <p class="text-sm">by Vendor A</p>
-          <a href="<?= site_url('packageBooking') ?>" 
-            class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
-            Book Now
-          </a>
-        </div>
+    <div class="flex flex-wrap justify-center gap-6 p-4">
+      <div class="bg-blue-900 w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+                  text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4"
+          data-aos="zoom-in" style="background: #023e8a">
+        <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
+        <h3 class="font-bold text-lg mb-1">Private or Shared Adventures</h3>
+        <p class="text-sm">Tailor your experience with friends and family on a private boat, or join fellow travelers on shared tours.</p>
       </div>
-      <div class="relative rounded-lg overflow-hidden shadow-lg max-w-sm mr-5" data-aos="fade-down" data-aos-delay="300">
-        <img src="<?= base_url('assets/images/3.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square animate-zoom-in">
-        
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-        
-        <!-- Text + Button -->
-        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-          <h2 class="font-bold text-lg">Mangrove Tour</h2>
-          <p class="text-sm">by Vendor A</p>
-          <a href="<?= site_url('packageBooking') ?>" 
-            class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
-            Book Now
-          </a>
-        </div>
+
+      <div class="bg-blue-900 w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+                  text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4"
+          data-aos="zoom-in" data-aos-delay="150" style="background: #023e8a">
+        <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
+        <h3 class="font-bold text-lg mb-1">Local Expertise</h3>
+        <p class="text-sm">With years of experience, we’ve perfected the art of safe and efficient Mangrove Tours in Langkawi.</p>
       </div>
-      <div class="relative rounded-lg overflow-hidden shadow-lg max-w-sm mr-5" data-aos="fade-down" data-aos-delay="450">
-        <img src="<?= base_url('assets/images/8.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square animate-zoom-in">
-        
-        <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-        
-        <!-- Text + Button -->
-        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-          <h2 class="font-bold text-lg">Mangrove Tour</h2>
-          <p class="text-sm">by Vendor A</p>
-          <a href="<?= site_url('packageBooking') ?>" 
-            class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
-            Book Now
-          </a>
-        </div>
+
+      <div class="bg-blue-900 w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+                  text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4"
+          data-aos="zoom-in" data-aos-delay="300" style="background:#023e8a">
+        <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
+        <h3 class="font-bold text-lg mb-1">Trustworthy and Reliable</h3>
+        <p class="text-sm">Our monthly bookings speak volumes about our reputation as one of the most trusted companies for Mangrove Tours in Langkawi.</p>
       </div>
-    </section>
+
+      <div class="bg-blue-900 w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+                  text-center text-white hover:bg-blue-300 hover:text-black rounded-lg shadow-md transition p-4"
+          data-aos="zoom-in" data-aos-delay="450" style="background: #023e8a">
+        <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
+        <h3 class="font-bold text-lg mb-1">Super Fast Booking</h3>
+        <p class="text-sm">Planning your next adventure has never been easier! With our super fast booking system, you can reserve your spot in just a few clicks—no waiting, no hassle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Now Section -->
+  <section class="p-6 flex flex-col sm:flex-row justify-center items-center bg-white gap-6 sm:gap-10 mt-6">
+    <div class="relative rounded-lg overflow-hidden shadow-lg w-full sm:max-w-sm" data-aos="fade-down" data-aos-delay="150">
+      <img src="<?= base_url('assets/images/1.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square">
+      
+      <!-- Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      
+      <!-- Text + Button -->
+      <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+        <h2 class="font-bold text-lg">Mangrove Tour</h2>
+        <p class="text-sm">by Vendor A</p>
+        <a href="<?= site_url('packageBooking') ?>" 
+          class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
+          Book Now
+        </a>
+      </div>
+    </div>
+  </section>
+
 
       
 
   <!-- Carousel -->
-  <section class="py-10 bg-blue-300" data-aos="fade-up">
+  <section class="py-10 bg-white" data-aos="fade-up">
   <div class="container mx-auto px-4">
     <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-lg shadow-lg">
       
@@ -241,7 +212,7 @@
   -->
 
   <!-- Footer -->
-  <footer id="footer" class="bg-gray-900 text-white text-center text-sm py-6" data-aos="fade-down">
+  <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
     <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
         <div class="md:flex md:justify-between">
           <div class="mb-6 md:mb-0">

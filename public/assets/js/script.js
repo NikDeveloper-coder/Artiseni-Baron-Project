@@ -124,6 +124,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const includedList = document.getElementById("includedList");
   const includedDetails = document.getElementById("includedDetails");
 
+  const jettyList = document.getElementById("jettyList");
+  const jettyDetails = document.getElementById("jettyDetails");
+
   let selectedPrice = 0;
   let selectedType = ""; // sharing / private
   let quantities = { solo: 0, group24: 0 };
@@ -131,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Different itineraries for each package
   const itineraries = {
     "sharing-6hr": [
-      "Time: 9:00AM",
+      "At Hotel Pickup Time: 9:00AM",
       "Kilim Geoforest Park Icon",
       "River Cruise",
       "Bat Cave",
@@ -144,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Lunch at Floating Restaurants",
     ],
     "sharing-night": [
-      "Time: 3:00PM",
+      "At Hotel Pickup Time: 3:30PM",
       "Kilim Geoforest Park Icon",
       "River Cruise",
       "Bat Cave",
@@ -213,6 +216,50 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
+  // Jetty Locations with Text + Waze Logo
+const jettyLocations = {
+  "sharing-6hr": [
+    `
+    <div class="flex items-center space-x-2">
+      <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
+      <button onclick="window.open('https://maps.app.goo.gl/s55b3YD9e8i8UAjt7')" 
+              class="text-blue-600 font-medium">Tanjung Rhu Jetty</button>
+    </div>
+    `
+  ],
+  "sharing-night": [
+    `
+    <div class="flex items-center space-x-2">
+      <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
+      <button onclick="window.open('https://maps.app.goo.gl/v2tLVZn33h1cFJY29')" 
+              class="text-blue-600 font-medium">Kilim Jetty</button>
+    </div>
+    `
+  ],
+  "private-swim": [
+    `
+    <div class="flex items-center space-x-2">
+      <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
+      <button onclick="window.open('https://waze.com/ul/hw1nuxx5j2')" 
+              class="text-blue-600 font-medium">Tanjung Rhu Jetty</button>
+    </div>
+    `
+  ],
+  "private-snorkel": [
+    `
+    <div class="flex items-center space-x-2">
+      <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
+      <button onclick="window.open('https://waze.com/ul/hw1nuxx5j2')" 
+              class="text-blue-600 font-medium">Tanjung Rhu Jetty</button>
+    </div>
+    `
+  ]
+};
+
+
+// Inside your package click event:
+
+
   // Select package
   packages.forEach(pkg => {
     pkg.addEventListener("click", () => {
@@ -253,6 +300,13 @@ document.addEventListener("DOMContentLoaded", () => {
           .join("");
         includedDetails.open = true;
       }
+
+      if (jettyLocations[pkgKey]) {
+        jettyList.innerHTML = jettyLocations[pkgKey]
+          .map(loc => `<li>${loc}</li>`)
+          .join("");
+        jettyDetails.open = true;
+      }
     });
   });
 
@@ -289,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
       total = selectedPrice * (quantities.solo + quantities.group24);
     } else if (selectedType === "private") {
       // price is fixed per boat
-      total = selectedPrice * (quantities.solo + quantities.group24);
+      total = selectedPrice
     }
 
     totalPriceEl.textContent = total.toFixed(2);

@@ -19,7 +19,7 @@
 <body class="bg-gray-100 text-gray-800">
 
     <!--Package section-->
-    <section class="py-10  data-aos=" fade-up" style="box-shadow: 10px 10px 5px lightblue;">
+    <section class="py-10"  data-aos="fade-up" style="box-shadow: 10px 10px 5px lightblue;">
         <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
             <!-- Left Section: Options -->
@@ -28,8 +28,8 @@
 
                 <!-- Button check -->
                 <button id="checkAvailability"
-                    class="mt-2 bg-blue-400 hover:bg-blue-900 hover:text-white text-black px-4 py-2 rounded font-bold"
-                    data-aos="zoom-in" style="background: #002DFF">
+                    class="mt-2 bg-blue-600 hover:bg-blue-900 hover:text-white text-black px-4 py-2 rounded font-bold"
+                    data-aos="zoom-in">
                     Check Tour Date
                 </button>
 
@@ -45,25 +45,25 @@
                 <div class="mt-6" data-aos="zoom-in">
                     <h3 class="font-semibold mb-2">Package type</h3>
                     <div id="packageOptions" class="grid sm:grid-cols-2 gap-3" >
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="120"
                             data-package="sharing-6hr" >
                             6 Hour Sharing Boat Basis for Mangrove Tour <br>
-                            <span class="text-xs text-gray-500">(Meet Up at Jetty at 8:30AM)</span>
+                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty at 9:30AM)</span>
                         </button>
-                        <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"
-                            data-price="10" data-package="sharing-night">
+                        <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"data-price="190" 
+                            data-package="sharing-night">
                             5 Hour Sharing Boat Basis for Langkawi Mangrove Night Safari <br>
-                            <span class="text-xs text-gray-500">(Meet Up at Jetty at 2:30PM)</span>
+                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty at 4:00PM)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="10"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="450"
                             data-package="private-swim">
                             4 Hour Private Chartered Boat for Mangrove Tour + Swim <br>
-                            <span class="text-xs text-gray-500">(Shared Boat + No Meals + Meet Up)</span>
+                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="10"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="550"
                             data-package="private-snorkel">
                             4 Hour Private Chartered Boat for Mangrove Tour + Snorkeling <br>
-                            <span class="text-xs text-gray-500">(Meet Up at Jetty)</span>
+                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty)</span>
                         </button>
                     </div>
                 </div>
@@ -107,9 +107,8 @@
                     <p class="text-lg font-bold">RM <span id="totalPrice">0.00</span></p>
                     <div class="flex gap-3">
                         <button id="openBookingPopup"
-                            class="bg-blue-400 text-black px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
-                            style="background: #002DFF">Book
-                            now</button>
+                            class="bg-blue-600 text-black px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
+                            >Book now</button>
                     </div>
                 </div>
             </div>
@@ -144,6 +143,12 @@
                             <input type="tel" id="custPhone" name="phone" class="border rounded p-2 w-full" required>
                         </div>
 
+                        <div>
+                            <label class="block text-sm font-medium">Place of Stay</label>
+                            <input type="tel" id="custLocation" name="phone" class="border rounded p-2 w-full" required>
+                        </div>
+                        
+
                         <!-- Hidden fields for booking details -->
                         <input type="hidden" id="packageInput" name="package">
                         <input type="hidden" id="dateInput" name="date">
@@ -172,6 +177,11 @@
                     <summary class="cursor-pointer text-lg font-semibold">What's included</summary>
                     <ul id="includedList" class="text-base text-gray-700 mt-2 space-y-1"></ul>
                 </details>
+                <details id="jettyDetails" class="mb-3">
+                    <summary class="cursor-pointer text-lg font-semibold">Jetty Locations</summary>
+                    <ul id="jettyList" class="text-base text-gray-700 mt-2 space-y-1"></ul>
+                </details>
+
             </div>
         </div>
     </section>
@@ -196,7 +206,7 @@
   -->
 
     <!-- Footer -->
-    <footer id="footer" class="bg-gray-900 text-white text-center text-sm py-6" data-aos="fade-down">
+    <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
         <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
             <div class="md:flex md:justify-between">
                 <div class="mb-6 md:mb-0">
@@ -260,7 +270,6 @@
                 </div>
             </div>
         </div>
-
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

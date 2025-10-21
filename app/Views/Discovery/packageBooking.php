@@ -28,7 +28,7 @@
 
                 <!-- Button check -->
                 <button id="checkAvailability"
-                    class="mt-2 bg-blue-600 hover:bg-blue-900 hover:text-white text-black px-4 py-2 rounded font-bold"
+                    class="mt-2 bg-blue-600 hover:bg-blue-900 hover:text-white text-white px-4 py-2 rounded font-bold"
                     data-aos="zoom-in">
                     Check Tour Date
                 </button>
@@ -45,25 +45,23 @@
                 <div class="mt-6" data-aos="zoom-in">
                     <h3 class="font-semibold mb-2">Package type</h3>
                     <div id="packageOptions" class="grid sm:grid-cols-2 gap-3" >
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="120"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
                             data-package="sharing-6hr" >
                             6 Hour Sharing Boat Basis for Mangrove Tour <br>
-                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty at 9:30AM)</span>
                         </button>
-                        <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"data-price="190" 
+                        <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"data-price="1" 
                             data-package="sharing-night">
                             5 Hour Sharing Boat Basis for Langkawi Mangrove Night Safari <br>
-                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty at 4:00PM)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="450"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
                             data-package="private-swim">
                             4 Hour Private Chartered Boat for Mangrove Tour + Swim <br>
-                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty)</span>
+                            <span class="text-sm text-gray-500">(Self Meet Up at Jetty)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="550"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
                             data-package="private-snorkel">
                             4 Hour Private Chartered Boat for Mangrove Tour + Snorkeling <br>
-                            <span class="text-xs text-gray-500">(Self Meet Up at Jetty)</span>
+                            <span class="text-sm text-gray-500">(Self Meet Up at Jetty)</span>
                         </button>
                     </div>
                 </div>
@@ -107,7 +105,7 @@
                     <p class="text-lg font-bold">RM <span id="totalPrice">0.00</span></p>
                     <div class="flex gap-3">
                         <button id="openBookingPopup"
-                            class="bg-blue-600 text-black px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
+                            class="bg-blue-600 text-white px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
                             >Book now</button>
                     </div>
                 </div>
@@ -170,16 +168,16 @@
             <div class="bg-gray-100 rounded-xl shadow p-6" data-aos="zoom-in" style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
                 <details id="itineraryDetails" class="mb-3">
                     <summary class="cursor-pointer text-lg font-semibold">Itinerary</summary>
-                    <ul id="itineraryList" class="text-base text-gray-700 mt-2"></ul>
+                    <ul id="itineraryList" class="text-base  mt-2"></ul>
                 </details>
 
                 <details id="includedDetails" class="mb-3">
                     <summary class="cursor-pointer text-lg font-semibold">What's included</summary>
-                    <ul id="includedList" class="text-base text-gray-700 mt-2 space-y-1"></ul>
+                    <ul id="includedList" class="text-base  mt-2 space-y-1"></ul>
                 </details>
                 <details id="jettyDetails" class="mb-3">
                     <summary class="cursor-pointer text-lg font-semibold">Jetty Locations</summary>
-                    <ul id="jettyList" class="text-base text-gray-700 mt-2 space-y-1"></ul>
+                    <ul id="jettyList" class="text-base  mt-2 space-y-1 "></ul>
                 </details>
 
             </div>
@@ -210,14 +208,24 @@
         <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
             <div class="md:flex md:justify-between">
                 <div class="mb-6 md:mb-0">
-                    <a href="#" class="flex items-center">
+                    <a href="<?= base_url('/') ?>" class="flex items-center">
                         <img src="" class="h-8 me-3" alt="Logo" />
                         <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">Mangrove
                             Tour</span>
                     </a>
                 </div>
                 <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
-
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Links</h2>
+                        <ul class="text-gray-300 dark:text-gray-400 font-medium">
+                            <li class="mb-4">
+                                <a href="<?= base_url('/') ?>" class="hover:underline hover:text-white">Home</a>
+                            </li>
+                            <li>
+                                <a href="<?= site_url('packageBooking') ?>" class="hover:underline hover:text-white">Book Now</a>
+                            </li>
+                        </ul>
+                    </div>
                     <div>
                         <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
                         <ul class="text-gray-300 dark:text-gray-400 font-medium">

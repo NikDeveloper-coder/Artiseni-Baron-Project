@@ -134,7 +134,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Different itineraries for each package
   const itineraries = {
     "sharing-6hr": [
-      "At Hotel Pickup Time: 9:00AM",
       "Kilim Geoforest Park Icon",
       "River Cruise",
       "Bat Cave",
@@ -147,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "Lunch at Floating Restaurants",
     ],
     "sharing-night": [
-      "At Hotel Pickup Time: 3:30PM",
       "Kilim Geoforest Park Icon",
       "River Cruise",
       "Bat Cave",
@@ -188,6 +186,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // Define "what’s included" per package
   const includedItems = {
     "sharing-6hr": [
+      "&#9888; Hotel pickup at 9:00 AM from all hotels, homestays, and Airbnbs across Langkawi (excluding The Datai and The Andaman)",
+      "❌ For those not requiring hotel pickup, the meeting point is at Tanjung Rhu Mangrove Jetty at 9:30 AM.",
       "✅ English-speaking guide",
       "✅ Lunch",
       "✅ Shared boat transfer",
@@ -195,6 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
       "❌ Insurance"
     ],
     "sharing-night": [
+      "&#9888; Hotel pickup at 3.30 PM from all hotels, homestays, and Airbnbs across Langkawi (excluding The Datai and The Andaman)",
+      "❌ For those not requiring hotel pickup, the meeting point is at Kilim River Tourism Jetty at 4:00 PM.",
       "✅ English-speaking guide",
       "✅ Dinner",
       "✅ Shared boat transfer",
@@ -202,12 +204,14 @@ document.addEventListener("DOMContentLoaded", () => {
       "❌ Insurance"
     ],
     "private-swim": [
+      "&#9888; Guests are required to arrive at the Tanjung Rhu Mangrove Jetty 30 minutes before their selected package time.",
       "✅ Private boat charter",
       "✅ English-speaking guide",
       "❌ Meals not included",
       "❌ Insurance"
     ],
     "private-snorkel": [
+      "&#9888; Guests are required to arrive at the Tanjung Rhu Mangrove Jetty 30 minutes before their selected package time.",
       "✅ Private boat charter",
       "✅ English-speaking guide",
       "✅ Snorkeling equipment",
@@ -223,7 +227,7 @@ const jettyLocations = {
     <div class="flex items-center space-x-2">
       <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
       <button onclick="window.open('https://maps.app.goo.gl/s55b3YD9e8i8UAjt7')" 
-              class="text-blue-600 font-medium">Tanjung Rhu Jetty</button>
+              class="text-blue-600 hover:underline font-medium">Tanjung Rhu Jetty</button>
     </div>
     `
   ],
@@ -232,7 +236,7 @@ const jettyLocations = {
     <div class="flex items-center space-x-2">
       <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
       <button onclick="window.open('https://maps.app.goo.gl/v2tLVZn33h1cFJY29')" 
-              class="text-blue-600 font-medium">Kilim Jetty</button>
+              class="text-blue-600 hover:underline font-medium">Kilim Jetty</button>
     </div>
     `
   ],
@@ -241,7 +245,7 @@ const jettyLocations = {
     <div class="flex items-center space-x-2">
       <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
       <button onclick="window.open('https://waze.com/ul/hw1nuxx5j2')" 
-              class="text-blue-600 font-medium">Tanjung Rhu Jetty</button>
+              class="text-blue-600 hover:underline font-medium">Tanjung Rhu Jetty</button>
     </div>
     `
   ],
@@ -250,7 +254,7 @@ const jettyLocations = {
     <div class="flex items-center space-x-2">
       <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
       <button onclick="window.open('https://waze.com/ul/hw1nuxx5j2')" 
-              class="text-blue-600 font-medium">Tanjung Rhu Jetty</button>
+              class="text-blue-600 hover:underline font-medium">Tanjung Rhu Jetty</button>
     </div>
     `
   ]
@@ -320,7 +324,7 @@ const jettyLocations = {
 
       if (action === "increase") {
         if (totalPeople >= 10) {
-          alert("Maximum 10 people allowed (including adults and children).");
+          alert("Maximum 10 people allowed per Boat (including adults and children).");
           return;
         }
         quantities[type]++;

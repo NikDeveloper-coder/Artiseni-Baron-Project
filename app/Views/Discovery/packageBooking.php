@@ -18,6 +18,41 @@
 
 <body class="bg-gray-100 text-gray-800">
 
+    <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-4 sticky top-0 z-50">
+    <div class="flex justify-between items-center">
+      <!-- Logo -->
+      <h1 class="text-2xl font-semibold hover:font-bold transition">
+        <a href="<?= base_url('/') ?>">Mangrove Tour</a>
+      </h1>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-6">
+        <a href="<?= base_url('/') ?>" class="text-black font-semibold hover:underline hover:font-bold transition">Home</a>
+        
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-black focus:outline-none">
+        <!-- Hamburger Icon -->
+        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <!-- Close Icon -->
+        <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden flex-col space-y-3 bg-white rounded-lg p-0 mt-3 shadow-lg">
+      <a href="<?= base_url('/') ?>" class="block px-4 py-2 text-black hover:underline hover:font-bold">Home</a>
+      
+    </nav>
+  </header>
+
+
+
     <!--Package section-->
     <section class="py-10"  data-aos="fade-up" style="box-shadow: 10px 10px 5px lightblue;">
         <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -39,7 +74,7 @@
                 </div>
 
 
-                <h6>Note: Package can only be booked at the very least 2 days prior to tour date of your choice.</h6>
+                <h6>Note: Package can only be booked at the very least 2 days prior to tour date of your choice and maximum 90 days from booking.</h6>
 
                 <!-- Package Type -->
                 <div class="mt-6" data-aos="zoom-in">
@@ -71,17 +106,17 @@
 
                 <!-- Quantity -->
                 <div class="mt-6" data-aos="zoom-in">
-                    <h3 class="font-semibold mb-2">Quantity</h3>
+                    <h3 class="font-semibold mb-2">Number of Pax:</h3>
                     <div class="space-y-3">
 
                         <!-- Adult -->
                         <div class="flex items-center justify-between border rounded p-2">
                             <span>Adult</span>
                             <div class="flex items-center gap-2">
-                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="solo"
+                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="adult"
                                     data-action="decrease">-</button>
-                                <span id="soloQty">0</span>
-                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="solo"
+                                <span id="adultQty">0</span>
+                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="adult"
                                     data-action="increase">+</button>
                             </div>
                         </div>
@@ -90,10 +125,10 @@
                         <div class="flex items-center justify-between border rounded p-2">
                             <span>Children</span>
                             <div class="flex items-center gap-2">
-                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="group24"
+                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="children"
                                     data-action="decrease">-</button>
-                                <span id="group24Qty">0</span>
-                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="group24"
+                                <span id="childrenQty">0</span>
+                                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="children"
                                     data-action="increase">+</button>
                             </div>
                         </div>
@@ -112,7 +147,7 @@
             </div>
 
             <!-- Popup Overlay -->
-            <div id="bookingPopup" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div id="bookingPopup" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 transition-opacity duration-300 ease-in-out">
                 <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
                     <!-- Close Button -->
                     <button id="closePopup"
@@ -130,20 +165,20 @@
                     <form id="customerForm" class="space-y-3" method="post" action="<?= base_url('booking/save') ?>">
                         <div>
                             <label class="block text-sm font-medium">Full Name</label>
-                            <input type="text" id="custName" name="name" class="border rounded p-2 w-full" required>
+                            <input type="text" id="custName" name="name" class="border rounded p-2 w-full" required autocomplete="name">
                         </div>
                         <div>
                             <label class="block text-sm font-medium">Email</label>
-                            <input type="email" id="custEmail" name="email" class="border rounded p-2 w-full" required>
+                            <input type="email" id="custEmail" name="email" class="border rounded p-2 w-full" required autocomplete="email">
                         </div>
                         <div>
                             <label class="block text-sm font-medium">Phone Number</label>
-                            <input type="tel" id="custPhone" name="phone" class="border rounded p-2 w-full" required>
+                            <input type="tel" id="custPhone" name="phone" class="border rounded p-2 w-full" required autocomplete="tel">
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium">Place of Stay</label>
-                            <input type="tel" id="custLocation" name="phone" class="border rounded p-2 w-full" required>
+                            <input type="tel" id="custLocation" name="location" class="border rounded p-2 w-full" required>
                         </div>
                         
 
@@ -154,7 +189,9 @@
                         <input type="hidden" id="adultsInput" name="adults">
                         <input type="hidden" id="childrenInput" name="children">
                         <input type="hidden" id="totalInput" name="total">
-
+                        
+                        <h6 class="text-sm font-bold">Reminder: please make sure all details are correct before booking confirmation.</h6>
+                        
                         <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full"
                             style="background: #002DFF">
                             Confirm Booking
@@ -183,6 +220,11 @@
             </div>
         </div>
     </section>
+
+    <div id="toast" class="fixed inset-0 flex items-center justify-center pointer-events-none">
+        <div id="toastMessage" class="bg-red-500 text-white px-6 py-3 rounded shadow opacity-0 transform transition-all duration-300"></div>
+    </div>
+
     <!-- Testimonials 
   <section class="p-6 bg-white text-center" data-aos="fade-up">
     <h3 class="text-2xl font-bold mb-4">What Our Travelers Say</h3>

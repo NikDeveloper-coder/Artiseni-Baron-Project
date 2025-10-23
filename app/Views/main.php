@@ -11,23 +11,77 @@
 
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
  
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('menu-btn');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+  const mobileMenu = document.getElementById('mobile-menu');
 
+  if (!menuBtn || !mobileMenu) {
+    console.warn("Menu elements not found on this page.");
+    return;
+  }
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('max-h-60');
+
+    if (isOpen) {
+      mobileMenu.classList.remove('max-h-60', 'p-3');
+      mobileMenu.classList.add('max-h-0', 'p-0');
+      menuIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    } else {
+      mobileMenu.classList.remove('max-h-0', 'p-0');
+      mobileMenu.classList.add('max-h-60', 'p-3');
+      menuIcon.classList.add('hidden');
+      closeIcon.classList.remove('hidden');
+    }
+  });
+});
+  </script>
 
 </head>
 <body class="bg-white text-gray-800">
 
-  <!--header
-  <header class="bg-white shadow p-4 flex justify-between items-center sticky top-0 z-50" >
-    <h1 class="text-2xl font-bold">Mangrove Tour</h1>
-    <nav class="space-x-4 justify-center">
-      <a href="<?= base_url('/') ?>" class="text-black  hover:underline">Home</a>
-      <a href="#about" class="text-black  hover:underline">About Us</a>
-      <a href="#book" class="text-black  hover:underline">Book Now</a>
-      <a href="#gallery" class="text-black  hover:underline">Gallery</a>
-      
-    </nav> 
+  
+  <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-4 sticky top-0 z-50">
+    <div class="flex justify-between items-center">
+      <!-- Logo -->
+      <h1 class="text-2xl font-semibold hover:font-bold transition">
+        <a href="<?= base_url('/') ?>">Mangrove Tour</a>
+      </h1>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-6">
+        <a href="<?= base_url('/') ?>" class="text-black font-semibold hover:underline hover:font-bold transition">Home</a>
+        <a href="#about" class="text-black font-semibold hover:underline hover:font-bold transition">About Us</a>
+        <a href="<?= site_url('packageBooking') ?>" class="text-black font-semibold hover:underline hover:font-bold transition">Book Now</a>
+        <a href="#gallery" class="text-black font-semibold hover:underline hover:font-bold transition">Gallery</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-black focus:outline-none">
+        <!-- Hamburger Icon -->
+        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <!-- Close Icon -->
+        <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden flex-col space-y-3 bg-white rounded-lg p-0 mt-3 shadow-lg">
+      <a href="<?= base_url('/') ?>" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Home</a>
+      <a href="#about" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">About Us</a>
+      <a href="<?= site_url('packageBooking') ?>" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Book Now</a>
+      <a href="#gallery" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Gallery</a>
+    </nav>
   </header>
--->
+
 
   <!-- Hero Section -->
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
@@ -41,7 +95,7 @@
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
 
     <!-- Content Box -->
-    <div class="relative max-w-2xl border border-blue-800 p-10" data-aos="fade-down" style="background: #023e8a">
+    <div class="relative max-w-2xl border border-blue-800 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down" >
       
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
@@ -52,7 +106,7 @@
       </h1>
 
       <!-- Description -->
-      <p class="text-white mb-6">
+      <p class="text-white mb-6 font-semibold">
         Set sail into the Kilim Geoforest Park, a UNESCO Network of Global Geoparks and the first of its kind in Southeast Asia. 
         This is your gateway to ancient geological heritage, an abundance of natural wonders, and a vibrant community in Kilim Village. 
         With 100 square kilometers of nature reserve and breathtaking landscapes, our Mangrove Tour promises an unforgettable journey.
@@ -140,43 +194,64 @@
       <!-- Slides -->
       <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/1.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 1">
+          <img src="/assets/images/Mangrove (1).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 1">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/2.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 2">
+          <img src="/assets/images/Mangrove (2).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 2">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/3.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 3">
+          <img src="/assets/images/Mangrove (3).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 3">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/4.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 4">
+          <img src="/assets/images/Mangrove (4).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 4">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/5.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 5">
+          <img src="/assets/images/Mangrove (5).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 5">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/6.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 6">
+          <img src="/assets/images/Mangrove (6).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 6">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/7.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 7">
+          <img src="/assets/images/Mangrove (7).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 7">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/8.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 8">
+          <img src="/assets/images/Mangrove (8).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 8">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/9.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 9">
+          <img src="/assets/images/Mangrove (9).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 9">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/10.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 10">
+          <img src="/assets/images/Mangrove (10).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 10">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/11.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 11">
+          <img src="/assets/images/Mangrove (11).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 11">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/12.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 12">
+          <img src="/assets/images/Mangrove (12).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 12">
         </div>
         <div class="w-full flex-shrink-0">
-          <img src="/assets/images/13.jpg" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+          <img src="/assets/images/Mangrove (13).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (14).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (15).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (16).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (17).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (18).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (19).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
+        </div>
+        <div class="w-full flex-shrink-0">
+          <img src="/assets/images/Mangrove (20).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
       </div>
 
@@ -195,6 +270,13 @@
         <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(10)"></button>
         <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(11)"></button>
         <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(12)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(13)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(14)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(15)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(16)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(17)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(18)"></button>
+        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(19)"></button>
       </div>
     </div>
 

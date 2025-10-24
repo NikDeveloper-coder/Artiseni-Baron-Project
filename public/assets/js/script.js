@@ -1,59 +1,5 @@
 AOS.init();
 
-document.addEventListener('DOMContentLoaded', () => {
-        const images = document.querySelectorAll('.carousel-image');
-        const dots = document.querySelectorAll('.carousel-dot');
-        const prevArrow = document.querySelector('.carousel-arrow:first-of-type');
-        const nextArrow = document.querySelector('.carousel-arrow:last-of-type');
-        let currentIndex = 0;
-
-        function showImage(index) {
-            images.forEach((img, i) => {
-                img.classList.add('hidden');
-                img.classList.remove('active');
-                dots[i].classList.remove('active', 'opacity-100');
-                dots[i].classList.add('opacity-70');
-            });
-
-            images[index].classList.remove('hidden');
-            images[index].classList.add('active'); // Keep active for potential CSS animations
-            dots[index].classList.add('active', 'opacity-100');
-            dots[index].classList.remove('opacity-70');
-            currentIndex = index;
-        }
-
-        function nextImage() {
-            let newIndex = (currentIndex + 1) % images.length;
-            showImage(newIndex);
-        }
-
-        function prevImage() {
-            let newIndex = (currentIndex - 1 + images.length) % images.length;
-            showImage(newIndex);
-        }
-
-        // Event Listeners
-        nextArrow.addEventListener('click', nextImage);
-        prevArrow.addEventListener('click', prevImage);
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => showImage(index));
-        });
-
-        // Auto-advance (optional)
-        // setInterval(nextImage, 5000); // Change image every 5 seconds
-
-        showImage(currentIndex); // Initialize first image
-    });
-
-
-
-
-
-
-
-
-
 // CAROUSEL
 document.addEventListener('DOMContentLoaded', () => {
 

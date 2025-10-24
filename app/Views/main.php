@@ -10,36 +10,6 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
- 
-  <script>
-  document.addEventListener('DOMContentLoaded', () => {
-  const menuBtn = document.getElementById('menu-btn');
-  const menuIcon = document.getElementById('menu-icon');
-  const closeIcon = document.getElementById('close-icon');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  if (!menuBtn || !mobileMenu) {
-    console.warn("Menu elements not found on this page.");
-    return;
-  }
-
-  menuBtn.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.contains('max-h-60');
-
-    if (isOpen) {
-      mobileMenu.classList.remove('max-h-60', 'p-3');
-      mobileMenu.classList.add('max-h-0', 'p-0');
-      menuIcon.classList.remove('hidden');
-      closeIcon.classList.add('hidden');
-    } else {
-      mobileMenu.classList.remove('max-h-0', 'p-0');
-      mobileMenu.classList.add('max-h-60', 'p-3');
-      menuIcon.classList.add('hidden');
-      closeIcon.classList.remove('hidden');
-    }
-  });
-});
-  </script>
 
 </head>
 <body class="bg-white text-gray-800">
@@ -88,14 +58,14 @@
     <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
       <img src="/assets/images/banner BG.jpg" alt="Hero Background" 
-          class="w-full h-full object-cover animate-zoom-in">
+          class="w-full h-full object-cover animate-zoom-in-hero">
     </div>
 
     <!-- Dark Overlay -->
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
 
     <!-- Content Box -->
-    <div class="relative max-w-2xl border border-blue-800 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down" >
+    <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down" >
       
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
@@ -120,7 +90,7 @@
     </h3>
 
     <div class="flex flex-wrap justify-center gap-6 p-4">
-      <div class="w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+      <div class="w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" style="background: #023e8a">
         <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
@@ -128,7 +98,7 @@
         <p class="text-sm">Tailor your experience with friends and family on a private boat, or join fellow travelers on shared tours.</p>
       </div>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" data-aos-delay="150" style="background: #023e8a">
         <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
@@ -136,7 +106,7 @@
         <p class="text-sm">With years of experience, we’ve perfected the art of safe and efficient Mangrove Tours in Langkawi.</p>
       </div>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" data-aos-delay="300" style="background:#023e8a">
         <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
@@ -144,7 +114,7 @@
         <p class="text-sm">Our monthly bookings speak volumes about our reputation as one of the most trusted companies for Mangrove Tours in Langkawi.</p>
       </div>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-[18rem] flex flex-col items-center justify-start 
+      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" data-aos-delay="450" style="background: #023e8a">
         <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
@@ -170,7 +140,7 @@
       <img src="<?= base_url('assets/images/1.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square">
       
       <!-- Gradient Overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
       
       <!-- Text + Button -->
       <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
@@ -305,7 +275,7 @@
 
   <!-- Footer -->
   <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
-        <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+        <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
             <div class="md:flex md:justify-between">
                 <div class="mb-6 md:mb-0">
                     <a href="<?= base_url('/') ?>" class="flex items-center">

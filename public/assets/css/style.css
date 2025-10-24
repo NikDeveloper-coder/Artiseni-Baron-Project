@@ -6,6 +6,10 @@
     animation: zoomIn 10s ease-in-out forwards;
   }
 
+  .animate-zoom-in-hero {
+    animation: zoomIn 20s ease-in-out forwards;
+  }
+
 
  /* Gradient accent line */
   #mainHeader::after {

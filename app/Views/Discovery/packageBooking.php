@@ -247,7 +247,7 @@
 
     <!-- Footer -->
     <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
-        <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+        <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
             <div class="md:flex md:justify-between">
                 <div class="mb-6 md:mb-0">
                     <a href="<?= base_url('/') ?>" class="flex items-center">
@@ -324,7 +324,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="<?= base_url('assets/js/script.js') ?>"></script>
-
+    
 </body>
 
 </html>

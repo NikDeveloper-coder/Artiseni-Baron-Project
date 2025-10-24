@@ -11,16 +11,22 @@
 
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
+  
+
 </head>
 <body class="bg-white text-gray-800">
 
-  
   <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-4 sticky top-0 z-50">
     <div class="flex justify-between items-center">
       <!-- Logo -->
-      <h1 class="text-2xl font-semibold hover:font-bold transition">
-        <a href="<?= base_url('/') ?>">Mangrove Tour</a>
-      </h1>
+      <div class="flex items-center space-x-2">
+          <a href="<?= base_url('/') ?>" class="block">
+              <img src="/logo.png" alt="Logo" class="h-8 w-auto"> 
+          </a>
+          <h1 class="text-2xl font-semibold hover:font-bold transition">
+              <a href="<?= base_url('/') ?>">Mangrove Tour</a>
+          </h1>
+      </div>
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-6">
@@ -28,6 +34,7 @@
         <a href="#about" class="text-black font-semibold hover:underline hover:font-bold transition">About Us</a>
         <a href="<?= site_url('packageBooking') ?>" class="text-black font-semibold hover:underline hover:font-bold transition">Book Now</a>
         <a href="#gallery" class="text-black font-semibold hover:underline hover:font-bold transition">Gallery</a>
+        
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -45,19 +52,18 @@
 
     <!-- Mobile Dropdown Menu -->
     <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden flex-col space-y-3 bg-white rounded-lg p-0 mt-3 shadow-lg">
-      <a href="<?= base_url('/') ?>" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Home</a>
+      <a href="<?= base_url('/') ?>" class="block px-4 py-2 text-black hover:underline hover:font-bold">Home</a>
       <a href="#about" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">About Us</a>
       <a href="<?= site_url('packageBooking') ?>" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Book Now</a>
       <a href="#gallery" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Gallery</a>
     </nav>
   </header>
 
-
   <!-- Hero Section -->
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
     <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
-      <img src="/assets/images/banner BG.jpg" alt="Hero Background" 
+      <img src="/assets/images/Mangrove (1).png" alt="Hero Background" 
           class="w-full h-full object-cover animate-zoom-in-hero">
     </div>
 
@@ -163,64 +169,64 @@
       
       <!-- Slides -->
       <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (1).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 1">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (2).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 2">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (3).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 3">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (4).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 4">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (5).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 5">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (6).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 6">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (7).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 7">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (8).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 8">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (9).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 9">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (10).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 10">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (11).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 11">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (12).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 12">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (13).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (14).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (15).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (16).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (17).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (18).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (19).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
-        <div class="w-full flex-shrink-0">
+        <div class="w-full shrink-0">
           <img src="/assets/images/Mangrove (20).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
         </div>
       </div>
@@ -352,5 +358,36 @@
   
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="<?= base_url('assets/js/script.js') ?>"></script>
+
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (!menuBtn || !mobileMenu) {
+                console.warn("Menu elements not found on this page.");
+                return;
+            }
+
+            menuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.contains('max-h-60');
+
+                if (isOpen) {
+                mobileMenu.classList.remove('max-h-60', 'p-3');
+                mobileMenu.classList.add('max-h-0', 'p-0');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                } else {
+                mobileMenu.classList.remove('max-h-0', 'p-0');
+                mobileMenu.classList.add('max-h-60', 'p-3');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                }
+            });
+            });
+    </script>
+
 </body>
 </html>

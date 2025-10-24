@@ -261,7 +261,7 @@ const jettyLocations = {
     `
     <div class="flex items-center space-x-2">
       <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
-      <button onclick="window.open('https://waze.com/ul/hw1nuxx5j2')" 
+      <button onclick="window.open('https://maps.app.goo.gl/s55b3YD9e8i8UAjt7')" 
               class="text-blue-600 hover:underline font-medium">Tanjung Rhu Jetty</button>
     </div>
     `
@@ -270,7 +270,7 @@ const jettyLocations = {
     `
     <div class="flex items-center space-x-2">
       <img src="https://www.vectorlogo.zone/logos/google_maps/google_maps-icon.svg" alt="Waze" class="w-6 h-6">
-      <button onclick="window.open('https://waze.com/ul/hw1nuxx5j2')" 
+      <button onclick="window.open('https://maps.app.goo.gl/s55b3YD9e8i8UAjt7')" 
               class="text-blue-600 hover:underline font-medium">Tanjung Rhu Jetty</button>
     </div>
     `
@@ -395,7 +395,7 @@ packages.forEach(pkg => {
       
       if (action === "increase") {
         if (totalPeople >= 10) {
-          showToast("Maximum 10 people allowed per boat (including adults and children).");
+          showToast("⚠️ Maximum 10 people allowed per boat (including adults and children).");
           return;
         }
         quantities[type]++;

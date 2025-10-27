@@ -39,6 +39,9 @@ $routes->get('/vendor/bookings', 'VendorController::bookings');
 // Vendor Earnings
 $routes->get('/vendor/earnings', 'VendorController::earnings');
 
+$routes->get('/vendor/calendar', 'VendorController::calendars');
+$routes->get('/vendor/calendarData', 'VendorController::calendarData');
+
 
 // Admin login
 $routes->get('admin/login', 'AdminAuth::login');
@@ -54,6 +57,10 @@ $routes->get('/admin/rejectPackage/(:num)', 'AdminController::rejectPackage/$1')
 $routes->get('/admin/vendors', 'AdminController::vendors');
 $routes->get('/admin/packages', 'AdminController::packages');
 $routes->get('/admin/report', 'ReportController::packageReport');
+$routes->get('/admin/calendar', 'AdminController::calendars');
+$routes->get('/admin/calendarData', 'AdminController::calendarData');
+$routes->get('/admin/statistic', 'AdminController::statistics');
+
 
 
 

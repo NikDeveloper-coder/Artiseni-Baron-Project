@@ -16,48 +16,51 @@
 </head>
 <body class="bg-white text-gray-800">
 
-  <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-4 sticky top-0 z-50">
-    <div class="flex justify-between items-center">
-      <!-- Logo -->
-      <div class="flex items-center space-x-2">
-          <a href="<?= base_url('/') ?>" class="block">
-              <img src="/logo.png" alt="Logo" class="h-8 w-auto"> 
-          </a>
-          <h1 class="text-2xl font-semibold hover:font-bold transition">
-              <a href="<?= base_url('/') ?>">Mangrove Tour</a>
-          </h1>
-      </div>
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
+    
+    <h1 id="logo-text" class="text-2xl font-extrabold tracking-tight text-white transition-colors duration-500">
+      <a href="<?= base_url('/') ?>">PayauTrip</a>
+    </h1>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-6">
-        <a href="<?= base_url('/') ?>" class="text-black font-semibold hover:underline hover:font-bold transition">Home</a>
-        <a href="#about" class="text-black font-semibold hover:underline hover:font-bold transition">About Us</a>
-        <a href="<?= site_url('packageBooking') ?>" class="text-black font-semibold hover:underline hover:font-bold transition">Book Now</a>
-        <a href="#gallery" class="text-black font-semibold hover:underline hover:font-bold transition">Gallery</a>
-        
-      </nav>
-
-      <!-- Mobile Menu Button -->
-      <button id="menu-btn" class="md:hidden text-black focus:outline-none">
-        <!-- Hamburger Icon -->
-        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <!-- Close Icon -->
-        <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden flex-col space-y-3 bg-white rounded-lg p-0 mt-3 shadow-lg">
-      <a href="<?= base_url('/') ?>" class="block px-4 py-2 text-black hover:underline hover:font-bold">Home</a>
-      <a href="#about" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">About Us</a>
-      <a href="<?= site_url('packageBooking') ?>" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Book Now</a>
-      <a href="#gallery" class="block px-4 py-2 text-black font-semibold hover:underline hover:font-bold">Gallery</a>
+    <!-- Desktop Navigation -->
+    <nav id="nav-links" class="hidden md:flex space-x-8">
+      <a href="<?= base_url('/') ?>" class="nav-item relative text-white font-semibold transition duration-300 group">Home
+        <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+      </a>
+      <a href="#about" class="nav-item relative text-white font-semibold transition duration-300 group">About Us
+        <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+      </a>
+      <a href="<?= site_url('packageBooking') ?>" class="nav-item relative text-white font-semibold transition duration-300 group">Book Now
+        <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+      </a>
+      <a href="#gallery" class="nav-item relative text-white font-semibold transition duration-300 group">Gallery
+        <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+      </a>
     </nav>
-  </header>
+
+    <!-- Mobile Menu Button -->
+    <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110">
+      <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-white/90 backdrop-blur-md rounded-xl shadow-lg mx-4 mt-3 space-y-2">
+    <a href="<?= base_url('/') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">Home</a>
+    <a href="#about" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">About Us</a>
+    <a href="<?= site_url('packageBooking') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">Book Now</a>
+    <a href="#gallery" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">Gallery</a>
+  </nav>
+</header>
+
+
+
 
   <!-- Hero Section -->
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
@@ -360,34 +363,42 @@
 <script src="<?= base_url('assets/js/script.js') ?>"></script>
 
 <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const menuBtn = document.getElementById('menu-btn');
-            const menuIcon = document.getElementById('menu-icon');
-            const closeIcon = document.getElementById('close-icon');
-            const mobileMenu = document.getElementById('mobile-menu');
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+  const header = document.getElementById('main-header');
+  const logoText = document.getElementById('logo-text');
+  const navLinks = document.querySelectorAll('.nav-item');
+  const menuBtnIcon = document.getElementById('menu-btn');
 
-            if (!menuBtn || !mobileMenu) {
-                console.warn("Menu elements not found on this page.");
-                return;
-            }
+  // Toggle mobile menu
+  menuBtn.addEventListener('click', () => {
+    menu.classList.toggle('max-h-0');
+    menu.classList.toggle('max-h-[300px]');
+    menuIcon.classList.toggle('hidden');
+    closeIcon.classList.toggle('hidden');
+  });
 
-            menuBtn.addEventListener('click', () => {
-                const isOpen = mobileMenu.classList.contains('max-h-60');
-
-                if (isOpen) {
-                mobileMenu.classList.remove('max-h-60', 'p-3');
-                mobileMenu.classList.add('max-h-0', 'p-0');
-                menuIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-                } else {
-                mobileMenu.classList.remove('max-h-0', 'p-0');
-                mobileMenu.classList.add('max-h-60', 'p-3');
-                menuIcon.classList.add('hidden');
-                closeIcon.classList.remove('hidden');
-                }
-            });
-            });
-    </script>
+  // Transparent → Glassy + color switch
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('bg-white/60', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/30');
+      logoText.classList.replace('text-white', 'text-blue-700');
+      navLinks.forEach(link => {
+        link.classList.replace('text-white', 'text-gray-800');
+      });
+      menuBtnIcon.classList.replace('text-white', 'text-gray-800');
+    } else {
+      header.classList.remove('bg-white/60', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/30');
+      logoText.classList.replace('text-blue-700', 'text-white');
+      navLinks.forEach(link => {
+        link.classList.replace('text-gray-800', 'text-white');
+      });
+      menuBtnIcon.classList.replace('text-gray-800', 'text-white');
+    }
+  });
+</script>
 
 </body>
 </html>

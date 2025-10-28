@@ -21,8 +21,8 @@
     <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-4 sticky top-0 z-50">
     <div class="flex justify-between items-center">
       <!-- Logo -->
-      <h1 class="text-2xl font-semibold hover:font-bold transition">
-        <a href="<?= base_url('/') ?>">Mangrove Tour</a>
+      <h1 class="text-2xl font-bold  transition text-blue-600">
+        <a href="<?= base_url('/') ?>">PayauTrip</a>
       </h1>
 
       <!-- Desktop Navigation -->

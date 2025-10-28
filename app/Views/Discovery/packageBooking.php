@@ -18,7 +18,7 @@
 
 <body class="bg-gray-100 text-gray-800">
 
-    <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-4 sticky top-0 z-50">
+    <header class="bg-white/40 backdrop-blur-md border-b border-white/30 shadow p-2 sticky top-0 z-50">
     <div class="flex justify-between items-center">
       <!-- Logo -->
       <h1 class="text-2xl font-bold  transition text-blue-600">
@@ -251,7 +251,6 @@
             <div class="md:flex md:justify-between">
                 <div class="mb-6 md:mb-0">
                     <a href="<?= base_url('/') ?>" class="flex items-center">
-                        <img src="" class="h-8 me-3" alt="Logo" />
                         <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip</span>
                     </a>
                 </div>

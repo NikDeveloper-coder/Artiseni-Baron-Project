@@ -615,7 +615,7 @@ customerForm.addEventListener("submit", async (e) => {
     email: document.getElementById("custEmail").value,
     phone: document.getElementById("custPhone").value,
     package: selectedPkg,
-    date: formattedDate,
+    date: dateValue,
     time: document.getElementById("timePicker")?.value || "Not selected",
     adults: quantities?.adult || 0,
     children: quantities?.children || 0,

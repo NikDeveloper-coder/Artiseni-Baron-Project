@@ -4,158 +4,130 @@ namespace App\Controllers;
 
 use App\Models\VendorModel;
 use App\Models\PackageModel;
-use App\Models\BookingModel;
+use App\Models\BookingModels;
 
 class VendorController extends BaseController
 {
-    protected $vendorModel;
-    protected $packageModel;
-    protected $bookingModel;
-
-    public function __construct()
-    {
-        $this->vendorModel = new VendorModel();
-        $this->packageModel = new PackageModel();
-        $this->bookingModel = new BookingModel();
-    }
-
-    // ==========================
-    // MAIN DASHBOARD
-    // ==========================
+    // Dashboard
     public function dashboard()
     {
-        $vendorId = session()->get('vendor_id');
-        if (!$vendorId) {
-            return redirect()->to('/vendor/login')->with('error', 'Please login first.');
+        $vendorModel = new VendorModel();
+        $packageModel = new PackageModel();
+        $bookingModel = new \App\Models\BookingModels();
+
+        $filter = $this->request->getGet('filter');
+        $start_date = $this->request->getGet('start_date');
+        $end_date = $this->request->getGet('end_date');
+        $sortCol = $this->request->getGet('sortCol') ?? 'created_at';
+        $sortDir = $this->request->getGet('sortDir') ?? 'desc';
+
+        // ✅ Show each booking individually instead of totals
+        $builder = $bookingModel
+            ->select('id, name, package, total, DATE(created_at) as date, status')
+            ->orderBy($sortCol, $sortDir);
+
+        if ($filter === 'month') {
+            $builder->where('MONTH(created_at)', date('m'))
+                ->where('YEAR(created_at)', date('Y'));
+        } elseif ($filter === 'custom' && $start_date && $end_date) {
+            $builder->where('DATE(created_at) >=', $start_date)
+                ->where('DATE(created_at) <=', $end_date);
         }
 
-        $vendor = $this->vendorModel->find($vendorId);
-        $packages = $this->packageModel->where('vendor_id', $vendorId)->findAll();
-        $bookings = $this->bookingModel
-            ->select('bookings.*, packages.package_name')
-            ->join('packages', 'packages.package_id = bookings.package_id')
-            ->where('packages.vendor_id', $vendorId)
+        $bookings = $builder->findAll();
+
+        $data = [
+            'totalVendors' => $vendorModel->countAllResults(),
+            'totalPackages' => $packageModel->countAllResults(),
+            'totalBookings' => $bookingModel->countAllResults(),
+            'bookings' => $bookings,
+            'filter' => $filter,
+            'start_date' => $start_date,
+            'end_date' => $end_date,
+            'sortCol' => $sortCol,
+            'sortDir' => $sortDir,
+            'title' => 'Dashboard'
+        ];
+
+        return view('vendor/dashboard', $data);
+    }
+
+    // Vendors page
+
+
+    // ===========================
+    // 📅 Booking Calendar Feature
+    // ===========================
+    public function calendar()
+    {
+        $bookingModel = new \App\Models\BookingModels();
+
+        $bookings = $bookingModel
+            ->select('id, name, package, date, time, total, status')
+            ->orderBy('date', 'ASC')
             ->findAll();
 
-        return view('vendor/dashboard', [
-            'vendor' => $vendor,
-            'packages' => $packages,
-            'bookings' => $bookings
-        ]);
+        $events = [];
+        foreach ($bookings as $b) {
+            $events[] = [
+                'id' => $b['id'],
+                'title' => "{$b['package']} ({$b['status']})",
+                'start' => $b['date'],
+                'description' => "Customer: {$b['name']} | Time: {$b['time']} | RM {$b['total']}",
+                'color' => match (strtolower($b['status'])) {
+                    'paid' => '#16a34a',
+                    'pending' => '#facc15',
+                    'cancelled' => '#ef4444',
+                    default => '#3b82f6'
+                }
+            ];
+        }
+
+        $data = [
+            'title' => 'Booking Calendar',
+            'events' => json_encode($events)
+        ];
+
+        return view('vendor/calendar_view', $data);
     }
 
-    // ==========================
-    // MY PACKAGES PAGE
-    // ==========================
-    public function packages()
+    public function calendars()
     {
-        $vendorId = session()->get('vendor_id');
-        if (!$vendorId) {
-            return redirect()->to('/vendor/login')->with('error', 'Please login first.');
-        }
-
-        $packages = $this->packageModel->where('vendor_id', $vendorId)->findAll();
-
-        return view('vendor/packages', ['packages' => $packages]);
+        $data['title'] = 'Booking Calendar';
+        return view('vendor/calendar_view', $data);
     }
 
-    // ==========================
-    // BOOKINGS PAGE
-    // ==========================
-    public function bookings()
+    // Calendar data endpoint (returns JSON)
+    public function calendarData()
     {
-        $vendorId = session()->get('vendor_id');
-        if (!$vendorId) {
-            return redirect()->to('/vendor/login')->with('error', 'Please login first.');
+        $bookingModel = new \App\Models\BookingModels();
+
+        // Make sure your table has a 'date' column
+        $bookings = $bookingModel->select('id, name, package, date, status')->findAll();
+
+        $events = [];
+        foreach ($bookings as $b) {
+            // Color based on status
+            $color = '#3b82f6'; // default blue
+            if (strtolower($b['status']) === 'confirmed') {
+                $color = '#22c55e'; // green
+            } elseif (strtolower($b['status']) === 'pending') {
+                $color = '#facc15'; // yellow
+            } elseif (strtolower($b['status']) === 'cancelled') {
+                $color = '#ef4444'; // red
+            }
+
+            $events[] = [
+                'id' => $b['id'],
+                'title' => $b['package'] . ' - ' . $b['name'],
+                'start' => $b['date'], // 🗓 must exist in DB
+                'backgroundColor' => $color,
+                'borderColor' => $color,
+            ];
         }
 
-        $bookings = $this->bookingModel
-            ->select('bookings.*, packages.package_name, packages.price_per_person, (bookings.number_of_people * packages.price_per_person) as total_price')
-            ->join('packages', 'packages.package_id = bookings.package_id')
-            ->where('packages.vendor_id', $vendorId)
-            ->findAll();
-
-
-        return view('vendor/bookings', ['bookings' => $bookings]);
+        return $this->response->setJSON($events);
     }
 
-    // ==========================
-    // PROFILE PAGE
-    // ==========================
-    public function profile()
-    {
-        $vendorId = session()->get('vendor_id');
-        if (!$vendorId) {
-            return redirect()->to('/vendor/login')->with('error', 'Please login first.');
-        }
 
-        $vendor = $this->vendorModel->find($vendorId);
-
-        return view('vendor/profile', ['vendor' => $vendor]);
-    }
-
-    // ==========================
-    // ADD PACKAGE
-    // ==========================
-    public function create()
-    {
-        $vendorId = session()->get('vendor_id');
-        if (!$vendorId) {
-            return redirect()->to('/vendor/login')->with('error', 'Please login first.');
-        }
-
-        $vendor = $this->vendorModel->find($vendorId);
-        $packages = $this->packageModel->where('vendor_id', $vendorId)->findAll();
-        $bookings = $this->bookingModel
-            ->select('bookings.*, packages.package_name')
-            ->join('packages', 'packages.package_id = bookings.package_id')
-            ->where('packages.vendor_id', $vendorId)
-            ->findAll();
-
-        return view('vendor/dashboard', [
-            'vendor' => $vendor,
-            'packages' => $packages,
-            'bookings' => $bookings
-        ]);
-    }
-
-    public function store()
-    {
-        $vendorId = session()->get('vendor_id');
-        if (!$vendorId) {
-            return redirect()->to('/vendor/login')->with('error', 'Please login first.');
-        }
-
-        $validation = \Config\Services::validation();
-        $validation->setRules([
-            'package_name' => 'required',
-            'package_description' => 'required',
-            'price_per_person' => 'required|numeric',
-            'image_url' => 'uploaded[image_url]|max_size[image_url,2048]|is_image[image_url]',
-        ]);
-
-        if (!$this->validate($validation->getRules())) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
-        }
-
-        $packageImage = $this->request->getFile('image_url');
-        if ($packageImage && $packageImage->isValid()) {
-            $packageImageName = $packageImage->getRandomName();
-            $packageImage->move(FCPATH . 'uploads/packages/', $packageImageName);
-        } else {
-            $packageImageName = null;
-        }
-
-        $this->packageModel->insert([
-            'vendor_id' => $vendorId,
-            'package_name' => $this->request->getPost('package_name'),
-            'description' => $this->request->getPost('package_description'),
-            'price_per_person' => $this->request->getPost('price_per_person'),
-            'image_url' => $packageImageName,
-            'status' => 'pending_approval',
-            'created_at' => date('Y-m-d H:i:s')
-        ]);
-
-        return redirect()->to('/vendor/packages')->with('success', 'Package submitted successfully!');
-    }
 }

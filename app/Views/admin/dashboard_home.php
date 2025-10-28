@@ -1,23 +1,7 @@
 <?= $this->extend('admin/admin_dashboard') ?>
 <?= $this->section('content') ?>
 
-<?php
-// Calculate totals
-$totalBookings = 0;
-$totalEarnings = 0;
-$totalCommission = 0;
-
-if (!empty($packages)) {
-    foreach ($packages as $p) {
-        $commission = $p['earnings'] * 0.1;
-        $totalBookings += $p['total_bookings'];
-        $totalEarnings += $p['earnings'];
-        $totalCommission += $commission;
-    }
-}
-?>
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
     <div class="bg-white shadow rounded p-6 text-center">
         <h2 class="text-xl font-bold mb-2">Total Vendors</h2>
         <p class="text-3xl font-semibold"><?= $totalVendors ?></p>
@@ -27,85 +11,150 @@ if (!empty($packages)) {
         <h2 class="text-xl font-bold mb-2">Total Packages</h2>
         <p class="text-3xl font-semibold"><?= $totalPackages ?></p>
     </div>
-</div>
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-    <div class="bg-white shadow rounded p-6 text-center">
-        <h2 class="text-xl font-bold mb-2">Total Earnings</h2>
-        <p class="text-3xl font-semibold">RM <?= number_format($totalEarnings, 2) ?></p>
-    </div>
 
     <div class="bg-white shadow rounded p-6 text-center">
-        <h2 class="text-xl font-bold mb-2">Total Commission</h2>
-        <p class="text-3xl font-semibold">RM <?= number_format($totalCommission, 2) ?></p>
+        <h2 class="text-xl font-bold mb-2">Total Bookings</h2>
+        <p class="text-3xl font-semibold"><?= $totalBookings ?></p>
     </div>
 </div>
 
-<!-- Earnings Table -->
-<div class="bg-white p-4 rounded shadow">
-    <h2 class="text-xl font-bold mb-4">Package Earnings</h2>
+<!-- Filter + Date Picker -->
+<div class="bg-white p-6 rounded shadow mb-6">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Filter Bookings</h2>
+        <!-- ✅ PDF Button -->
+        <button id="printPDF"
+            class="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700 transition">
+            🖨️ Print PDF
+        </button>
+    </div>
 
-    <!-- Filter -->
-    <form method="get" class="mb-4 flex flex-wrap gap-2 items-center">
-        <select name="filter" class="p-2 border rounded">
-            <option value="all" <?= (service('request')->getGet('filter') == 'all') ? 'selected' : '' ?>>All Time</option>
-            <option value="month" <?= (service('request')->getGet('filter') == 'month') ? 'selected' : '' ?>>This Month</option>
-            <option value="custom" <?= (service('request')->getGet('filter') == 'custom') ? 'selected' : '' ?>>Custom Range</option>
+    <form method="get" class="flex flex-wrap gap-3 items-center bg-gray-50 p-3 rounded-lg border border-gray-200">
+        <select name="filter" class="p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+            <option value="all" <?= ($filter == 'all') ? 'selected' : '' ?>>All Time</option>
+            <option value="month" <?= ($filter == 'month') ? 'selected' : '' ?>>This Month</option>
+            <option value="custom" <?= ($filter == 'custom') ? 'selected' : '' ?>>Custom Range</option>
         </select>
 
-        Start Date<input type="date" name="start_date" value="<?= esc(service('request')->getGet('start_date')) ?>" class="p-2 border rounded">
-        End Date<input type="date" name="end_date" value="<?= esc(service('request')->getGet('end_date')) ?>" class="p-2 border rounded">
+        <div class="flex items-center gap-2">
+            <label class="text-sm text-gray-600">Start:</label>
+            <input id="startDate" name="start_date"
+                value="<?= esc($start_date) ?>"
+                class="p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 w-44"
+                placeholder="Select start date">
+        </div>
 
-        <select name="sort" class="p-2 border rounded">
-            <option value="asc" <?= (service('request')->getGet('sort') == 'asc') ? 'selected' : '' ?>>Earnings ↑</option>
-            <option value="desc" <?= (service('request')->getGet('sort') == 'desc') ? 'selected' : '' ?>>Earnings ↓</option>
+        <div class="flex items-center gap-2">
+            <label class="text-sm text-gray-600">End:</label>
+            <input id="endDate" name="end_date"
+                value="<?= esc($end_date) ?>"
+                class="p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 w-44"
+                placeholder="Select end date">
+        </div>
+
+        <select name="sortDir" class="p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+            <option value="asc" <?= ($sortDir == 'asc') ? 'selected' : '' ?>>Date ↑</option>
+            <option value="desc" <?= ($sortDir == 'desc') ? 'selected' : '' ?>>Date ↓</option>
         </select>
 
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Apply</button>
+        <button type="submit"
+            class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+            Apply
+        </button>
     </form>
+</div>
 
-    <table class="min-w-full bg-white border border-gray-300 rounded">
+<!-- Booking List -->
+<div class="bg-white p-6 rounded shadow" id="bookingTableSection">
+    <h2 class="text-xl font-bold mb-4">Booking List</h2>
+
+    <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden" id="bookingTable">
         <thead>
-            <tr class="bg-gray-200">
-                <th class="px-4 py-2 border">Package Name</th>
-                <th class="px-4 py-2 border">Bookings</th>
-                <th class="px-4 py-2 border">Earnings (RM)</th>
-                <th class="px-4 py-2 border">Commission (10%)</th>
-                <th class="px-4 py-2 border">Date Range</th>
+            <tr class="bg-gray-200 text-gray-700">
+                <th class="px-4 py-2 border">#</th>
+                <th class="px-4 py-2 border">Customer Name</th>
+                <th class="px-4 py-2 border">Package</th>
+                <th class="px-4 py-2 border">Amount (RM)</th>
+                <th class="px-4 py-2 border">Status</th>
+                <th class="px-4 py-2 border">Date</th>
             </tr>
         </thead>
         <tbody>
-            <?php if (!empty($packages)): ?>
-                <?php foreach ($packages as $package): ?>
-                    <?php $commission = $package['earnings'] * 0.1; ?>
-                    <tr class="hover:bg-gray-100">
-                        <td class="px-4 py-2 border"><?= esc($package['package']) ?></td>
-                        <td class="px-4 py-2 border"><?= $package['total_bookings'] ?></td>
-                        <td class="px-4 py-2 border"><?= number_format($package['earnings'], 2) ?></td>
-                        <td class="px-4 py-2 border"><?= number_format($commission, 2) ?></td>
-                        <td class="px-4 py-2 border"><?= $package['start_date'] ?> → <?= $package['end_date'] ?></td>
+            <?php if (!empty($bookings)): ?>
+                <?php foreach ($bookings as $index => $b): ?>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-2 border text-center"><?= $index + 1 ?></td>
+                        <td class="px-4 py-2 border"><?= esc($b['name']) ?></td>
+                        <td class="px-4 py-2 border"><?= esc($b['package']) ?></td>
+                        <td class="px-4 py-2 border"><?= number_format($b['total'], 2) ?></td>
+                        <td class="px-4 py-2 border">
+                            <span class="px-2 py-1 rounded text-white text-sm
+                                <?= match(strtolower($b['status'])) {
+                                    'paid' => 'bg-green-600',
+                                    'pending' => 'bg-yellow-500',
+                                    'cancelled' => 'bg-red-500',
+                                    default => 'bg-gray-500'
+                                } ?>">
+                                <?= ucfirst($b['status']) ?>
+                            </span>
+                        </td>
+                        <td class="px-4 py-2 border">
+                            <?= date('F j, Y', strtotime($b['date'])) ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
-
-                <!-- Total Row -->
-                <tr class="bg-gray-100 font-bold">
-                    <td class="px-4 py-2 border text-right">TOTAL</td>
-                    <td class="px-4 py-2 border"><?= $totalBookings ?></td>
-                    <td class="px-4 py-2 border"><?= number_format($totalEarnings, 2) ?></td>
-                    <td class="px-4 py-2 border"><?= number_format($totalCommission, 2) ?></td>
-                    <td class="px-4 py-2 border">—</td>
-                </tr>
             <?php else: ?>
                 <tr>
-                    <td colspan="5" class="text-center p-4 text-gray-500">No records found</td>
+                    <td colspan="6" class="text-center p-4 text-gray-500">No bookings found</td>
                 </tr>
             <?php endif; ?>
         </tbody>
     </table>
-
-    <a href="<?= site_url('admin/report') ?>" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
-        Print PDF Report
-    </a>
 </div>
+
+<!-- Flatpickr (Calendar Picker) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<!-- ✅ jsPDF + autoTable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Flatpickr
+    flatpickr("#startDate", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "F j, Y",
+        allowInput: true
+    });
+
+    flatpickr("#endDate", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "F j, Y",
+        allowInput: true
+    });
+
+    // ✅ Print PDF Function
+    document.getElementById("printPDF").addEventListener("click", function() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.text("Booking Report", 14, 15);
+        doc.autoTable({
+            html: "#bookingTable",
+            startY: 25,
+            theme: "striped",
+            headStyles: { fillColor: [66, 133, 244] },
+            styles: { fontSize: 10 }
+        });
+
+        const date = new Date().toISOString().split('T')[0];
+        doc.save(`booking_report_${date}.pdf`);
+    });
+});
+</script>
 
 <?= $this->endSection() ?>

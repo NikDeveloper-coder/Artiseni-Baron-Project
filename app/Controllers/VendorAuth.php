@@ -57,7 +57,7 @@ class VendorAuth extends BaseController
     // Show login form
     public function login()
     {
-        return view('vendor/vendor_login');
+        return view('vendor/login');
     }
 
     // Handle login form submission
@@ -82,7 +82,7 @@ class VendorAuth extends BaseController
                 'vendor_name' => $vendor['vendor_name'],
                 'isLoggedIn' => true
             ]);
-            return redirect()->to('vendor-package/create');
+            return redirect()->to('vendor/dashboard');
         } else {
             return redirect()->back()->with('error', 'Invalid email or password')->withInput();
         }

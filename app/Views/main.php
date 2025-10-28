@@ -66,7 +66,7 @@
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
     <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
-      <img src="/assets/images/Mangrove (1).png" alt="Hero Background" 
+      <img src="/assets/images/Kayak Tour (7).png" alt="Hero Background" 
           class="w-full h-full object-cover animate-zoom-in-hero">
     </div>
 

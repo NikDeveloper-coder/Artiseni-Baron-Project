@@ -19,22 +19,22 @@
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500">
   <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
     
-    <h1 id="logo-text" class="text-2xl font-extrabold tracking-tight text-white transition-colors duration-500">
-      <a href="<?= base_url('/') ?>">PayauTrip</a>
+    <h1 id="logo-text" class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
+      <a href="<?= base_url('/') ?>">PayauTrip.com</a>
     </h1>
 
     <!-- Desktop Navigation -->
     <nav id="nav-links" class="hidden md:flex space-x-8">
-      <a href="<?= base_url('/') ?>" class="nav-item relative text-white font-semibold transition duration-300 group">Home
+      <a href="<?= base_url('/') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">Home
         <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
       </a>
-      <a href="#about" class="nav-item relative text-white font-semibold transition duration-300 group">About Us
+      <a href="#about" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">About Us
         <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
       </a>
-      <a href="<?= site_url('packageBooking') ?>" class="nav-item relative text-white font-semibold transition duration-300 group">Book Now
+      <a href="<?= site_url('packageBooking') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">Book Now
         <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
       </a>
-      <a href="#gallery" class="nav-item relative text-white font-semibold transition duration-300 group">Gallery
+      <a href="#gallery" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">Gallery
         <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
       </a>
     </nav>
@@ -289,7 +289,7 @@
                 <div class="mb-6 md:mb-0">
                     <a href="<?= base_url('/') ?>" class="flex items-center">
                         <img src="" class="h-8 me-3" alt="Logo" />
-                        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip</span>
+                        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip.com</span>
                     </a>
                 </div>
                 <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">

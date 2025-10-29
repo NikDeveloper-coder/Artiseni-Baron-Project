@@ -22,7 +22,7 @@
     <div class="flex justify-between items-center">
       <!-- Logo -->
       <h1 class="text-2xl font-bold  transition text-blue-600">
-        <a href="<?= base_url('/') ?>">PayauTrip</a>
+        <a href="<?= base_url('/') ?>">PayauTrip.com</a>
       </h1>
 
       <!-- Desktop Navigation -->
@@ -251,7 +251,7 @@
             <div class="md:flex md:justify-between">
                 <div class="mb-6 md:mb-0">
                     <a href="<?= base_url('/') ?>" class="flex items-center">
-                        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip</span>
+                        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip.com</span>
                     </a>
                 </div>
                 <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">

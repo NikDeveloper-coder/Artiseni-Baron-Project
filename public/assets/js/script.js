@@ -634,7 +634,6 @@ customerForm.addEventListener("submit", async (e) => {
     const result = await res.json();
 
     if (result.success) {
-      alert("✅ Booking saved successfully!");
       window.location.href = result.redirect_url;
       bookingPopup.classList.add("hidden");
     } else {

@@ -26,7 +26,7 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
+        'hostname'     => '1ocalhost',
         'username'     => '',
         'password'     => '',
         'database'     => '',
@@ -48,7 +48,10 @@ class Database extends Config
             'date'     => 'Y-m-d',
             'datetime' => 'Y-m-d H:i:s',
             'time'     => 'H:i:s',
+
+
         ],
+
     ];
 
     //    /**

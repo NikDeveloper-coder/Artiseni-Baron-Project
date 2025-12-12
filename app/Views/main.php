@@ -20,7 +20,7 @@
   <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
     
     <h1 id="logo-text" class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
-      <a href="<?= base_url('/') ?>">PayauTrip.com</a>
+      <a href="<?= base_url('/') ?>">BARON GROUP.com</a>
     </h1>
 
     <!-- Desktop Navigation -->

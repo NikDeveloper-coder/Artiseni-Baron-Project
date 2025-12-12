@@ -13,7 +13,11 @@
         "php": "^8.1",
         "codeigniter4/framework": "^4.0",
         "dompdf/dompdf": "^3.1",
+<<<<<<< HEAD
         "guzzlehttp/guzzle": "^7.10"
+=======
+        "endroid/qr-code": "^6.0"
+>>>>>>> 114e1d5 (Physical Store)
     },
     "require-dev": {
         "fakerphp/faker": "^1.9",

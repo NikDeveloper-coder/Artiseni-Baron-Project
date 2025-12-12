@@ -74,7 +74,8 @@ $routes->group('booking', function($routes) {
 $routes->get('test-email', 'Testmail::index');
 
 
-
+$routes->get('physical-booking', 'PhysicalBooking::index');
+$routes->get('generate-physical-token', 'PhysicalBooking::generateToken');
 
 
 

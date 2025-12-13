@@ -5,10 +5,14 @@
         "This file is @generated automatically"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "content-hash": "1ad317f09b116652e99524ac36e72eac",
 =======
     "content-hash": "1c84e7c2422135b3a6698ae8f52867d9",
 >>>>>>> 114e1d5 (Physical Store)
+=======
+    "content-hash": "4b1011b78f1b63c5e7557a2f40d72957",
+>>>>>>> 406fddb (Merging)
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -346,9 +350,12 @@
         },
         {
 <<<<<<< HEAD
+<<<<<<< HEAD
             "name": "guzzlehttp/guzzle",
             "version": "7.10.0",
 =======
+=======
+>>>>>>> 406fddb (Merging)
             "name": "endroid/qr-code",
             "version": "6.0.9",
             "source": {
@@ -421,9 +428,14 @@
             "time": "2025-07-13T19:59:45+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "laminas/laminas-escaper",
             "version": "2.17.0",
 >>>>>>> 114e1d5 (Physical Store)
+=======
+            "name": "guzzlehttp/guzzle",
+            "version": "7.10.0",
+>>>>>>> 406fddb (Merging)
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",

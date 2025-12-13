@@ -5,3 +5,32 @@
   .animate-zoom-in {
     animation: zoomIn 10s ease-in-out forwards;
   }
+
+  .animate-zoom-in-hero {
+    animation: zoomIn 20s ease-in-out forwards;
+  }
+
+
+ /* Gradient accent line */
+  #mainHeader::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #60a5fa, #2dd4bf);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  #mainHeader.scrolled::after {
+    opacity: 1;
+  }
+
+  #toastMessage {
+    transform: scale(0.85);
+  }
+  #toastMessage.opacity-100 {
+    transform: scale(1);
+  }

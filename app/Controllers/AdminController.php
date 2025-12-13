@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Models\VendorModel;
 use App\Models\PackageModel;
-use App\Models\BookingModel;
+use App\Models\BookingModels;
 
 class AdminController extends BaseController
 {
@@ -13,51 +13,34 @@ class AdminController extends BaseController
     {
         $vendorModel = new VendorModel();
         $packageModel = new PackageModel();
-        $bookingModel = new BookingModel();
+        $bookingModel = new \App\Models\BookingModels();
 
-        // GET parameters
-        $filter = $this->request->getGet('filter');     // all | month | custom
-        $start_date = $this->request->getGet('start_date'); // custom filter
-        $end_date = $this->request->getGet('end_date');   // custom filter
-        $sortCol = $this->request->getGet('sortCol') ?? 'earnings'; // sort by earnings/bookings
-        $sortDir = $this->request->getGet('sortDir') ?? 'asc';      // asc/desc
+        $filter = $this->request->getGet('filter');
+        $start_date = $this->request->getGet('start_date');
+        $end_date = $this->request->getGet('end_date');
+        $sortCol = $this->request->getGet('sortCol') ?? 'created_at';
+        $sortDir = $this->request->getGet('sortDir') ?? 'desc';
 
-        // Earnings + Booking count query
+        // ✅ Show each booking individually instead of totals
         $builder = $bookingModel
-            ->select('
-        bookings.package_id,
-        packages.package_name,
-        COUNT(bookings.booking_id) as total_bookings,
-        SUM(bookings.number_of_people * packages.price_per_person) as earnings,
-        MIN(DATE(bookings.created_at)) as start_date,
-        MAX(DATE(bookings.created_at)) as end_date
-    ')
-            ->join('packages', 'packages.package_id = bookings.package_id')
-            ->groupBy('bookings.package_id, packages.package_name');
+            ->select('id, name, package, total, DATE(created_at) as date, status')
+            ->orderBy($sortCol, $sortDir);
 
-
-        // Filters
         if ($filter === 'month') {
-            $builder->where('MONTH(bookings.created_at)', date('m'))
-                ->where('YEAR(bookings.created_at)', date('Y'));
+            $builder->where('MONTH(created_at)', date('m'))
+                ->where('YEAR(created_at)', date('Y'));
         } elseif ($filter === 'custom' && $start_date && $end_date) {
-            $builder->where('DATE(bookings.created_at) >=', $start_date)
-                ->where('DATE(bookings.created_at) <=', $end_date);
+            $builder->where('DATE(created_at) >=', $start_date)
+                ->where('DATE(created_at) <=', $end_date);
         }
 
-        // Sorting
-        if (in_array($sortCol, ['earnings', 'total_bookings']) && in_array($sortDir, ['asc', 'desc'])) {
-            $builder->orderBy($sortCol, strtoupper($sortDir));
-        }
+        $bookings = $builder->findAll();
 
-        $earningsData = $builder->findAll();
-
-        // Dashboard counters
         $data = [
             'totalVendors' => $vendorModel->countAllResults(),
             'totalPackages' => $packageModel->countAllResults(),
             'totalBookings' => $bookingModel->countAllResults(),
-            'packages' => $earningsData,
+            'bookings' => $bookings,
             'filter' => $filter,
             'start_date' => $start_date,
             'end_date' => $end_date,
@@ -154,4 +137,82 @@ class AdminController extends BaseController
 
         return redirect()->back()->with('success', 'Package rejected.');
     }
+
+    // ===========================
+    // 📅 Booking Calendar Feature
+    // ===========================
+    public function calendar()
+    {
+        $bookingModel = new \App\Models\BookingModels();
+
+        $bookings = $bookingModel
+            ->select('id, name, package, date, time, total, status')
+            ->orderBy('date', 'ASC')
+            ->findAll();
+
+        $events = [];
+        foreach ($bookings as $b) {
+            $events[] = [
+                'id' => $b['id'],
+                'title' => "{$b['package']} ({$b['status']})",
+                'start' => $b['date'],
+                'description' => "Customer: {$b['name']} | Time: {$b['time']} | RM {$b['total']}",
+                'color' => match (strtolower($b['status'])) {
+                    'paid' => '#16a34a',
+                    'pending' => '#facc15',
+                    'cancelled' => '#ef4444',
+                    default => '#3b82f6'
+                }
+            ];
+        }
+
+        $data = [
+            'title' => 'Booking Calendar',
+            'events' => json_encode($events)
+        ];
+
+        return view('admin/calendar_view', $data);
+    }
+
+    public function calendars()
+    {
+        $data['title'] = 'Booking Calendar';
+        return view('admin/calendar_view', $data);
+    }
+
+    // Calendar data endpoint (returns JSON)
+    public function calendarData()
+    {
+        $bookingModel = new \App\Models\BookingModels();
+
+        // Make sure your table has a 'date' column
+        $bookings = $bookingModel->select('id, name, package, date, status')->findAll();
+
+        $events = [];
+        foreach ($bookings as $b) {
+            // Color based on status
+            $color = '#3b82f6'; // default blue
+            if (strtolower($b['status']) === 'confirmed') {
+                $color = '#22c55e'; // green
+            } elseif (strtolower($b['status']) === 'pending') {
+                $color = '#facc15'; // yellow
+            } elseif (strtolower($b['status']) === 'cancelled') {
+                $color = '#ef4444'; // red
+            }
+
+            $events[] = [
+                'id' => $b['id'],
+                'title' => $b['package'] . ' - ' . $b['name'],
+                'start' => $b['date'], // 🗓 must exist in DB
+                'backgroundColor' => $color,
+                'borderColor' => $color,
+            ];
+        }
+
+        return $this->response->setJSON($events);
+    }
+
+
+
+
 }

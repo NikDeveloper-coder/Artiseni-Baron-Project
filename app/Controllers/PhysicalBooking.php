@@ -14,27 +14,21 @@ class PhysicalBooking extends Controller
     }
 
     // Generate token and show QR URL (for admin or setup)
-public function generateToken()
-{
-    $token = bin2hex(random_bytes(16));
-    $expiresAt = \CodeIgniter\I18n\Time::now()->addMinutes(30); // valid for 30 min
+    public function generateToken()
+    {
+        $token = bin2hex(random_bytes(16));
+        $expiresAt = \CodeIgniter\I18n\Time::now()->addMinutes(30); // valid for 30 min
 
-    $this->tokenModel->save([
-        'token' => $token,
-        'expires_at' => $expiresAt->toDateTimeString(),
-        'used' => 0,
-    ]);
+        $this->tokenModel->save([
+            'token' => $token,
+            'expires_at' => $expiresAt->toDateTimeString(),
+            'used' => 0,
+        ]);
 
-    $qrUrl = base_url("physical-booking?token=$token");
+        $qrUrl = base_url("physical-booking?token=$token");
 
-    // Google Chart API for QR code image
-    $qrCodeImg = "https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=" . urlencode($qrUrl);
-
-    echo "<h2>Physical Booking QR Code</h2>";
-    echo "<p>Scan this QR code physically to access the booking page.</p>";
-    echo "<img src='$qrCodeImg' alt='QR Code' style='width:200px;height:200px;' />";
-    echo "<p>Or open URL: <a href='$qrUrl'>$qrUrl</a></p>";
-}
+        return redirect()->to($qrUrl);
+    }
 
 
     // Show booking page only if valid token
@@ -42,33 +36,37 @@ public function generateToken()
     {
         $token = $this->request->getGet('token');
 
-        if (!$token) {
-            return redirect()->to('/unauthorized'); // Or show an error view
-        }
+        // STEP 1: First access via QR
+        if ($token) {
 
-        $tokenRecord = $this->tokenModel->where('token', $token)->first();
+            $tokenRecord = $this->tokenModel
+                ->where('token', $token)
+                ->first();
 
-        if (!$tokenRecord) {
-            return redirect()->to('/unauthorized');
-        }
+            if (!$tokenRecord) {
+                return redirect()->to('/unauthorized');
+            }
 
-        if ($tokenRecord['used']) {
-            return redirect()->to('/unauthorized');
-        }
+            if (Time::now()->isAfter($tokenRecord['expires_at'])) {
+                $this->tokenModel->delete($tokenRecord['id']);
+                return redirect()->to('/unauthorized');
+            }
 
-        $now = new \DateTime();
-        $expiresAt = new \DateTime($tokenRecord['expires_at']);
-        if ($now > $expiresAt) {
-            // delete token on expire
+            // ✅ Store session flag
+            session()->set('physical_booking_allowed', true);
+
+            // ✅ Delete token immediately
             $this->tokenModel->delete($tokenRecord['id']);
+
+            // ✅ Redirect to clean URL (NO TOKEN)
+            return redirect()->to('/physical-booking');
+        }
+
+        // STEP 2: Clean URL access
+        if (!session()->get('physical_booking_allowed')) {
             return redirect()->to('/unauthorized');
         }
 
-
-        // Mark token as used (optional, if you want one-time use)
-        $this->tokenModel->update($tokenRecord['id'], ['used' => 1]);
-
-        // Show booking form (load your booking view here)
-        return view('Discovery/package');
+        return view('physical_page/view');
     }
 }

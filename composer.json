@@ -15,6 +15,7 @@
         "dompdf/dompdf": "^3.1",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         "guzzlehttp/guzzle": "^7.10"
 =======
         "endroid/qr-code": "^6.0"
@@ -26,6 +27,12 @@
         "guzzlehttp/guzzle": "^7.10"
 
 >>>>>>> 406fddb (Merging)
+=======
+        "endroid/qr-code": "^6.0"
+=======
+        "guzzlehttp/guzzle": "^7.10"
+>>>>>>> main
+>>>>>>> nik
     },
     "require-dev": {
         "fakerphp/faker": "^1.9",

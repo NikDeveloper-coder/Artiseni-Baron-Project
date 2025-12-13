@@ -103,32 +103,32 @@
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" style="background: #023e8a">
         <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Private or Shared Adventures</h3>
-        <p class="text-sm">Tailor your experience with friends and family on a private boat, or join fellow travelers on shared tours.</p>
+        <h3 class="font-bold text-lg mb-1">Secure Booking</h3>
+        <p class="text-sm">Book with confidence – book directly with the hotel</p>
       </div>
 
       <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" data-aos-delay="150" style="background: #023e8a">
         <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Local Expertise</h3>
-        <p class="text-sm">With years of experience, we’ve perfected the art of safe and efficient Mangrove Tours in Langkawi.</p>
+        <h3 class="font-bold text-lg mb-1">Book with Confidence</h3>
+        <p class="text-sm">Customer support counter available at the hotel.</p>
       </div>
 
       <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" data-aos-delay="300" style="background:#023e8a">
         <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Trustworthy and Reliable</h3>
-        <p class="text-sm">Our monthly bookings speak volumes about our reputation as one of the most trusted companies for Mangrove Tours in Langkawi.</p>
+        <h3 class="font-bold text-lg mb-1">Booking Convenience & Flexibility</h3>
+        <p class="text-sm">Plan ahead and save time - Choose between private boat with family & friends or shared tours</p>
       </div>
 
       <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
           data-aos="zoom-in" data-aos-delay="450" style="background: #023e8a">
         <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Super Fast Booking</h3>
-        <p class="text-sm">Planning your next adventure has never been easier! With our super fast booking system, you can reserve your spot in just a few clicks—no waiting, no hassle.</p>
+        <h3 class="font-bold text-lg mb-1">Safe, Reliable & Trustworthy Operations</h3>
+        <p class="text-sm">Proven track record delivering customer satisfaction for Mangrove Tours in Langkawi.</p>
       </div>
     </div>
   </section>
@@ -330,8 +330,14 @@
             </div>
             <hr class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
             <div class="sm:flex sm:items-center sm:justify-between">
-                <span class="text-sm text-gray-300 sm:text-center dark:text-gray-400">© 2025 Politeknik Kuala
-                    Terengganu</span>
+                <span class="text-sm text-gray-300 sm:text-center dark:text-gray-400">Operated by: 
+                  DE BARON HOLIDAYS SDN BHD
+                  855648-A (KPL/LN 6195)
+                  No. 2, Jalan Lencongan Putra 3,
+                  Mukim Kuah 07000,
+                  Langkawi, Kedah Darul Aman,
+                  Malaysia.
+                </span>
                 <div class="flex mt-4 sm:justify-center sm:mt-0">
                     <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white">
                         <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"

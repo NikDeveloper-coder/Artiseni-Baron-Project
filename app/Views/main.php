@@ -292,7 +292,7 @@
                         <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip.com</span>
                     </a>
                 </div>
-                <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+                <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4">
                     <div>
                         <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Links</h2>
                         <ul class="text-gray-300 dark:text-gray-400 font-medium">
@@ -312,6 +312,17 @@
                             </li>
                             <li>
                                 <a href="#" class="hover:underline hover:text-white">Instagram</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Contact</h2>
+                        <ul class="text-gray-300 dark:text-gray-400 font-medium">
+                            <li class="mb-4">
+                                <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
+                            </li>
+                            <li>
+                                <a href="#" class="hover:underline hover:text-white">Gmail</a>
                             </li>
                         </ul>
                     </div>

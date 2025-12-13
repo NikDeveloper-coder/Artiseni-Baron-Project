@@ -4,11 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
     "content-hash": "1c84e7c2422135b3a6698ae8f52867d9",
-=======
     "content-hash": "1ad317f09b116652e99524ac36e72eac",
->>>>>>> main
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -345,7 +342,7 @@
             "time": "2024-04-29T13:26:35+00:00"
         },
         {
-<<<<<<< HEAD
+
             "name": "endroid/qr-code",
             "version": "6.0.9",
             "source": {
@@ -384,7 +381,6 @@
             "autoload": {
                 "psr-4": {
                     "Endroid\\QrCode\\": "src/"
-=======
             "name": "guzzlehttp/guzzle",
             "version": "7.10.0",
             "source": {
@@ -435,7 +431,6 @@
                 ],
                 "psr-4": {
                     "GuzzleHttp\\": "src/"
->>>>>>> main
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -444,7 +439,6 @@
             ],
             "authors": [
                 {
-<<<<<<< HEAD
                     "name": "Jeroen van den Enden",
                     "email": "info@endroid.nl"
                 }
@@ -468,8 +462,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-07-13T19:59:45+00:00"
-=======
+            "time": "2025-07-13T19:59:45+00:00",
                     "name": "Graham Campbell",
                     "email": "hello@gjcampbell.co.uk",
                     "homepage": "https://github.com/GrahamCampbell"
@@ -735,7 +728,6 @@
                 }
             ],
             "time": "2025-08-23T21:21:41+00:00"
->>>>>>> main
         },
         {
             "name": "laminas/laminas-escaper",

@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mangrove Tour</title>
+  <title>Cuti Cuti Baron</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
 
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
+
 
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
@@ -22,7 +24,7 @@
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
 
       <h1 id="logo-text" class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
-        <a href="<?= base_url('/') ?>">BARON GROUP.com</a>
+        <a href="<?= base_url('/') ?>">Cuti Cuti Baron</a>
       </h1>
 
       <!-- Desktop Navigation -->
@@ -82,13 +84,13 @@
     <!-- Content Box -->
     <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down">
 
+        <h3 class="text-4xl font-bold mb-6 text-white" data-aos="fade-up">What To Expect
+    </h3>
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
       <!-- Title -->
-      <h1 class="text-5xl font-bold text-white mb-4">
-        The <span class="" style="color: #B2BEB5">Mangrove</span> Tour
-      </h1>
+
 
       <!-- Description -->
       <p class="text-white mb-6 font-semibold">
@@ -207,168 +209,179 @@
   -->
 
   <!-- Footer -->
-  <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
-        <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
-            <div class="md:flex md:justify-between">
-                <div class="mb-6 md:mb-0">
-                    <a href="<?= base_url('/') ?>" class="flex items-center">
-                        <img src="" class="h-8 me-3" alt="Logo" />
-                        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip.com</span>
-                    </a>
-                </div>
-                <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4">
-                    <div>
-                        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Links</h2>
-                        <ul class="text-gray-300 dark:text-gray-400 font-medium">
-                            <li class="mb-4">
-                                <a href="<?= base_url('/') ?>" class="hover:underline hover:text-white">Home</a>
-                            </li>
-                            <li>
-                                <a href="<?= site_url('packageBooking') ?>" class="hover:underline hover:text-white">Book Now</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
-                        <ul class="text-gray-300 dark:text-gray-400 font-medium">
-                            <li class="mb-4">
-                                <a href="#" class="hover:underline hover:text-white">Facebook</a>
-                            </li>
-                            <li>
-                                <a href="#" class="hover:underline hover:text-white">Instagram</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Contact</h2>
-                        <ul class="text-gray-300 dark:text-gray-400 font-medium">
-                            <li class="mb-4">
-                                <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
-                            </li>
-                            <li>
-                                <a href="#" class="hover:underline hover:text-white">Gmail</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Contact</h2>
-                        <ul class="text-gray-300 dark:text-gray-400 font-medium">
-                            <li class="mb-4">
-                                <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
-                            </li>
-                            <li>
-                                <a href="#" class="hover:underline hover:text-white">Gmail</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
-            <div class="sm:flex sm:items-center sm:justify-between">
-                <span class="text-sm text-gray-300 sm:text-center dark:text-gray-400">Operated by: 
-                  DE BARON HOLIDAYS SDN BHD
-                  855648-A (KPL/LN 6195)
-                  No. 2, Jalan Lencongan Putra 3,
-                  Mukim Kuah 07000,
-                  Langkawi, Kedah Darul Aman,
-                  Malaysia.
-                </span>
-                <div class="flex mt-4 sm:justify-center sm:mt-0">
-                    <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white">
-                        <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            viewBox="0 0 8 19">
-                            <path fill-rule="evenodd"
-                                d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z"
-                                clip-rule="evenodd" />
-                        </svg>
-                        <span class="sr-only">Facebook page</span>
-                    </a>
+<footer
+  id="footer"
+  class="text-white text-center text-sm py-6"
+  data-aos="fade-down"
+  style="background: #023e8a"
+>
+  <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
+    <div class="md:flex md:justify-between md:items-start gap-8">
+      <div class="mb-6 md:mb-0 md:w-1/4">
+        <a href="<?= base_url('/') ?>" class="flex items-center">
+          <img src="assets/images/png/Logo CCB/Baron Group 2.png" class="h-8 me-3" alt="Logo" />
+          <span
+            class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white"
+            >Cuti Cuti Baron</span
+          >
+        </a>
+      </div>
 
-                    <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white ms-5">
-                        <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                            viewBox="0 0 20 17">
-                            <path fill-rule="evenodd"
-                                d="M20 1.892a8.178 8.178 0 0 1-2.355.635 4.074 4.074 0 0 0 1.8-2.235 8.344 8.344 0 0 1-2.605.98A4.13 4.13 0 0 0 13.85 0a4.068 4.068 0 0 0-4.1 4.038 4 4 0 0 0 .105.919A11.705 11.705 0 0 1 1.4.734a4.006 4.006 0 0 0 1.268 5.392 4.165 4.165 0 0 1-1.859-.5v.05A4.057 4.057 0 0 0 4.1 9.635a4.19 4.19 0 0 1-1.856.07 4.108 4.108 0 0 0 3.831 2.807A8.36 8.36 0 0 1 0 14.184 11.732 11.732 0 0 0 6.291 16 11.502 11.502 0 0 0 17.964 4.5c0-.177 0-.35-.012-.523A8.143 8.143 0 0 0 20 1.892Z"
-                                clip-rule="evenodd" />
-                        </svg>
-                        <span class="sr-only">Twitter page</span>
-                    </a>
-
-                </div>
-            </div>
+      <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4">
+        <div>
+          <h2
+            class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white border-b border-white pb-1"
+          >
+            Links
+          </h2>
+          <ul class="text-gray-300 dark:text-gray-400 font-medium">
+            <li class="mb-4">
+              <a
+                href="<?= base_url('/') ?>"
+                class="hover:underline hover:text-white"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="<?= site_url('packageBooking') ?>"
+                class="hover:underline hover:text-white"
+                >Book Now</a
+              >
+            </li>
+          </ul>
         </div>
 
-        <!-- PAYMENT METHOD-->
-        <div class="mt-10 md:mt-0 md:w-1/4">
-          <h2 class="mb-6 text-sm font-semibold uppercase">Payment Methods</h2>
-
-          <div class="grid grid-cols-3 gap-3">
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>" class="w-15 h-12 rounded-lg" alt="FPX">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>" class="w-15 h-12 rounded-lg" alt="MAYBANKQRPAY">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>" class="w-15 h-12 rounded-lg" alt="TNG">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>" class="w-15 h-12 rounded-lg" alt="BOOST">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>" class="w-15 h-12 rounded-lg" alt="GRABPAY">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>" class="w-15 h-12 rounded-lg" alt="PAYLATER GRAB">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>" class="w-15 h-12 rounded-lg" alt="SHOPEEPAY">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>" class="w-15 h-12 rounded-lg" alt="MASTERCARD">
-            </div>
-            <div class="flex justify-center">
-              <img src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>" class="w-15 h-12 rounded-lg" alt="VISA">
-            </div>
-          </div>
+        <div>
+          <h2
+            class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white border-b border-white pb-1"
+          >
+            Follow us
+          </h2>
+          <ul class="text-gray-300 dark:text-gray-400 font-medium">
+            <li class="mb-4">
+              <a href="#" class="hover:underline hover:text-white">Facebook</a>
+            </li>
+            <li>
+              <a href="#" class="hover:underline hover:text-white">Instagram</a>
+            </li>
+          </ul>
         </div>
+
+        <div>
+          <h2
+            class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white border-b border-white pb-1"
+          >
+            Contact
+          </h2>
+          <ul class="text-gray-300 dark:text-gray-400 font-medium">
+            <li class="mb-4">
+              <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
+            </li>
+            <li>
+              <a href="#" class="hover:underline hover:text-white">Gmail</a>
+            </li>
+          </ul>
+        </div>
+
+      
       </div>
     </div>
-    <hr class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
-    <div class="sm:flex sm:items-center sm:justify-between">
-      <span class="text-sm text-gray-300 sm:text-center dark:text-gray-400">Operated by:
-        DE BARON HOLIDAYS SDN BHD
-        855648-A (KPL/LN 6195)
-        No. 2, Jalan Lencongan Putra 3,
-        Mukim Kuah 07000,
-        Langkawi, Kedah Darul Aman,
+
+    <!-- PAYMENT METHOD -->
+    <div class="mt-10 max-w-4xl mx-auto">
+      <h2
+        class="mb-6 text-center text-sm font-semibold uppercase text-white border-b border-white pb-1"
+      >
+        Payment Methods
+      </h2>
+      <div class="flex flex-wrap justify-center gap-6">
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>"
+          class="h-12 rounded-lg"
+          alt="FPX"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>"
+          class="h-12 rounded-lg"
+          alt="MAYBANKQRPAY"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>"
+          class="h-12 rounded-lg"
+          alt="TNG"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>"
+          class="h-12 rounded-lg"
+          alt="BOOST"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>"
+          class="h-12 rounded-lg"
+          alt="GRABPAY"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>"
+          class="h-12 rounded-lg"
+          alt="PAYLATER GRAB"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>"
+          class="h-12 rounded-lg"
+          alt="SHOPEEPAY"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>"
+          class="h-12 rounded-lg"
+          alt="MASTERCARD"
+        />
+        <img
+          src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>"
+          class="h-12 rounded-lg"
+          alt="VISA"
+        />
+      </div>
+    </div>
+
+    <hr
+      class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8"
+    />
+
+    <div
+      class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight"
+    >
+      <span class="sm:text-left block sm:block mb-4 sm:mb-0">
+        Operated by:<br />
+        DE BARON HOLIDAYS SDN BHD<br />
+        855648-A (KPL/LN 6195)<br />
+        No. 2, Jalan Lencongan Putra 3,<br />
+        Mukim Kuah 07000,<br />
+        Langkawi, Kedah Darul Aman,<br />
         Malaysia.
       </span>
-      <div class="flex mt-4 sm:justify-center sm:mt-0">
-        <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white">
-          <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-            viewBox="0 0 8 19">
-            <path fill-rule="evenodd"
-              d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z"
-              clip-rule="evenodd" />
-          </svg>
-          <span class="sr-only">Facebook page</span>
-        </a>
+      <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
+  <a href="hhttps://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+    <img src="<?= base_url('assets/images/png/link/fb.png') ?>" alt="Facebook" class="w-6 h-6 hover:opacity-80" />
+  </a>
 
-        <a href="#" class="text-gray-300 hover:text-gray-900 dark:hover:text-white ms-5">
-          <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-            viewBox="0 0 20 17">
-            <path fill-rule="evenodd"
-              d="M20 1.892a8.178 8.178 0 0 1-2.355.635 4.074 4.074 0 0 0 1.8-2.235 8.344 8.344 0 0 1-2.605.98A4.13 4.13 0 0 0 13.85 0a4.068 4.068 0 0 0-4.1 4.038 4 4 0 0 0 .105.919A11.705 11.705 0 0 1 1.4.734a4.006 4.006 0 0 0 1.268 5.392 4.165 4.165 0 0 1-1.859-.5v.05A4.057 4.057 0 0 0 4.1 9.635a4.19 4.19 0 0 1-1.856.07 4.108 4.108 0 0 0 3.831 2.807A8.36 8.36 0 0 1 0 14.184 11.732 11.732 0 0 0 6.291 16 11.502 11.502 0 0 0 17.964 4.5c0-.177 0-.35-.012-.523A8.143 8.143 0 0 0 20 1.892Z"
-              clip-rule="evenodd" />
-          </svg>
-          <span class="sr-only">Twitter page</span>
-        </a>
+  <a href="https://www.tiktok.com/@malibestresort" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+    <img src="<?= base_url('assets/images/png/link/tt.png') ?>" alt="TikTok" class="w-6 h-6 hover:opacity-80" />
+  </a>
 
-      </div>
+  <a href="https://www.instagram.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <img src="<?= base_url('assets/images/png/link/ig.png') ?>" alt="Instagram" class="w-6 h-6 hover:opacity-80" />
+  </a>
+
+  <a href="https://www.youtube.com/@malibestresort3930" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+    <img src="<?= base_url('assets/images/png/link/yt.png') ?>" alt="YouTube" class="w-6 h-6 hover:opacity-80" />
+  </a>
+</div>
+
     </div>
-    </div>
-  </footer>
+  </div>
+</footer>
+
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="<?= base_url('assets/js/script.js') ?>"></script>

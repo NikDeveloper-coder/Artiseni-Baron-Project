@@ -13,52 +13,54 @@ class PhysicalBooking extends Controller
         $this->tokenModel = new PhysicalBookingTokenModel();
     }
 
-    // Generate token and show QR URL (for admin or setup)
+    // ADMIN ONLY — generate QR token
     public function generateToken()
     {
-        $token = bin2hex(random_bytes(16));
-        $expiresAt = \CodeIgniter\I18n\Time::now()->addMinutes(30); // valid for 30 min
+        $secret = $this->request->getGet('key');
 
-        $this->tokenModel->save([
-            'token' => $token,
-            'expires_at' => $expiresAt->toDateTimeString(),
-            'used' => 0,
+        // ✅ Validate secret key
+        if ($secret !== env('PHYSICAL_QR_SECRET')) {
+            return redirect()->to('/unauthorized');
+        }
+
+        $token = bin2hex(random_bytes(16));
+
+        $this->tokenModel->insert([
+            'token'      => $token,
+            'expires_at' => Time::now()->addMinutes(30),
         ]);
 
-        $qrUrl = base_url("physical-booking?token=$token");
-
-        return redirect()->to($qrUrl);
+        // QR will point here
+        return redirect()->to(
+            base_url('physical-booking?token=' . $token)
+        );
     }
 
-
-    // Show booking page only if valid token
+    // Physical booking page
     public function index()
     {
         $token = $this->request->getGet('token');
 
-        // STEP 1: First access via QR
+        // STEP 1: Access via QR
         if ($token) {
-
-            $tokenRecord = $this->tokenModel
+            $record = $this->tokenModel
                 ->where('token', $token)
                 ->first();
 
-            if (!$tokenRecord) {
+            if (!$record || Time::now()->isAfter($record['expires_at'])) {
+                if ($record) {
+                    $this->tokenModel->delete($record['id']);
+                }
                 return redirect()->to('/unauthorized');
             }
 
-            if (Time::now()->isAfter($tokenRecord['expires_at'])) {
-                $this->tokenModel->delete($tokenRecord['id']);
-                return redirect()->to('/unauthorized');
-            }
+            // ✅ Allow access via session
+            session()->setTempdata('physical_booking_allowed', true, 1800);
 
-            // ✅ Store session flag
-            session()->set('physical_booking_allowed', true);
+            // ✅ One-time token → delete
+            $this->tokenModel->delete($record['id']);
 
-            // ✅ Delete token immediately
-            $this->tokenModel->delete($tokenRecord['id']);
-
-            // ✅ Redirect to clean URL (NO TOKEN)
+            // ✅ Hide token from URL
             return redirect()->to('/physical-booking');
         }
 

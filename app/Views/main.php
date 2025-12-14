@@ -134,132 +134,49 @@
   </section>
 
   <!-- Book Now Section -->
-  <section id="book" class=" text-black text-center py-10 my-10 rounded-xl mx-6" data-aos="fade-down" data-aos-delay="150">
-    <h2 class="text-3xl font-bold mb-2">Ready to Experience Mangrove Tour?</h2>
-    <p class="mb-4 text-lg">Book your mangrove adventure today and experience nature like never before.</p>
-    <a href="<?= site_url('packageBooking') ?>" class="bg-blue-400 text-black font-bold px-6 py-3 rounded-lg hover:bg-blue-900 hover:text-white transition ">
-      Book Now
-    </a>
-  </section>
+  <section id="book"
+  class="text-black text-center py-14 my-12 rounded-xl mx-6"
+  data-aos="fade-down"
+  data-aos-delay="150">
+
+  <h2 class="text-4xl font-bold mb-3">
+    Ready to Experience Mangrove Tour?
+  </h2>
+
+  <p class="mb-6 text-xl">
+    Book your mangrove adventure today and experience nature like never before.
+  </p>
+
+  <a href="<?= site_url('packageBooking') ?>"
+     class="inline-block
+            bg-blue-400 text-black font-bold
+            px-40 py-6 text-2xl
+            rounded-lg
+            hover:bg-blue-900 hover:text-white
+            transition duration-300">
+    Book Now
+  </a>
+</section>
 
 
-
-  <section class="p-6 flex flex-col sm:flex-row justify-center items-center bg-white gap-6 sm:gap-10 mt-6">
-    <div class="relative rounded-lg overflow-hidden shadow-lg w-full sm:max-w-sm animate-zoom-in" data-aos="fade-down" data-aos-delay="150">
-      <img src="<?= base_url('assets/images/1.jpg') ?>" alt="Mangrove Tour" class="w-full h-full object-cover aspect-square">
-      
-      <!-- Gradient Overlay -->
-      <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
-      
-      <!-- Text + Button -->
-      <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-        <h2 class="font-bold text-lg">Mangrove Tour</h2>
-        <p class="text-sm">by Vendor A</p>
-        <a href="<?= site_url('packageBooking') ?>" 
-          class="inline-block mt-2 px-3 py-1 bg-blue-400 hover:bg-blue-900 hover:text-white text-black text-ms rounded font-bold">
-          Book Now
-        </a>
-      </div>
-    </div>
-  </section>
-
-  
-
-  <!-- Carousel -->
-  <section id="gallery" class="py-10 bg-white" data-aos="fade-up">
-  <div class="container mx-auto px-4">
-    <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-lg shadow-lg">
-      
-      <!-- Slides -->
-      <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (1).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 1">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (2).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 2">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (3).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 3">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (4).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 4">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (5).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 5">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (6).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 6">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (7).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 7">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (8).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 8">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (9).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 9">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (10).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 10">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (11).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 11">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (12).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 12">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (13).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (14).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (15).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (16).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (17).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (18).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (19).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-        <div class="w-full shrink-0">
-          <img src="/assets/images/Mangrove (20).png" class="w-full h-64 sm:h-80 md:h-[500px] lg:h-[650px] object-cover" alt="Slide 13">
-        </div>
-      </div>
-
-      <!-- Indicators -->
-      <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3">
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(0)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(1)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(2)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(3)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(4)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(5)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(6)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(7)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(8)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(9)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(10)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(11)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(12)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(13)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(14)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(15)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(16)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(17)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(18)"></button>
-        <button class="indicator w-3 h-3 rounded-full bg-white opacity-70" onclick="goToSlide(19)"></button>
-      </div>
+ <!-- Carousel -->
+<section id="gallery" class="py-12">
+  <div class="relative w-full max-w-[1200px] mx-auto overflow-hidden">
+    <div
+      id="carousel"
+      class="flex select-none overflow-x-auto scrollbar-hide scroll-smooth snap-x snap-mandatory"
+    >
     </div>
 
-    
+    <div
+      id="pagination"
+      class="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20 bottom-[-1px]"
+      aria-label="Carousel pagination"
+    ></div>
+  </div>
+</section>
+
+
   </div>
 </section>
   <!-- Testimonials 

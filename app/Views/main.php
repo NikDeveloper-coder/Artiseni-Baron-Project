@@ -289,38 +289,62 @@
   -->
 
   <!-- Footer -->
-  <footer class="mc-ft mc-ft_gray" dir="ltr">
-    <div class="mc-footer-inner">
-      <div class="mc-ft__cnt">
-        <div class="mc-ft__others">
-          <div class="mc-ft__block">
-            <h3 class="mc-ft__block-title">Contact Us</h3>
-            <ul class="mc-ft__link-list">
-              <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/support/?locale=en-MY&amp;curr=USD">Customer Support</a></li>
-              <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/customer-service/?locale=en-MY&amp;curr=USD">Service Guarantee</a></li>
-              <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/service/?locale=en-MY&amp;curr=USD">More Service Info</a></li>
-            </ul>
-            <ul class="mc-ft__social">
-              <li class="mc-ft__social-item social-icon-facebook"><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/tripcom.my?locale=en-MY&amp;curr=USD"><img src="https://dimg04.tripcdn.com/images/05E2n12000huugghdC2CF.png" alt="facebook"></a></li>
-              <li class="mc-ft__social-item social-icon-x"><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/Trip?locale=en-MY&amp;curr=USD"><img src="https://dimg04.tripcdn.com/images/05E3512000huufeaoDEDA.png" alt="x"></a></li>
-              <li class="mc-ft__social-item social-icon-youtube"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/channel/UCzIZG2sqaI3UHV2xrvHXtZg?locale=en-MY&amp;curr=USD"><img src="https://dimg04.tripcdn.com/images/05E1212000huufq8u4108.png" alt="youtube"></a></li>
-            </ul>
+  <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
+    <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
+      <div class="md:flex md:justify-between">
+        <div class="mc-ft__cnt">
+          <div class="mc-ft__links">
+            <div class="mc-ft__block">
+              <h3 class="mc-ft__block-title">Contact Us</h3>
+              <ul class="mc-ft__link-list">
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/support/?locale=en-MY&amp;curr=USD">Customer Support</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/customer-service/?locale=en-MY&amp;curr=USD">Service Guarantee</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/service/?locale=en-MY&amp;curr=USD">More Service Info</a></li>
+              </ul>
+              <ul class="mc-ft__social">
+                <li class="mc-ft__social-item social-icon-facebook"><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/tripcom.my?locale=en-MY&amp;curr=USD"><img src="https://dimg04.tripcdn.com/images/05E2n12000huugghdC2CF.png" alt="facebook"></a></li>
+                <li class="mc-ft__social-item social-icon-x"><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/Trip?locale=en-MY&amp;curr=USD"><img src="https://dimg04.tripcdn.com/images/05E3512000huufeaoDEDA.png" alt="x"></a></li>
+                <li class="mc-ft__social-item social-icon-youtube"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/channel/UCzIZG2sqaI3UHV2xrvHXtZg?locale=en-MY&amp;curr=USD"><img src="https://dimg04.tripcdn.com/images/05E1212000huufq8u4108.png" alt="youtube"></a></li>
+              </ul>
+            </div>
+            <div class="mc-ft__block">
+              <h3 class="mc-ft__block-title">About</h3>
+              <ul class="mc-ft__link-list">
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/pages/about-us/?locale=en-MY&amp;curr=USD">About Trip.com</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="https://www.trip.com/newsroom/?locale=en-xx&amp;curr=USD">News</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="https://careers.trip.com/?locale=en-MY&amp;curr=USD">Careers</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/contents/service-guideline/terms.html?locale=en-MY&amp;curr=USD">Terms &amp; Conditions</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/contents/service-guideline/privacy-policy.html?locale=en-MY&amp;curr=USD">Privacy Statement</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/contents/eaa-accessibility-statement.html?locale=en-MY&amp;curr=USD">Accessibility Statement</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="https://group.trip.com/?locale=en-US&amp;curr=USD">About Trip.com Group</a></li>
+              </ul>
+            </div>
+            <div class="mc-ft__block">
+              <h3 class="mc-ft__block-title">Other Services</h3>
+              <ul class="mc-ft__link-list">
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="https://investors.trip.com?locale=en-MY&amp;curr=USD">Investor Relations</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/customer/loyalty/?locale=en-my&amp;curr=USD">Trip.com Rewards</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="https://www.trip.com/partners/index?locale=en-MY&amp;curr=USD">Affiliate Programme</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/list-your-property?channel=2&amp;locale=en-MY&amp;curr=USD">List Your Property</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="/m/vbooking/home?locale=en-MY&amp;curr=USD">Become a Supplier</a></li>
+                <li class="mc-ft__list-item"><a target="_blank" rel="nofollow noopener noreferrer" href="https://src.trip.com/?locale=en-MY&amp;curr=USD#/Home">Security</a></li>
+              </ul>
+            </div>
           </div>
-          <div class="mc-ft__payment">
-            <div class="mc-ft__payment-title" role="heading" aria-level="3">Payment Methods</div>
-            <div class="mc-ft__payment-body"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/UNIONPAY-76x52.png" alt="UNIONPAY"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/MC-76x52.png" alt="MC"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/VISA-76x52.png" alt="VISA"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/AMEX-76x52.png" alt="AMEX"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/JCB-76x52.png" alt="JCB"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/DINERS-76x52.png" alt="DINERS"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/DISCOVER-76x52.png" alt="DISCOVER"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuThirdpay/APPLE-76x52.png" alt="APPLE"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuThirdpay/TNG-76x52.png" alt="TNG"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuThirdpay/GOOGLE-76x52.png" alt="GOOGLE"></div>
-          </div>
-          <div class="mc-ft__partner">
-            <div class="mc-ft__partner-title" role="heading" aria-level="3">Our Partners</div>
-            <div class="mc-ft__partner-body">
-              <div class="mc-ft__partner-item"><img class="mc-ft__partner-logo" alt="GOOGLE" src="https://ak-d.tripcdn.com/images/05E6e12000cjso3ro7BEE.png"></div>
-              <div class="mc-ft__partner-item"><img class="mc-ft__partner-logo" alt="TRIPADVISOR" src="https://ak-d.tripcdn.com/images/05E4f12000cjsls8g082A.png"></div>
+          <div class="mc-ft__others">
+            <div class="mc-ft__payment">
+              <div class="mc-ft__payment-title" role="heading" aria-level="3">Payment Methods</div>
+              <div class="mc-ft__payment-body"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/UNIONPAY-76x52.png" alt="UNIONPAY"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/MC-76x52.png" alt="MC"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/VISA-76x52.png" alt="VISA"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/AMEX-76x52.png" alt="AMEX"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/JCB-76x52.png" alt="JCB"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/DINERS-76x52.png" alt="DINERS"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuBankIcon/DISCOVER-76x52.png" alt="DISCOVER"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuThirdpay/APPLE-76x52.png" alt="APPLE"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuThirdpay/TNG-76x52.png" alt="TNG"><img class="mc-ft__payment-icon" src="https://static.tripcdn.com/packages/h5paymentsdk/payment_ares/*/ibuThirdpay/GOOGLE-76x52.png" alt="GOOGLE"></div>
+            </div>
+            <div class="mc-ft__partner">
+              <div class="mc-ft__partner-title" role="heading" aria-level="3">Our Partners</div>
+              <div class="mc-ft__partner-body">
+                <div class="mc-ft__partner-item"><img class="mc-ft__partner-logo" alt="GOOGLE" src="https://ak-d.tripcdn.com/images/05E6e12000cjso3ro7BEE.png"></div>
+                <div class="mc-ft__partner-item"><img class="mc-ft__partner-logo" alt="TRIPADVISOR" src="https://ak-d.tripcdn.com/images/05E4f12000cjsls8g082A.png"></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="mc-ft__rights" role="contentinfo" aria-label="Copyright © 2025 Trip.com Travel Singapore Pte. Ltd. All rights reserved&lt;br&gt;Site Operator: Trip.com Travel Singapore Pte. Ltd. ">
-        <div aria-hidden="true" class="mc-ft__copyright-txt">Copyright © 2025 Trip.com Travel Singapore Pte. Ltd. All rights reserved<br>Site Operator: Trip.com Travel Singapore Pte. Ltd. </div>
       </div>
     </div>
   </footer>

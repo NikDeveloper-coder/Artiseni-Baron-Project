@@ -1,92 +1,175 @@
 AOS.init();
+document.addEventListener("DOMContentLoaded", () => {
+    const carousel = document.getElementById("carousel");
+    const pagination = document.getElementById("pagination");
 
-// CAROUSEL
-document.addEventListener('DOMContentLoaded', () => {
+    const slideMargin = 24; // total margin (12px left + right)
+    const slidesToShow = 3;
 
-  if (window.__mtCarouselInterval) {
-    clearInterval(window.__mtCarouselInterval);
-  }
+    const slideImages = [
+      "assets/images/Mangrove (1).png",
+      "assets/images/Mangrove (2).png",
+      "assets/images/Mangrove (3).png",
+      "assets/images/Mangrove (4).png",
+      "assets/images/Mangrove (5).png",
+      "assets/images/Mangrove (6).png",
+      "assets/images/Mangrove (7).png",
+      "assets/images/Mangrove (8).png",
+      "assets/images/Mangrove (9).png",
+      "assets/images/Mangrove (10).png",
+      "assets/images/Mangrove (11).png",
+      "assets/images/Mangrove (12).png",
+      "assets/images/Mangrove (15).png",
+      "assets/images/Mangrove (16).png"
+    ];
 
-  const carousel = document.getElementById('carousel');
-  if (!carousel) {
-    console.warn('Carousel element (#carousel) not found.');
-    return;
-  }
+    let slides = [];
+    const totalSlides = slideImages.length;
+    let currentIndex = slidesToShow;
+    let slideWidth;
 
-  const slides = Array.from(carousel.children);
-  const totalSlides = slides.length;
-  if (totalSlides === 0) return;
+function createSlide(src, alt = "") {
+  const slide = document.createElement("div");
+  slide.className = `snap-center flex-shrink-0 overflow-hidden flex items-center justify-center`; // centered image now
+  slide.style.width = slideWidth + "px";
+  slide.style.margin = `0 ${slideMargin / 2}px`;
+  slide.style.padding = "0 12px";
 
-  // penuhkan gmbr dlm container carousel
-  slides.forEach(slide => {
-    slide.style.minWidth = '100%';
-    slide.style.flexShrink = '0';
-  });
+  slide.innerHTML = `
+    <img
+      class="object-contain h-[250px] max-h-[250px] w-auto select-none pointer-events-none rounded-xl"
+      src="${src}"
+      alt="${alt}"
+      loading="lazy"
+    />
+  `;
 
-  // transition gmbr
-  carousel.style.transition = 'transform 700ms ease-in-out';
+  return slide;
+}
 
-  let index = 0;
-  const indicators = Array.from(document.querySelectorAll('.indicator'));
 
-  function updateIndicators() {
-    indicators.forEach((btn, i) => {
-      if (i === index) {
-        btn.classList.add('bg-blue-500');
-        btn.classList.remove('bg-white', 'opacity-70');
-        btn.setAttribute('aria-current', 'true');
+    function setupSlides() {
+      carousel.innerHTML = "";
+      slides = [];
+
+      for (let i = totalSlides - slidesToShow; i < totalSlides; i++) {
+        const slide = createSlide(slideImages[i], `Slide ${i + 1} clone`);
+        carousel.appendChild(slide);
+        slides.push(slide);
+      }
+
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = createSlide(slideImages[i], `Slide ${i + 1}`);
+        carousel.appendChild(slide);
+        slides.push(slide);
+      }
+
+      for (let i = 0; i < slidesToShow; i++) {
+        const slide = createSlide(slideImages[i], `Slide ${i + 1} clone`);
+        carousel.appendChild(slide);
+        slides.push(slide);
+      }
+    }
+
+    function createPagination() {
+      pagination.innerHTML = "";
+      for (let i = 0; i < totalSlides; i++) {
+        const btn = document.createElement("button");
+        btn.className =
+          "w-5 h-5 rounded-full bg-gray-300 hover:bg-blue-600 focus:outline-none";
+        if (i === 0) btn.classList.add("bg-blue-600");
+        btn.setAttribute("aria-label", `Go to slide ${i + 1}`);
+        btn.addEventListener("click", () => {
+          currentIndex = i + slidesToShow;
+          updateSlider(true);
+          resetInterval();
+        });
+        pagination.appendChild(btn);
+      }
+    }
+
+    function updatePagination() {
+      const allButtons = pagination.querySelectorAll("button");
+      allButtons.forEach((btn) => btn.classList.remove("bg-blue-600"));
+      let pageIndex = currentIndex - slidesToShow;
+      if (pageIndex < 0) pageIndex = totalSlides - 1;
+      if (pageIndex >= totalSlides) pageIndex = 0;
+      allButtons[pageIndex].classList.add("bg-blue-600");
+    }
+
+    function updateSlider(animate = true) {
+      if (animate) {
+        carousel.style.scrollBehavior = "smooth";
       } else {
-        btn.classList.remove('bg-blue-500');
-        btn.classList.add('bg-white', 'opacity-70');
-        btn.removeAttribute('aria-current');
+        carousel.style.scrollBehavior = "auto";
+      }
+      const scrollX = (slideWidth + slideMargin) * currentIndex - (carousel.offsetWidth / 2) + (slideWidth / 2);
+      carousel.scrollTo({ left: scrollX, behavior: animate ? "smooth" : "auto" });
+      updatePagination();
+    }
+
+    carousel.addEventListener("scroll", () => {
+      const maxIndex = totalSlides + slidesToShow;
+      const minIndex = slidesToShow - 1;
+
+      const scrollLeft = carousel.scrollLeft;
+      const approxIndex = Math.round(scrollLeft / (slideWidth + slideMargin));
+
+      if (approxIndex <= minIndex) {
+        currentIndex = totalSlides + (approxIndex - slidesToShow);
+        updateSlider(false);
+      } else if (approxIndex >= maxIndex) {
+        currentIndex = approxIndex - totalSlides;
+        updateSlider(false);
+      } else {
+        currentIndex = approxIndex;
+        updatePagination();
       }
     });
-  }
 
-  function goTo(i) {
-    index = ((Number(i) % totalSlides) + totalSlides) % totalSlides; // safe wrap
-    carousel.style.transform = `translateX(-${index * 100}%)`;
-    updateIndicators();
-  }
+    let intervalId;
+    function startInterval() {
+      clearInterval(intervalId);
+      intervalId = setInterval(() => {
+        currentIndex++;
+        updateSlider(true);
+      }, 4000);
+    }
+    function resetInterval() {
+      clearInterval(intervalId);
+      startInterval();
+    }
 
-  // global function utk fungsi onclick
-  window.goToSlide = function(i) { goTo(i); resetInterval(); };
+    carousel.addEventListener("mouseenter", () => clearInterval(intervalId));
+    carousel.addEventListener("mouseleave", () => startInterval());
 
-  // tmbh event listener kat onclick
-  indicators.forEach((btn, i) => {
-    btn.addEventListener('click', (e) => { 
-      e.preventDefault(); 
-      goTo(i); 
-      resetInterval(); 
+    function recalcSlideWidth() {
+      slideWidth = carousel.offsetWidth / slidesToShow;
+    }
+
+    function init() {
+      recalcSlideWidth();
+      carousel.style.scrollPaddingLeft = `calc(50% - ${slideWidth / 2}px)`;
+      carousel.style.scrollPaddingRight = `calc(50% - ${slideWidth / 2}px)`;
+
+      setupSlides();
+      createPagination();
+      updateSlider(false);
+      startInterval();
+    }
+
+    window.addEventListener("resize", () => {
+      const oldSlideWidth = slideWidth;
+      recalcSlideWidth();
+      if (oldSlideWidth !== slideWidth) {
+        init();
+      } else {
+        updateSlider(false);
+      }
     });
+
+    init();
   });
-
-  function startInterval() {
-    clearInterval(window.__mtCarouselInterval);
-    window.__mtCarouselInterval = setInterval(() => goTo(index + 1), 4000);
-  }
-
-  function resetInterval() {
-    clearInterval(window.__mtCarouselInterval);
-    startInterval();
-  }
-
-  // 
-  const wrapper = carousel.parentElement;
-  if (wrapper) {
-    wrapper.addEventListener('mouseenter', () => clearInterval(window.__mtCarouselInterval));
-    wrapper.addEventListener('mouseleave', () => startInterval());
-  }
-
-  // initialize
-  goTo(0);
-  startInterval();
-});
-
-
-
-
-
 // DATE PCIKER
 
 document.addEventListener("DOMContentLoaded", () => {

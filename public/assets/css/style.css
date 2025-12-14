@@ -34,3 +34,18 @@
   #toastMessage.opacity-100 {
     transform: scale(1);
   }
+
+    #carousel {
+      cursor: grab;
+    }
+    #carousel:active {
+      cursor: grabbing;
+    }
+    /* Hide default scrollbar */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
+    }

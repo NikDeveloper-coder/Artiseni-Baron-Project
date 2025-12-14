@@ -75,7 +75,7 @@
   </section>
 
   <!-- Description -->
-  <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+  <section class="p-6 bg-cover text-center">
     <!-- Content Box -->
     <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down" >
       

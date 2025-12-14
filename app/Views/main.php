@@ -64,7 +64,7 @@
     <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
 <!--HELPHELPHELP-->
-      <img src="./MANGROOVE/public/assets/images/Banner Mangrove.MOV" alt="Hero Background" 
+      <img src="./assets/images/Banner.MOV" alt="Hero Background" 
           class="w-full h-full object-cover animate-zoom-in-hero">
     </div>
 
@@ -312,10 +312,9 @@
                         <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
                         <ul class="text-gray-300 dark:text-gray-400 font-medium">
                             <li class="mb-4">
-                                <a href="default.asp">
-                                  <img src="smiley.gif" alt="Facebook" style="width:42px;height:42px;">
+                                <a href="https://www.facebook.com/malibestresort/">
+                                  <img src="./MANGROOVE/public/Mangrove PNG/link/fb.png" alt="Facebook" style="width:42px;height:42px;">
                                 </a>
-                                <a href="#" class="hover:underline hover:text-white">Facebook</a>
                             </li>
                             <li>
                                 <a href="#" class="hover:underline hover:text-white">Instagram</a>

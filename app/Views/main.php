@@ -66,7 +66,7 @@
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
     <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
-      <img src="/assets/images/Kayak Tour (7).png" alt="Hero Background" 
+      <img src="C:\Users\ASUS\Desktop\poli\LI\Mangrove PNG\Banner Mangrove.MOV" alt="Hero Background" 
           class="w-full h-full object-cover animate-zoom-in-hero">
     </div>
 
@@ -79,7 +79,12 @@
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
-      <!-- Title -->
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="p-6 bg-cover text-center" style="" id="about">
+    <!-- Title -->
       <h1 class="text-5xl font-bold text-white mb-4">
         The <span class="" style="color: #B2BEB5">Mangrove</span> Tour
       </h1>
@@ -90,11 +95,7 @@
         This is your gateway to ancient geological heritage, an abundance of natural wonders, and a vibrant community in Kilim Village. 
         With 100 square kilometers of nature reserve and breathtaking landscapes, our Mangrove Tour promises an unforgettable journey.
       </p>
-    </div>
-  </section>
 
-  <!-- About Us -->
-  <section class="p-6 bg-cover text-center" style="" id="about">
     <h3 class="text-4xl font-bold mb-6 text-gray-800" data-aos="fade-up">Why Choose Us
     </h3>
 

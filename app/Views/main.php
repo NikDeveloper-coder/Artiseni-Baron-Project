@@ -75,10 +75,6 @@
         <source src="http://localhost:8080/assets/images/Banner.mp4" type="video/mp4">
       </video>
     </div>
-    <!-- Dark Overlay -->
-    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
-
-
   </section>
 
   <!-- Description -->
@@ -320,11 +316,13 @@
             <ul class="text-gray-300 dark:text-gray-400 font-medium">
               <li class="mb-4">
                 <a href="https://www.facebook.com/malibestresort/">
-                  <img src="http://localhost:8080/assets/images/png/link/fb.jpg" alt="Facebook" style="width:42px;height:42px;">
+                  <img src="http://localhost:8080/assets/images/png/link/fb.npg" alt="Facebook" style="width:42px;height:42px;">
                 </a>
               </li>
               <li>
-                <a href="#" class="hover:underline hover:text-white">Instagram</a>
+                <a href="https://www.instagram.com/malibestresort/">
+                  <img src="http://localhost:8080/assets/images/png/link/ig.npg" alt="Instagram" style="width:42px;height:42px;">
+                </a>
               </li>
             </ul>
           </div>

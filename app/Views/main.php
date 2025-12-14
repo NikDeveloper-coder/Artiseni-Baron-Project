@@ -71,8 +71,8 @@
         muted
         playsinline
         disablepictureinpicture
-        class="w-full h-full object-cover animate-zoom-in-hero pointer-events-none">
-        <source src="http://localhost:8080/assets/images/Banner.mp4" type="video/mp4">
+        class="w-full h-full object-cover aspect-square">
+        <source src="<?= base_url('assets/images//Banner.mp4') ?>" type="video/mp4" alt="Mangrove Tour">
       </video>
     </div>
   </section>
@@ -321,7 +321,7 @@
               </li>
               <li>
                 <a href="https://www.instagram.com/malibestresort/">
-                  <img src="http://localhost:8080/assets/images/png/link/ig.npg" alt="Instagram" style="width:42px;height:42px;">
+                  <img src="<?= base_url('assets/images/png/link/ig.png') ?>" alt="Instagram" style="width:42px;height:42px;">
                 </a>
               </li>
             </ul>

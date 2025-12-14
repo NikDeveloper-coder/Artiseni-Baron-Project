@@ -72,11 +72,12 @@
 
     <!-- Dark Overlay -->
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
-    </div>
+
+    
   </section>
 
-  <!-- About Us -->
-  <section class="p-6 bg-cover text-center" style="" id="about">
+  <!-- Description -->
+  <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
     <!-- Content Box -->
     <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down" >
       
@@ -94,7 +95,12 @@
         This is your gateway to ancient geological heritage, an abundance of natural wonders, and a vibrant community in Kilim Village. 
         With 100 square kilometers of nature reserve and breathtaking landscapes, our Mangrove Tour promises an unforgettable journey.
       </p>
+    </div>
 
+  </section>
+
+  <!-- About Us -->
+  <section class="p-6 bg-cover text-center" style="" id="about">
     <h3 class="text-4xl font-bold mb-6 text-gray-800" data-aos="fade-up">Why Choose Us
     </h3>
 

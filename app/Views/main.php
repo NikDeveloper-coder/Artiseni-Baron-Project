@@ -72,19 +72,18 @@
 
     <!-- Dark Overlay -->
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    </div>
+  </section>
 
+  <!-- About Us -->
+  <section class="p-6 bg-cover text-center" style="" id="about">
     <!-- Content Box -->
     <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down" >
       
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
-    </div>
-  </section>
-
-  <!-- About Us -->
-  <section class="p-6 bg-cover text-center" style="" id="about">
-    <!-- Title -->
+      <!-- Title -->
       <h1 class="text-5xl font-bold text-white mb-4">
         The <span class="" style="color: #B2BEB5">Mangrove</span> Tour
       </h1>

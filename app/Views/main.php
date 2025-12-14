@@ -66,7 +66,7 @@
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
     <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
-      <img src="C:\Users\ASUS\Desktop\poli\LI\Mangrove PNG\Banner Mangrove.MOV" alt="Hero Background" 
+      <img src="/MANGROOVE/public/assets/images/Banner Mangrove.MOV" alt="Hero Background" 
           class="w-full h-full object-cover animate-zoom-in-hero">
     </div>
 

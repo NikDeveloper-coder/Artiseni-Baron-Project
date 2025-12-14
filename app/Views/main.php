@@ -320,10 +320,18 @@
                 </a>
               </li>
               <li>
+                <a href="https://www.tiktok.com/@malibestresort">
+                  <img src="<?= base_url('assets/images/png/link/tt.png') ?>" alt="TikTok" style="width:42px;height:42px;">
+                </a>
+              <li>
                 <a href="https://www.instagram.com/malibestresort/">
                   <img src="<?= base_url('assets/images/png/link/ig.png') ?>" alt="Instagram" style="width:42px;height:42px;">
                 </a>
               </li>
+              <li>
+                <a href="https://www.youtube.com/@malibestresort3930">
+                  <img src="<?= base_url('assets/images/png/link/yt.png') ?>" alt="YouTube" style="width:42px;height:42px;">
+                </a>
             </ul>
           </div>
           <div>

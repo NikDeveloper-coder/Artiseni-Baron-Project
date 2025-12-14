@@ -313,7 +313,7 @@
                         <ul class="text-gray-300 dark:text-gray-400 font-medium">
                             <li class="mb-4">
                                 <a href="https://www.facebook.com/malibestresort/">
-                                  <img src="./MANGROOVE/public/Mangrove PNG/link/fb.png" alt="Facebook" style="width:42px;height:42px;">
+                                  <img src="./MANGROOVE/public/assets/png/link/fb.png" alt="Facebook" style="width:42px;height:42px;">
                                 </a>
                             </li>
                             <li>

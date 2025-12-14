@@ -289,14 +289,14 @@
   <!-- Footer -->
   <footer id="footer" class=" text-white text-center text-sm py-6" data-aos="fade-down" style="background: #023e8a">
         <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
-            <div class="md:flex md:justify-between">
+            <div class="md:flex md:justify">
                 <div class="mb-6 md:mb-0">
                     <a href="<?= base_url('/') ?>" class="flex items-center">
                         <img src="" class="h-8 me-3" alt="Logo" />
                         <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">PayauTrip.com</span>
                     </a>
                 </div>
-                <div class="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-3">
+                <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
                     <div>
                         <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Links</h2>
                         <ul class="text-gray-300 dark:text-gray-400 font-medium">

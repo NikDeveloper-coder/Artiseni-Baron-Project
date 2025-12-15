@@ -178,7 +178,7 @@
 
                         <div>
                             <label class="block text-sm font-medium">Place of Stay</label>
-                            <input type="tel" id="custLocation" name="location" class="border rounded p-2 w-full" required>
+                            <input type="text" id="custLocation" name="location" class="border rounded p-2 w-full" required>
                         </div>
                         
 
@@ -256,7 +256,7 @@
     <div class="md:flex md:justify-between md:items-start gap-8">
       <div class="mb-6 md:mb-0 md:w-1/4">
         <a href="<?= base_url('/') ?>" class="flex items-center">
-          <img src="assets/images/png/Logo CCB/Baron Group 2.png" class="h-8 me-3" alt="Logo" />
+          <img src="assets/images/png/Logo CCB/CCB Color.png" class="h-8 me-3" alt="Logo" />
           <span
             class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white"
             >Cuti Cuti Baron</span

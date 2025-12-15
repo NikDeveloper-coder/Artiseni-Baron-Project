@@ -219,11 +219,7 @@
     <div class="md:flex md:justify-between md:items-start gap-8">
       <div class="mb-6 md:mb-0 md:w-1/4">
         <a href="<?= base_url('/') ?>" class="flex items-center">
-          <img src="assets/images/png/Logo CCB/Baron Group 2.png" class="h-8 me-3" alt="Logo" />
-          <span
-            class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white"
-            >Cuti Cuti Baron</span
-          >
+          <img src="assets/images/png/Logo CCB/CCB White.png" class="h-50 me-3" alt="Logo" />
         </a>
       </div>
 
@@ -279,7 +275,7 @@
               <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
             </li>
             <li>
-              <a href="#" class="hover:underline hover:text-white">Gmail</a>
+              <a href="#" class="hover:underline hover:text-white">Email</a>
             </li>
           </ul>
         </div>
@@ -355,10 +351,6 @@
         Operated by:<br />
         DE BARON HOLIDAYS SDN BHD<br />
         855648-A (KPL/LN 6195)<br />
-        No. 2, Jalan Lencongan Putra 3,<br />
-        Mukim Kuah 07000,<br />
-        Langkawi, Kedah Darul Aman,<br />
-        Malaysia.
       </span>
       <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
   <a href="hhttps://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">

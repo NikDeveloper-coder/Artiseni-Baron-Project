@@ -16,7 +16,7 @@ class EmailService
     public function __construct()
     {
         $this->apiKey = env('BREVO_API_KEY');
-        $this->adminEmail = env('ADMIN_EMAIL', 'nizamnik22@gmail.com');
+        $this->adminEmail = env('ADMIN_EMAIL', 'baronhotelapp@gmail.com');
         $this->fromEmail = env('FROM_EMAIL', 'no-reply@mangroovedemo.store');
         $this->fromName = env('FROM_NAME', 'De Baron Holiday');
 

@@ -51,7 +51,7 @@ class BookingControllerV1 extends BaseController
         $packageKey   = 'packageA';
         $apiKey       = $this->billplz->collections[$packageKey]['api_key'];
         $collectionId = $this->billplz->collections[$packageKey]['collection_id'];
-        $url          = "https://www.billplz-sandbox.com/api/v3/bills";
+        $url          = "https://www.billplz.com/api/v3/bills";
 
         $payload = [
             'collection_id' => $collectionId,
@@ -144,7 +144,7 @@ class BookingControllerV1 extends BaseController
         // Check Billplz API to update status
         $apiKey = $this->billplz->collections['packageA']['api_key'];
         $billId = $booking['bill_id'];
-        $url    = "https://www.billplz-sandbox.com/api/v3/bills/{$billId}";
+        $url    = "https://www.billplz.com/api/v3/bills/{$billId}";
 
         $ch = curl_init($url);
         curl_setopt_array($ch, [

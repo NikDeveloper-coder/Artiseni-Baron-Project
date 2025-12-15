@@ -80,20 +80,20 @@
                 <div class="mt-6" data-aos="zoom-in">
                     <h3 class="font-semibold mb-2">Package type</h3>
                     <div id="packageOptions" class="grid sm:grid-cols-2 gap-3" >
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="120"
                             data-package="sharing-6hr" >
                             6 Hour Sharing Boat Basis for Mangrove Tour <br>
                         </button>
-                        <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"data-price="1" 
+                        <button class="package relative border rounded-lg p-3 hover:border-blue-500 font-bold"data-price="190" 
                             data-package="sharing-night">
                             5 Hour Sharing Boat Basis for Langkawi Mangrove Night Safari <br>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="420"
                             data-package="private-swim">
                             4 Hour Private Chartered Boat for Mangrove Tour + Swim <br>
                             <span class="text-sm text-gray-500">(Self Meet Up at Jetty)</span>
                         </button>
-                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="1"
+                        <button class="package border rounded-lg p-3 hover:border-blue-500 font-bold" data-price="490"
                             data-package="private-snorkel">
                             4 Hour Private Chartered Boat for Mangrove Tour + Snorkeling <br>
                             <span class="text-sm text-gray-500">(Self Meet Up at Jetty)</span>

@@ -13,8 +13,8 @@ class Billplz extends BaseConfig
     // Collections - you can add multiple
     public array $collections = [
         'packageA' => [
-            'api_key'       => '2b92a4d9-0d6a-488e-a6db-5260d3cf6ad2',
-            'collection_id' => 'bs7xor6t',
+            'api_key'       => 'ac37dbac-f4c3-469d-8fdd-13027712b2fd',
+            'collection_id' => 'fynxvtwk',
         ],
         'packageB' => [
             'api_key'       => '2b92a4d9-0d6a-488e-a6db-5260d3cf6ad2',

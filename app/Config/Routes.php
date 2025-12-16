@@ -61,6 +61,9 @@ $routes->get('/admin/calendar', 'AdminController::calendars');
 $routes->get('/admin/calendarData', 'AdminController::calendarData');
 $routes->get('/admin/statistic', 'AdminController::statistics');
 
+$routes->get('public-calendar', 'PublicCalendarController::index');
+$routes->get('public-calendar/bookings', 'PublicCalendarController::bookings');
+$routes->get('public-calendar/summary', 'PublicCalendarController::summary');
 
 
 

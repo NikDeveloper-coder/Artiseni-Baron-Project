@@ -180,6 +180,45 @@ class AdminController extends BaseController
         return view('admin/calendar_view', $data);
     }
 
+        public function calendar_single()
+    {
+        $bookingModel = new \App\Models\BookingModels();
+
+        $bookings = $bookingModel
+            ->select('id, name, package, date, time, total, status')
+            ->orderBy('date', 'ASC')
+            ->findAll();
+
+        $events = [];
+        foreach ($bookings as $b) {
+            $events[] = [
+                'id' => $b['id'],
+                'title' => "{$b['package']} ({$b['status']})",
+                'start' => $b['date'],
+                'description' => "Customer: {$b['name']} | Time: {$b['time']} | RM {$b['total']}",
+                'color' => match (strtolower($b['status'])) {
+                    'paid' => '#16a34a',
+                    'pending' => '#facc15',
+                    'cancelled' => '#ef4444',
+                    default => '#3b82f6'
+                }
+            ];
+        }
+
+        $data = [
+            'title' => 'Booking Calendar',
+            'events' => json_encode($events)
+        ];
+
+        return view('calendar', $data);
+    }
+
+    public function calendars_single()
+    {
+        $data['title'] = 'Booking Calendar';
+        return view('calendar', $data);
+    }
+
     // Calendar data endpoint (returns JSON)
     public function calendarData()
     {

@@ -22,10 +22,21 @@
 
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500">
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
+<a href="<?= base_url('/') ?>" class="flex items-center gap-3">
+  <img
+    src="<?= base_url('assets/images/png/Logo CCB/Icon CCB White.png') ?>"
+    alt="Cuti Cuti Baron Logo"
+    class="h-10 w-auto"
+  />
 
-      <h1 id="logo-text" class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
-        <a href="<?= base_url('/') ?>">Cuti Cuti Baron</a>
-      </h1>
+  <h1
+    id="logo-text"
+    class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500"
+  >
+    Cuti Cuti Baron
+  </h1>
+</a>
+
 
       <!-- Desktop Navigation -->
       <nav id="nav-links" class="hidden md:flex space-x-8">
@@ -177,12 +188,6 @@
     >
     </div>
 
-    <div
-      id="pagination"
-      class="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20 bottom-[-1px]"
-      aria-label="Carousel pagination"
-    ></div>
-  </div>
 </section>
 
 
@@ -215,11 +220,11 @@
   data-aos="fade-down"
   style="background: #023e8a"
 >
-  <div class="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8">
+  <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-5">
     <div class="md:flex md:justify-between md:items-start gap-8">
       <div class="mb-6 md:mb-0 md:w-1/4">
         <a href="<?= base_url('/') ?>" class="flex items-center">
-          <img src="assets/images/png/Logo CCB/CCB White.png" class="h-50 me-3" alt="Logo" />
+          <img src="assets/images/png/Logo CCB/CCB White.png" class="h-50 me-3 -translate-y-6" alt="Logo" />
         </a>
       </div>
 
@@ -285,73 +290,48 @@
     </div>
 
     <!-- PAYMENT METHOD -->
-    <div class="mt-10 max-w-4xl mx-auto">
-      <h2
-        class="mb-6 text-center text-sm font-semibold uppercase text-white border-b border-white pb-1"
-      >
-        Payment Methods
-      </h2>
-      <div class="flex flex-wrap justify-center gap-6">
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>"
-          class="h-12 rounded-lg"
-          alt="FPX"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>"
-          class="h-12 rounded-lg"
-          alt="MAYBANKQRPAY"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>"
-          class="h-12 rounded-lg"
-          alt="TNG"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>"
-          class="h-12 rounded-lg"
-          alt="BOOST"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>"
-          class="h-12 rounded-lg"
-          alt="GRABPAY"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>"
-          class="h-12 rounded-lg"
-          alt="PAYLATER GRAB"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>"
-          class="h-12 rounded-lg"
-          alt="SHOPEEPAY"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>"
-          class="h-12 rounded-lg"
-          alt="MASTERCARD"
-        />
-        <img
-          src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>"
-          class="h-12 rounded-lg"
-          alt="VISA"
-        />
-      </div>
-    </div>
+<div class="max-w-4xl mx-auto lg:-mt-2">
+  <h2
+    class="mb-2 text-center text-sm font-semibold uppercase text-white border-b border-white pb-1"
+  >
+    Payment Methods
+  </h2>
+
+  <div class="flex flex-wrap justify-center gap-6">
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>" class="h-12 rounded-lg" alt="FPX" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>" class="h-12 rounded-lg" alt="MAYBANKQRPAY" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>" class="h-12 rounded-lg" alt="TNG" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>" class="h-12 rounded-lg" alt="BOOST" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>" class="h-12 rounded-lg" alt="GRABPAY" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>" class="h-12 rounded-lg" alt="PAYLATER GRAB" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>" class="h-12 rounded-lg" alt="SHOPEEPAY" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>" class="h-12 rounded-lg" alt="MASTERCARD" />
+    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>" class="h-12 rounded-lg" alt="VISA" />
+  </div>
+</div>
+
 
     <hr
       class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8"
     />
 
-    <div
-      class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight"
-    >
-      <span class="sm:text-left block sm:block mb-4 sm:mb-0">
-        Operated by:<br />
-        DE BARON HOLIDAYS SDN BHD<br />
-        855648-A (KPL/LN 6195)<br />
-      </span>
+<div
+  class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight"
+>
+  <!-- Logo + Company Info -->
+  <div class="flex flex-col items-center sm:items-start mb-4 sm:mb-0">
+    <img
+      src="<?= base_url('assets/images/png/Logo CCB/Icon CCB White.png') ?>"
+      alt="Cuti Cuti Baron Logo"
+      class="h-10 mb-2"
+    />
+
+    <span class="text-center sm:text-left block">
+      Operated by:<br />
+      DE BARON HOLIDAYS SDN BHD<br />
+      855648-A (KPL/LN 6195)<br />
+    </span>
+  </div>
       <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
   <a href="hhttps://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
     <img src="<?= base_url('assets/images/png/link/fb.png') ?>" alt="Facebook" class="w-6 h-6 hover:opacity-80" />
@@ -372,6 +352,12 @@
 
     </div>
   </div>
+  <div class="mt-auto pt-4">
+  <p class="text-center text-xs text-white text-lg">
+    © Copyright <?= date('Y') ?> Developed by Artiseni Sdn Bhd
+  </p>
+</div>
+
 </footer>
 
 

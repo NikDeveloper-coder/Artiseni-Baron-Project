@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@preline/layout-splitter": "^3.2.3"
+  }
+}

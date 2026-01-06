@@ -1,92 +1,4 @@
 AOS.init();
-
-// CAROUSEL
-document.addEventListener('DOMContentLoaded', () => {
-
-  if (window.__mtCarouselInterval) {
-    clearInterval(window.__mtCarouselInterval);
-  }
-
-  const carousel = document.getElementById('carousel');
-  if (!carousel) {
-    console.warn('Carousel element (#carousel) not found.');
-    return;
-  }
-
-  const slides = Array.from(carousel.children);
-  const totalSlides = slides.length;
-  if (totalSlides === 0) return;
-
-  // penuhkan gmbr dlm container carousel
-  slides.forEach(slide => {
-    slide.style.minWidth = '100%';
-    slide.style.flexShrink = '0';
-  });
-
-  // transition gmbr
-  carousel.style.transition = 'transform 700ms ease-in-out';
-
-  let index = 0;
-  const indicators = Array.from(document.querySelectorAll('.indicator'));
-
-  function updateIndicators() {
-    indicators.forEach((btn, i) => {
-      if (i === index) {
-        btn.classList.add('bg-blue-500');
-        btn.classList.remove('bg-white', 'opacity-70');
-        btn.setAttribute('aria-current', 'true');
-      } else {
-        btn.classList.remove('bg-blue-500');
-        btn.classList.add('bg-white', 'opacity-70');
-        btn.removeAttribute('aria-current');
-      }
-    });
-  }
-
-  function goTo(i) {
-    index = ((Number(i) % totalSlides) + totalSlides) % totalSlides; // safe wrap
-    carousel.style.transform = `translateX(-${index * 100}%)`;
-    updateIndicators();
-  }
-
-  // global function utk fungsi onclick
-  window.goToSlide = function(i) { goTo(i); resetInterval(); };
-
-  // tmbh event listener kat onclick
-  indicators.forEach((btn, i) => {
-    btn.addEventListener('click', (e) => { 
-      e.preventDefault(); 
-      goTo(i); 
-      resetInterval(); 
-    });
-  });
-
-  function startInterval() {
-    clearInterval(window.__mtCarouselInterval);
-    window.__mtCarouselInterval = setInterval(() => goTo(index + 1), 4000);
-  }
-
-  function resetInterval() {
-    clearInterval(window.__mtCarouselInterval);
-    startInterval();
-  }
-
-  // 
-  const wrapper = carousel.parentElement;
-  if (wrapper) {
-    wrapper.addEventListener('mouseenter', () => clearInterval(window.__mtCarouselInterval));
-    wrapper.addEventListener('mouseleave', () => startInterval());
-  }
-
-  // initialize
-  goTo(0);
-  startInterval();
-});
-
-
-
-
-
 // DATE PCIKER
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -96,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // set tarikh 2 hari sebelum tarikh book dan 90 hari dari tarikh book
   const today = new Date();
-  const minDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const minDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
   const maxDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 90);
 
   // Format yyyy-mm-dd
@@ -124,10 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-
-
-
-
 
 
 // pilih PACKAGE
@@ -278,10 +186,6 @@ const jettyLocations = {
 };
 
 
-
-
-
-
 // pilih package
 packages.forEach(pkg => {
   pkg.addEventListener("click", () => {
@@ -372,19 +276,7 @@ packages.forEach(pkg => {
   });
 });
 
-
-
-
-
-
-
-
-
-
-  
-  // QUANTITY
-  
-
+  // QUANTITY BUTTONS
 
   document.querySelectorAll(".quantity-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -686,4 +578,3 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
-

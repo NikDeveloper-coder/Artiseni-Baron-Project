@@ -20,7 +20,7 @@ class PhysicalBooking extends Controller
 
         // ✅ Validate secret key
         if ($secret !== env('PHYSICAL_QR_SECRET')) {
-            return redirect()->to('/unauthorized');
+            return view('errors/error');
         }
 
         $token = bin2hex(random_bytes(16));
@@ -51,22 +51,21 @@ class PhysicalBooking extends Controller
                 if ($record) {
                     $this->tokenModel->delete($record['id']);
                 }
-                return redirect()->to('/unauthorized');
+                return view('errors/error');
             }
 
-            // ✅ Allow access via session
-            session()->setTempdata('physical_booking_allowed', true, 1800);
+            session()->setTempdata('physical_booking_allowed', true, 60);
 
-            // ✅ One-time token → delete
+            // One-time token → delete
             $this->tokenModel->delete($record['id']);
 
-            // ✅ Hide token from URL
+            // Hide token from URL
             return redirect()->to('/physical-booking');
         }
 
         // STEP 2: Clean URL access
         if (!session()->get('physical_booking_allowed')) {
-            return redirect()->to('/unauthorized');
+            return view('errors/error');
         }
 
         return view('physical_page/view');

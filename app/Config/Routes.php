@@ -7,18 +7,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 
-$routes->get('payment/create', 'Payment::create');
-$routes->post('payment/callback', 'Payment::callback');
-
-$routes->get('/login', 'Login::login');   // show login form
-$routes->post('login', 'Login::attemptLogin');
-$routes->get('/register', 'Register::index');
-$routes->post('/register/store', 'Register::store');
-$routes->get('/logout', 'Login::logout');
-
-
 // Vendor registration & login routes
-$routes->get('vendor/register', 'VendorAuth::register');
 $routes->post('vendor/store', 'VendorAuth::store');
 
 $routes->get('vendor/login', 'VendorAuth::login');
@@ -26,21 +15,13 @@ $routes->post('vendor/authenticate', 'VendorAuth::authenticate');
 $routes->get('vendor/logout', 'VendorAuth::logout');
 
 // Vendor dashboard form
-$routes->get('vendor-package/create', 'VendorController::create'); // show the form
-$routes->post('vendor/stores', 'VendorController::store');          // handle form submission
 $routes->get('/vendor/dashboard', 'VendorController::dashboard');
-// Vendor Packages
+$routes->get('/vendor/vendors', 'VendorController::vendors');
 $routes->get('/vendor/packages', 'VendorController::packages');
-$routes->post('/vendor/packages/store', 'VendorController::store');
-
-// Vendor Bookings
-$routes->get('/vendor/bookings', 'VendorController::bookings');
-
-// Vendor Earnings
-$routes->get('/vendor/earnings', 'VendorController::earnings');
-
+$routes->get('/vendor/report', 'ReportController::packageReport');
 $routes->get('/vendor/calendar', 'VendorController::calendars');
 $routes->get('/vendor/calendarData', 'VendorController::calendarData');
+$routes->get('/vendor/statistic', 'VendorController::statistics');
 
 
 // Admin login
@@ -50,10 +31,6 @@ $routes->get('admin/logout', 'AdminAuth::logout');
 
 // Admin dashboard
 $routes->get('/admin/dashboard', 'AdminController::dashboard');
-$routes->get('/admin/approveVendor/(:num)', 'AdminController::approveVendor/$1');
-$routes->get('/admin/rejectVendor/(:num)', 'AdminController::rejectVendor/$1');
-$routes->get('/admin/approvePackage/(:num)', 'AdminController::approvePackage/$1');
-$routes->get('/admin/rejectPackage/(:num)', 'AdminController::rejectPackage/$1');
 $routes->get('/admin/vendors', 'AdminController::vendors');
 $routes->get('/admin/packages', 'AdminController::packages');
 $routes->get('/admin/report', 'ReportController::packageReport');

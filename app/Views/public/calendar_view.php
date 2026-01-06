@@ -1,3 +1,9 @@
+<head>
+  <title>Calendar Booking</title>
+  <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
+
+</head>
+
 
 <div class="container mt-4">
     <h2 class="mb-3 text-2xl font-bold">📅 Booking Calendar</h2>

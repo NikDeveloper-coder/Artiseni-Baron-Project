@@ -51,7 +51,7 @@ class BookingControllerV1 extends BaseController
         $packageKey   = 'packageA';
         $apiKey       = $this->billplz->collections[$packageKey]['api_key'];
         $collectionId = $this->billplz->collections[$packageKey]['collection_id'];
-        $url          = "https://www.billplz.com/api/v3/bills";
+        $url          = "https://www.billplz-sandbox.com/api/v3/bills";
 
         $payload = [
             'collection_id' => $collectionId,
@@ -87,6 +87,8 @@ class BookingControllerV1 extends BaseController
                 'response' => $bill,
             ]);
         }
+        log_message('error', $result);
+
 
         $bookingModel->update($bookingId, [
             'bill_id'  => $bill['id'],
@@ -144,7 +146,7 @@ class BookingControllerV1 extends BaseController
         // Check Billplz API to update status
         $apiKey = $this->billplz->collections['packageA']['api_key'];
         $billId = $booking['bill_id'];
-        $url    = "https://www.billplz.com/api/v3/bills/{$billId}";
+        $url    = "https://www.billplz-sandbox.com/api/v3/bills/{$billId}";
 
         $ch = curl_init($url);
         curl_setopt_array($ch, [
@@ -172,7 +174,7 @@ class BookingControllerV1 extends BaseController
             $consoleLogs = "<script>console.log('Booking not yet paid or emails already sent.');</script>";
         }
 
-        return view('Discovery/thankyou', [
+        return view('notification/thank_you', [
             'booking' => $booking,
             'bill'    => $bill ?? [],
 

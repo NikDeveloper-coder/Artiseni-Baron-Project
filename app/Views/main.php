@@ -10,6 +10,8 @@
 
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+
 
 
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -20,22 +22,20 @@
 
 <body class="bg-white text-gray-800">
 
-  <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500">
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500 rounded-b-xl">
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
-<a href="<?= base_url('/') ?>" class="flex items-center gap-3">
-  <img
-    src="<?= base_url('assets/images/png/Logo CCB/Icon CCB White.png') ?>"
-    alt="Cuti Cuti Baron Logo"
-    class="h-10 w-auto"
-  />
+      <a href="<?= base_url('/') ?>" class="flex items-center gap-3">
+        <img
+          src="<?= base_url('assets/images/png/Logo CCB/Icon CCB White.png') ?>"
+          alt="Cuti Cuti Baron Logo"
+          class="h-10 w-auto" />
 
-  <h1
-    id="logo-text"
-    class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500"
-  >
-    Cuti Cuti Baron
-  </h1>
-</a>
+        <h1
+          id="logo-text"
+          class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
+          Cuti Cuti Baron
+        </h1>
+      </a>
 
 
       <!-- Desktop Navigation -->
@@ -95,8 +95,8 @@
     <!-- Content Box -->
     <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down">
 
-        <h3 class="text-4xl font-bold mb-6 text-white" data-aos="fade-up">What To Expect
-    </h3>
+      <h3 class="text-4xl font-bold mb-6 text-white" data-aos="fade-up">What To Expect
+      </h3>
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
@@ -114,7 +114,7 @@
   </section>
 
   <!-- About Us -->
-  <section class="p-6 bg-cover text-center" style="" id="about">
+  <section class="p-6 bg-cover text-center" id="about">
     <h3 class="text-4xl font-bold mb-6 text-gray-800" data-aos="fade-up">Why Choose Us
     </h3>
 
@@ -155,252 +155,213 @@
 
   <!-- Book Now Section -->
   <section id="book"
-  class="text-black text-center py-14 my-12 rounded-xl mx-6"
-  data-aos="fade-down"
-  data-aos-delay="150">
+    class="text-black text-center py-14 my-12 rounded-xl mx-6"
+    data-aos="fade-down"
+    data-aos-delay="150">
 
-  <h2 class="text-4xl font-bold mb-3">
-    Ready to Experience Mangrove Tour?
-  </h2>
+    <h2 class="text-4xl font-bold mb-3">
+      Ready to Experience Mangrove Tour?
+    </h2>
 
-  <p class="mb-6 text-xl">
-    Book your mangrove adventure today and experience nature like never before.
-  </p>
+    <p class="mb-6 text-xl">
+      Book your mangrove adventure today and experience nature like never before.
+    </p>
 
-  <a href="<?= site_url('packageBooking') ?>"
-     class="inline-block
+    <a href="<?= site_url('packageBooking') ?>"
+      class="inline-block
             bg-blue-400 text-black font-bold
             px-40 py-6 text-2xl
             rounded-lg
             hover:bg-blue-900 hover:text-white
             transition duration-300">
-    Book Now
-  </a>
-</section>
+      Book Now
+    </a>
+  </section>
 
 
- <!-- Carousel -->
-<section id="gallery" class="py-12">
-  <div class="relative w-full max-w-[1200px] mx-auto overflow-hidden">
-    <div
-      id="carousel"
-      class="flex select-none overflow-x-auto scrollbar-hide scroll-smooth snap-x snap-mandatory"
-    >
+  <!-- Carousel -->
+  <section id="gallery" class="py-12">
+    <!--HTML CODE-->
+    <div class="w-full relative">
+      <div class="swiper multiple-slide-carousel swiper-container relative">
+        <div class="swiper-wrapper mb-16">
+          <div class="swiper-slide">
+            <div class="rounded-2xl h-96 flex justify-center items-center">
+              <img src="assets/images/Mangrove (1).png" alt="" class="rounded-2xl h-96 object-cover" />
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="rounded-2xl h-96 flex justify-center items-center">
+              <img src="assets/images/Mangrove (2).png" alt="" class="rounded-2xl h-96 object-cover" />
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="rounded-2xl h-96 flex justify-center items-center">
+              <img src="assets/images/Mangrove (3).png" alt="" class="rounded-2xl h-96 object-cover" />
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="rounded-2xl h-96 flex justify-center items-center">
+              <img src="assets/images/Mangrove (4).png" alt="" class="rounded-2xl h-96 object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     </div>
 
-</section>
+  </section>
 
 
   </div>
-</section>
-  <!-- Testimonials 
-  <section class="p-6 bg-white text-center" data-aos="fade-up">
-    <h3 class="text-2xl font-bold mb-4">What Our Travelers Say</h3>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 1</div>
-      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 2</div>
-      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 3</div>
-    </div>
-    
   </section>
-  -->
-
-  <!-- Call To Action 
-  <section class="p-6 text-center bg-blue-400 text-white" data-aos="fade-up">
-    <h3 class="text-2xl font-bold mb-2 text-black">Ready to Book Your Trip?</h3>
-    <p class="mb-4 text-black">Explore hundreds of packages from trusted vendors</p>
-    <button class="bg-white text-black px-6 py-2 rounded hover:bg-blue-900 hover:text-white">Explore Packages</button>
-  </section>
-  -->
-
   <!-- Footer -->
-<footer
-  id="footer"
-  class="text-white text-center text-sm py-6"
-  data-aos="fade-down"
-  style="background: #023e8a"
->
-  <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-5">
-    <div class="md:flex md:justify-between md:items-start gap-8">
-      <div class="mb-6 md:mb-0 md:w-1/4">
-        <a href="<?= base_url('/') ?>" class="flex items-center">
-          <img src="assets/images/png/Logo CCB/CCB White.png" class="h-50 me-3 -translate-y-6" alt="Logo" />
-        </a>
+  <footer
+    id="footer"
+    class="text-white text-center text-sm py-6"
+    data-aos="fade-down"
+    style="background: #023e8a">
+    <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2">
+      <div class="md:flex md:justify-between md:items-start gap-8">
+
+        <!-- LOGO -->
+        <div class="md:w-1/4 flex justify-center md:justify-start">
+          <img
+            src="<?= base_url('assets/images/png/Logo CCB/CCB_White_NEW.png') ?>"
+            class="h-40 -translate-y-6"
+            alt="CCB Logo" />
+        </div>
+
+
+        <!-- LINKS -->
+        <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4">
+
+          <div>
+            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+              Links
+            </h2>
+            <ul class="text-gray-300 font-medium">
+              <li class="mb-4">
+                <a href="<?= base_url('/') ?>" class="hover:underline hover:text-white">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="<?= site_url('packageBooking') ?>" class="hover:underline hover:text-white">
+                  Book Now
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+              Follow us
+            </h2>
+            <ul class="text-gray-300 font-medium">
+              <li class="mb-4">
+                <a href="#" class="hover:underline hover:text-white">Facebook</a>
+              </li>
+              <li>
+                <a href="#" class="hover:underline hover:text-white">Instagram</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+              Contact
+            </h2>
+            <ul class="text-gray-300 font-medium">
+              <li class="mb-4">
+                <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
+              </li>
+              <li>
+                <a href="#" class="hover:underline hover:text-white">Email</a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4">
-        <div>
-          <h2
-            class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white border-b border-white pb-1"
-          >
-            Links
-          </h2>
-          <ul class="text-gray-300 dark:text-gray-400 font-medium">
-            <li class="mb-4">
-              <a
-                href="<?= base_url('/') ?>"
-                class="hover:underline hover:text-white"
-                >Home</a
-              >
-            </li>
-            <li>
-              <a
-                href="<?= site_url('packageBooking') ?>"
-                class="hover:underline hover:text-white"
-                >Book Now</a
-              >
-            </li>
-          </ul>
+      <!-- PAYMENT METHOD -->
+      <div class="max-w-4xl mx-auto">
+        <h2 class="mb-2 text-center text-sm font-semibold uppercase border-b border-white pb-1">
+          Payment Methods
+        </h2>
+
+        <div class="flex flex-wrap justify-center gap-6 mt-4">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>" class="h-12 rounded-lg" alt="FPX">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>" class="h-12 rounded-lg" alt="Maybank QRPay">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>" class="h-12 rounded-lg" alt="TNG">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>" class="h-12 rounded-lg" alt="Boost">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>" class="h-12 rounded-lg" alt="GrabPay">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>" class="h-12 rounded-lg" alt="Grab PayLater">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>" class="h-12 rounded-lg" alt="ShopeePay">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>" class="h-12 rounded-lg" alt="Mastercard">
+          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>" class="h-12 rounded-lg" alt="Visa">
+        </div>
+      </div>
+
+
+
+      <hr
+        class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
+
+      <div
+        class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight">
+        <!-- Logo + Company Info -->
+        <div class="flex flex-col items-center sm:items-start mb-4 sm:mb-0">
+          <img
+            src="<?= base_url('assets/images/png/Logo CCB/De Baron Holiday.png') ?>"
+            alt="Cuti Cuti Baron Logo"
+            class="h-20 mb-2" />
+
+          <span class="text-center sm:text-left block">
+            Operated by:<br />
+            DE BARON HOLIDAYS SDN BHD<br />
+            855648-A (KPL/LN 6195)<br />
+          </span>
+        </div>
+        <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
+          <a href="https://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src="<?= base_url('assets/images/png/link/Facebook.png') ?>" alt="Facebook" class="w-16 h-12 hover:opacity-80" />
+          </a>
+
+          <a href="https://www.tiktok.com/@malibestresort" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <img src="<?= base_url('assets/images/png/link/Tiktok.png') ?>" alt="TikTok" class="w-16 h-12 hover:opacity-80" />
+          </a>
+
+          <a href="https://www.instagram.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="<?= base_url('assets/images/png/link/Instagram.png') ?>" alt="Instagram" class="w-16 h-12 hover:opacity-80" />
+          </a>
+
+          <a href="https://www.youtube.com/@malibestresort3930" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <img src="<?= base_url('assets/images/png/link/Youtube.png') ?>" alt="YouTube" class="w-16 h-12 hover:opacity-80" />
+          </a>
         </div>
 
-        <div>
-          <h2
-            class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white border-b border-white pb-1"
-          >
-            Follow us
-          </h2>
-          <ul class="text-gray-300 dark:text-gray-400 font-medium">
-            <li class="mb-4">
-              <a href="#" class="hover:underline hover:text-white">Facebook</a>
-            </li>
-            <li>
-              <a href="#" class="hover:underline hover:text-white">Instagram</a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2
-            class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white border-b border-white pb-1"
-          >
-            Contact
-          </h2>
-          <ul class="text-gray-300 dark:text-gray-400 font-medium">
-            <li class="mb-4">
-              <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
-            </li>
-            <li>
-              <a href="#" class="hover:underline hover:text-white">Email</a>
-            </li>
-          </ul>
-        </div>
-
-      
       </div>
     </div>
-
-    <!-- PAYMENT METHOD -->
-<div class="max-w-4xl mx-auto lg:-mt-2">
-  <h2
-    class="mb-2 text-center text-sm font-semibold uppercase text-white border-b border-white pb-1"
-  >
-    Payment Methods
-  </h2>
-
-  <div class="flex flex-wrap justify-center gap-6">
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>" class="h-12 rounded-lg" alt="FPX" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>" class="h-12 rounded-lg" alt="MAYBANKQRPAY" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>" class="h-12 rounded-lg" alt="TNG" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>" class="h-12 rounded-lg" alt="BOOST" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>" class="h-12 rounded-lg" alt="GRABPAY" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>" class="h-12 rounded-lg" alt="PAYLATER GRAB" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>" class="h-12 rounded-lg" alt="SHOPEEPAY" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>" class="h-12 rounded-lg" alt="MASTERCARD" />
-    <img src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>" class="h-12 rounded-lg" alt="VISA" />
-  </div>
-</div>
-
-
-    <hr
-      class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8"
-    />
-
-<div
-  class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight"
->
-  <!-- Logo + Company Info -->
-  <div class="flex flex-col items-center sm:items-start mb-4 sm:mb-0">
-    <img
-      src="<?= base_url('assets/images/png/Logo CCB/Icon CCB White.png') ?>"
-      alt="Cuti Cuti Baron Logo"
-      class="h-10 mb-2"
-    />
-
-    <span class="text-center sm:text-left block">
-      Operated by:<br />
-      DE BARON HOLIDAYS SDN BHD<br />
-      855648-A (KPL/LN 6195)<br />
-    </span>
-  </div>
-      <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
-  <a href="hhttps://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-    <img src="<?= base_url('assets/images/png/link/fb.png') ?>" alt="Facebook" class="w-6 h-6 hover:opacity-80" />
-  </a>
-
-  <a href="https://www.tiktok.com/@malibestresort" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-    <img src="<?= base_url('assets/images/png/link/tt.png') ?>" alt="TikTok" class="w-6 h-6 hover:opacity-80" />
-  </a>
-
-  <a href="https://www.instagram.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-    <img src="<?= base_url('assets/images/png/link/ig.png') ?>" alt="Instagram" class="w-6 h-6 hover:opacity-80" />
-  </a>
-
-  <a href="https://www.youtube.com/@malibestresort3930" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-    <img src="<?= base_url('assets/images/png/link/yt.png') ?>" alt="YouTube" class="w-6 h-6 hover:opacity-80" />
-  </a>
-</div>
-
+    <div class="mt-auto pt-4">
+      <p class="text-center text-xs text-white text-lg">
+        © Copyright <?= date('Y') ?> Developed by Artiseni Sdn Bhd
+      </p>
     </div>
-  </div>
-  <div class="mt-auto pt-4">
-  <p class="text-center text-xs text-white text-lg">
-    © Copyright <?= date('Y') ?> Developed by Artiseni Sdn Bhd
-  </p>
-</div>
 
-</footer>
+  </footer>
 
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
   <script src="<?= base_url('assets/js/script.js') ?>"></script>
-
-  <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-    const closeIcon = document.getElementById('close-icon');
-    const header = document.getElementById('main-header');
-    const logoText = document.getElementById('logo-text');
-    const navLinks = document.querySelectorAll('.nav-item');
-    const menuBtnIcon = document.getElementById('menu-btn');
-
-    // Toggle mobile menu
-    menuBtn.addEventListener('click', () => {
-      menu.classList.toggle('max-h-0');
-      menu.classList.toggle('max-h-[300px]');
-      menuIcon.classList.toggle('hidden');
-      closeIcon.classList.toggle('hidden');
-    });
-
-    // Transparent → Glassy + color switch
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        header.classList.add('bg-white/60', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/30');
-        logoText.classList.replace('text-white', 'text-blue-700');
-        navLinks.forEach(link => {
-          link.classList.replace('text-white', 'text-gray-800');
-        });
-        menuBtnIcon.classList.replace('text-white', 'text-gray-800');
-      } else {
-        header.classList.remove('bg-white/60', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/30');
-        logoText.classList.replace('text-blue-700', 'text-white');
-        navLinks.forEach(link => {
-          link.classList.replace('text-gray-800', 'text-white');
-        });
-        menuBtnIcon.classList.replace('text-gray-800', 'text-white');
-      }
-    });
-  </script>
+  <script src="<?= base_url('assets/js/carousel.js') ?>"></script>
+  <script src="<?= base_url('assets/js/MobileMenu.js') ?>"></script>
 
 </body>
 

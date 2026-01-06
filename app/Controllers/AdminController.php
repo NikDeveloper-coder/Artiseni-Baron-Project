@@ -8,23 +8,48 @@ use App\Models\BookingModels;
 
 class AdminController extends BaseController
 {
+    public function __construct()
+    {
+        if (! session()->get('isAdminLoggedIn')) {
+            redirect()->to('admin/login')->send();
+            exit;
+        }
+
+        if (session()->get('isAdminLoggedIn')) {
+            return view('admin/admin_dashboard');
+            exit;
+        }
+    }
+
     // Dashboard
     public function dashboard()
     {
         $vendorModel = new VendorModel();
         $packageModel = new PackageModel();
         $bookingModel = new \App\Models\BookingModels();
+        $list_package = [];
 
         $filter = $this->request->getGet('filter');
         $start_date = $this->request->getGet('start_date');
         $end_date = $this->request->getGet('end_date');
         $sortCol = $this->request->getGet('sortCol') ?? 'created_at';
         $sortDir = $this->request->getGet('sortDir') ?? 'desc';
+        $filter_package = $this->request->getGet('filter_package');
+        
 
-        // ✅ Show each booking individually instead of totals
-        $builder = $bookingModel
+        if($filter_package == 'all' || $filter_package == null){
+            $builder = $bookingModel
             ->select('id, name, package, total, DATE(created_at) as date, status')
             ->orderBy($sortCol, $sortDir);
+        } else {
+            $builder = $bookingModel
+            ->select('id, name, package, total, DATE(created_at) as date, status')
+            ->orderBy($sortCol, $sortDir)
+            ->where('package', $filter_package);
+        }
+
+        //  Show each booking individually 
+
 
         if ($filter === 'month') {
             $builder->where('MONTH(created_at)', date('m'))
@@ -36,11 +61,27 @@ class AdminController extends BaseController
 
         $bookings = $builder->findAll();
 
+        $query = $packageModel->get();
+
+
+        // Get unique package names
+        foreach ($query->getResult() as $row) {
+            $list_package[] = $row->package_name;
+        }
+
+        $totalEarningsValue = $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0;
+
+        $totalCommission = $totalEarningsValue * 0.10; // Assuming 10% commission
+
+
+
         $data = [
-            'totalVendors' => $vendorModel->countAllResults(),
             'totalPackages' => $packageModel->countAllResults(),
             'totalBookings' => $bookingModel->countAllResults(),
+            'totalEarnings' => $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0,
+            'totalCommission' => $totalCommission,
             'bookings' => $bookings,
+            'list_package' => $list_package,
             'filter' => $filter,
             'start_date' => $start_date,
             'end_date' => $end_date,
@@ -180,7 +221,7 @@ class AdminController extends BaseController
         return view('admin/calendar_view', $data);
     }
 
-        public function calendar_single()
+    public function calendar_single()
     {
         $bookingModel = new \App\Models\BookingModels();
 
@@ -250,8 +291,4 @@ class AdminController extends BaseController
 
         return $this->response->setJSON($events);
     }
-
-
-
-
 }

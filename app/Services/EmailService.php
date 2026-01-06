@@ -16,8 +16,8 @@ class EmailService
     public function __construct()
     {
         $this->apiKey = env('BREVO_API_KEY');
-        $this->adminEmail = env('ADMIN_EMAIL', 'baronhotelapp@gmail.com');
-        $this->fromEmail = env('FROM_EMAIL', 'no-reply@mangroovedemo.store');
+        $this->adminEmail = env('ADMIN_EMAIL', 'nizamnik22@gmail.com');
+        $this->fromEmail = env('FROM_EMAIL', 'mangroove307@gmail.com');
         $this->fromName = env('FROM_NAME', 'De Baron Holiday');
 
         $this->client = new Client([
@@ -118,7 +118,7 @@ class EmailService
         $formattedDate = date('j F Y', strtotime($booking['date']));
         $subject = "New Booking Received – {$booking['package']} on {$formattedDate}";
         $fromName = 'De Baron Booking Engine';
-        $remarks = !empty($booking['remarks']) ? nl2br(e($booking['remarks'])) : 'None';
+        $remarks = !empty($booking['remarks']) ? nl2br(($booking['remarks'])) : 'None';
 
         $html = "
         <table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='font-family: Arial, sans-serif; background: #f9fafb; padding: 30px 0;'>

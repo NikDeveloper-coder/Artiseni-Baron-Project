@@ -5,54 +5,6 @@ use App\Models\VendorModel;
 
 class VendorAuth extends BaseController
 {
-    // Show registration form
-    public function register()
-    {
-        return view('vendor/vendor_register');
-    }
-
-    // Handle registration form submission
-    public function store()
-    {
-        $validation = \Config\Services::validation();
-
-        $validation->setRules([
-            'vendor_name' => 'required',
-            'email' => 'required|valid_email|is_unique[vendors.email]',
-            'password' => 'required|min_length[6]',
-            'phone_number' => 'required',
-            'address' => 'required'
-        ]);
-
-        if(!$this->validate($validation->getRules())) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
-        }
-
-        $vendorModel = new VendorModel();
-
-        // Upload profile picture
-        $profilePic = $this->request->getFile('profile_picture');
-        $profilePicName = null;
-        if($profilePic && $profilePic->isValid()) {
-            $profilePicName = $profilePic->getRandomName();
-            $profilePic->move('uploads/vendors/', $profilePicName);
-        }
-
-        // Save vendor
-        $vendorModel->insert([
-            'vendor_name' => $this->request->getPost('vendor_name'),
-            'email' => $this->request->getPost('email'),
-            'password' => $this->request->getPost('password'),
-            'phone_number' => $this->request->getPost('phone_number'),
-            'address' => $this->request->getPost('address'),
-            'profile_picture' => $profilePicName,
-            'description' => $this->request->getPost('description'),
-            'status' => 'pending_verification',
-            'created_at' => date('Y-m-d H:i:s')
-        ]);
-
-        return redirect()->to('/vendor/login')->with('success', 'Registration successful! Please wait for admin verification.');
-    }
 
     // Show login form
     public function login()

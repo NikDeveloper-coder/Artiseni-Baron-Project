@@ -2,19 +2,23 @@
 <?= $this->section('content') ?>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-    <div class="bg-white shadow rounded p-6 text-center">
-        <h2 class="text-xl font-bold mb-2">Total Vendors</h2>
-        <p class="text-3xl font-semibold"><?= $totalVendors ?></p>
-    </div>
-
-    <div class="bg-white shadow rounded p-6 text-center">
-        <h2 class="text-xl font-bold mb-2">Total Packages</h2>
+    <div class="bg-white shadow rounded-xl p-6 text-center">
+        <h2 class="text-xl font-bold mb-2">Total Package</h2>
         <p class="text-3xl font-semibold"><?= $totalPackages ?></p>
     </div>
 
-    <div class="bg-white shadow rounded p-6 text-center">
-        <h2 class="text-xl font-bold mb-2">Total Bookings</h2>
+    <div class="bg-white shadow rounded-xl p-6 text-center">
+        <h2 class="text-xl font-bold mb-2">Total Booking</h2>
         <p class="text-3xl font-semibold"><?= $totalBookings ?></p>
+    </div>
+
+    <div class="bg-white shadow rounded-xl p-6 text-center">
+        <h2 class="text-xl font-bold mb-2">Total Earnings</h2>
+        <p class="text-3xl font-semibold">RM<?= $totalEarnings ?></p>
+    </div>
+    <div class="bg-white shadow rounded-xl p-6 text-center">
+        <h2 class="text-xl font-bold mb-2">Total Commission</h2>
+        <p class="text-3xl font-semibold">RM<?= $totalCommission ?></p>
     </div>
 </div>
 
@@ -57,6 +61,15 @@
             <option value="desc" <?= ($sortDir == 'desc') ? 'selected' : '' ?>>Date ↓</option>
         </select>
 
+        <select name="filter_package" class="p-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+            <option value="all">All Packages</option>
+            <?php foreach ($list_package as $package): ?>
+                <option value="<?= esc($package) ?>">
+                    <?= esc($package) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+
         <button type="submit"
             class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
             Apply
@@ -66,12 +79,22 @@
 
 <!-- Booking List -->
 <div class="bg-white p-6 rounded shadow" id="bookingTableSection">
+
     <h2 class="text-xl font-bold mb-4">Booking List</h2>
+
+    <?php
+    $totalAmount = 0;
+    if (!empty($bookings)) {
+        foreach ($bookings as $b) {
+            $totalAmount += (float) $b['total'];
+        }
+    }
+    ?>
 
     <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden" id="bookingTable">
         <thead>
             <tr class="bg-gray-200 text-gray-700">
-                <th class="px-4 py-2 border">#</th>
+                <th class="px-4 py-2 border">ID</th>
                 <th class="px-4 py-2 border">Customer Name</th>
                 <th class="px-4 py-2 border">Package</th>
                 <th class="px-4 py-2 border">Amount (RM)</th>
@@ -79,17 +102,26 @@
                 <th class="px-4 py-2 border">Date</th>
             </tr>
         </thead>
+
         <tbody>
             <?php if (!empty($bookings)): ?>
                 <?php foreach ($bookings as $index => $b): ?>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border text-center"><?= $index + 1 ?></td>
-                        <td class="px-4 py-2 border"><?= esc($b['name']) ?></td>
-                        <td class="px-4 py-2 border"><?= esc($b['package']) ?></td>
-                        <td class="px-4 py-2 border"><?= number_format($b['total'], 2) ?></td>
+                        <td class="px-4 py-2 border text-center">
+                            <?= $index + 1 ?>
+                        </td>
+                        <td class="px-4 py-2 border">
+                            <?= esc($b['name']) ?>
+                        </td>
+                        <td class="px-4 py-2 border">
+                            <?= esc($b['package']) ?>
+                        </td>
+                        <td class="px-4 py-2 border">
+                            RM <?= number_format($b['total'], 2) ?>
+                        </td>
                         <td class="px-4 py-2 border">
                             <span class="px-2 py-1 rounded text-white text-sm
-                                <?= match(strtolower($b['status'])) {
+                                <?= match (strtolower($b['status'])) {
                                     'paid' => 'bg-green-600',
                                     'pending' => 'bg-yellow-500',
                                     'cancelled' => 'bg-red-500',
@@ -103,14 +135,30 @@
                         </td>
                     </tr>
                 <?php endforeach; ?>
+
+                <!-- TOTAL ROW -->
+                <tr class="bg-gray-100 font-semibold">
+                    <td colspan="3" class="px-4 py-3 border text-right">
+                        Total Amount
+                    </td>
+                    <td class="px-4 py-3 border">
+                        RM <?= number_format($totalAmount, 2) ?>
+                    </td>
+                    <td colspan="2" class="px-4 py-3 border"></td>
+                </tr>
+
             <?php else: ?>
                 <tr>
-                    <td colspan="6" class="text-center p-4 text-gray-500">No bookings found</td>
+                    <td colspan="6" class="text-center p-4 text-gray-500">
+                        No bookings found
+                    </td>
                 </tr>
             <?php endif; ?>
         </tbody>
     </table>
+
 </div>
+
 
 <!-- Flatpickr (Calendar Picker) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">

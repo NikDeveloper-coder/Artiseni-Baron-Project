@@ -49,7 +49,7 @@ jobs:
         run: php spark serve --port=8080 &
       
       - name: Wait for server to be ready
-        uses: jakejarvis/wait-action@v0.2.0
+        uses: jakejarvis/wait-action@v0.1.6
         with:
           url: http://localhost:8080
           timeout: 60

@@ -22,6 +22,10 @@ $routes->get('/vendor/report', 'ReportController::packageReport');
 $routes->get('/vendor/calendar', 'VendorController::calendars');
 $routes->get('/vendor/calendarData', 'VendorController::calendarData');
 $routes->get('/vendor/statistic', 'VendorController::statistics');
+$routes->get('/vendor/add_product', 'VendorController::add_product');
+$routes->post('/vendor/save_product', 'VendorController::save_product');
+$routes->get('/vendor/manage_products', 'VendorController::manage_products');
+
 
 
 // Admin login
@@ -56,6 +60,16 @@ $routes->get('test-email', 'Testmail::index');
 
 $routes->get('physical-booking', 'PhysicalBooking::index');
 $routes->get('generate-physical-token', 'PhysicalBooking::generateToken');
+
+
+// Show the drag & drop editor form
+$routes->get('/builder/editor', 'Builder::editor');
+
+// Save the page layout (POST)
+$routes->post('/builder/save', 'Builder::save');
+
+// View a saved page by id
+$routes->get('/builder/view', 'Builder::view');
 
 
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Portal</title>
+    <title>Cuti Cuti Baron</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
 
@@ -27,6 +27,7 @@
         <nav class="flex-1 overflow-y-auto p-2 space-y-1">
             <a href="<?= base_url('admin/dashboard') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Dashboard</a>
             <a href="<?= base_url('admin/calendar') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Calendar</a>
+            <a href="<?= base_url('admin/cms_management') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">CMS Management</a>
             <a href="<?= base_url('admin/logout') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Logout</a>
         </nav>
     </aside>

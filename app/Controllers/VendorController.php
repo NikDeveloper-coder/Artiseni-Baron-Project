@@ -36,17 +36,17 @@ class VendorController extends BaseController
         $sortCol = $this->request->getGet('sortCol') ?? 'created_at';
         $sortDir = $this->request->getGet('sortDir') ?? 'desc';
         $filter_package = $this->request->getGet('filter_package');
-        
 
-        if($filter_package == 'all' || $filter_package == null){
+
+        if ($filter_package == 'all' || $filter_package == null) {
             $builder = $bookingModel
-            ->select('id, name, package, total, DATE(created_at) as date, status')
-            ->orderBy($sortCol, $sortDir);
+                ->select('id, name, package, total, DATE(created_at) as date, status')
+                ->orderBy($sortCol, $sortDir);
         } else {
             $builder = $bookingModel
-            ->select('id, name, package, total, DATE(created_at) as date, status')
-            ->orderBy($sortCol, $sortDir)
-            ->where('package', $filter_package);
+                ->select('id, name, package, total, DATE(created_at) as date, status')
+                ->orderBy($sortCol, $sortDir)
+                ->where('package', $filter_package);
         }
 
         //  Show each booking individually 
@@ -291,5 +291,64 @@ class VendorController extends BaseController
         }
 
         return $this->response->setJSON($events);
+    }
+
+    public function add_product()
+    {
+
+        return view('vendor/add_product');
+    }
+
+    public function save_product()
+    {
+
+        $packageModel = new PackageModel();
+
+        $package_name   = $this->request->getPost('package_name');
+        $price = $this->request->getPost('price');
+        $itinerary      = $this->request->getPost('itinerary');
+        $what_included  = $this->request->getPost('what_included');
+        $locations      = $this->request->getPost('locations');
+
+        // JSON CONVERTION FUNCTION
+        $toJson = function ($text) {
+            return json_encode(
+                array_values(
+                    array_filter(
+                        array_map('trim', explode("\n", $text))
+                    )
+                )
+            );
+        };
+
+        $data = [
+            'package_name'  => $package_name,
+            'price'         => $price,
+            'itinerary'     => $toJson($itinerary),
+            'what_included' => $toJson($what_included),
+            'locations'     => $toJson($locations),
+        ];
+
+        $packageModel->insert($data);
+
+        // PRG pattern (IMPORTANT)
+        return redirect()->back()->with('success', 'Package added successfully');
+    }
+
+    public function manage_products()
+    {
+        $packageModel = new PackageModel();
+
+
+        $builder = $packageModel
+            ->select('package_name, price, itinerary, what_included, locations');
+
+        $packages = $builder->findAll();
+
+        $data = [
+            'packages' => $packages
+        ];
+
+        return view('vendor/manage_product', $data);
     }
 }

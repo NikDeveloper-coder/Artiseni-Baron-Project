@@ -119,7 +119,7 @@
     </h3>
 
     <div class="flex flex-wrap justify-center gap-6 p-4">
-      <div class="w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
+      <div class="w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
         data-aos="zoom-in" style="background: #023e8a">
         <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
@@ -127,7 +127,7 @@
         <p class="text-sm">Book with confidence – book directly with the hotel</p>
       </div>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
+      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
         data-aos="zoom-in" data-aos-delay="150" style="background: #023e8a">
         <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
@@ -135,7 +135,7 @@
         <p class="text-sm">Customer support counter available at the hotel.</p>
       </div>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
+      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
         data-aos="zoom-in" data-aos-delay="300" style="background:#023e8a">
         <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
@@ -143,7 +143,7 @@
         <p class="text-sm">Plan ahead and save time - Choose between private boat with family & friends or shared tours</p>
       </div>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-start 
+      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
                   text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
         data-aos="zoom-in" data-aos-delay="450" style="background: #023e8a">
         <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
@@ -168,20 +168,22 @@
     </p>
 
     <a href="<?= site_url('packageBooking') ?>"
-      class="inline-block
-            bg-blue-400 text-black font-bold
-            px-40 py-6 text-2xl
-            rounded-lg
-            hover:bg-blue-900 hover:text-white
-            transition duration-300">
+      class="block w-full max-w-xs mx-auto
+          bg-blue-400 text-black font-bold
+          px-6 py-4 text-base
+          sm:px-54 sm:py-5 sm:text-lg
+          rounded-lg
+          hover:bg-blue-900 hover:text-white
+          transition duration-300
+          text-center">
       Book Now
     </a>
+
   </section>
 
 
   <!-- Carousel -->
   <section id="gallery" class="py-12">
-    <!--HTML CODE-->
     <div class="w-full relative">
       <div class="swiper multiple-slide-carousel swiper-container relative">
         <div class="swiper-wrapper mb-16">
@@ -221,7 +223,7 @@
     class="text-white text-center text-sm py-6"
     data-aos="fade-down"
     style="background: #023e8a">
-    <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2">
+    <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2 justify-center">
       <div class="md:flex md:justify-between md:items-start gap-8">
 
         <!-- LOGO -->
@@ -234,7 +236,7 @@
 
 
         <!-- LINKS -->
-        <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4">
+        <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4 justify-center">
 
           <div>
             <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
@@ -268,26 +270,37 @@
             </ul>
           </div>
 
-          <div>
-            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+          <div class="col-span-2 sm:col-span-1 text-center sm:mb-6">
+            <h2
+              class="mb-6 text-sm font-semibold uppercase
+         inline-block
+         border-b border-white
+         pb-1
+         w-48
+         text-center">
               Contact
             </h2>
+
+
             <ul class="text-gray-300 font-medium">
               <li class="mb-4">
                 <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
               </li>
-              <li>
+              <li class="mb-8">
                 <a href="#" class="hover:underline hover:text-white">Email</a>
               </li>
             </ul>
           </div>
 
+
+
+
         </div>
       </div>
 
       <!-- PAYMENT METHOD -->
-      <div class="max-w-4xl mx-auto">
-        <h2 class="mb-2 text-center text-sm font-semibold uppercase border-b border-white pb-1">
+      <div class="max-w-8xl mx-auto">
+        <h2 class="mb-8 text-center text-sm font-semibold uppercase border-b border-white pb-1">
           Payment Methods
         </h2>
 
@@ -324,7 +337,7 @@
             855648-A (KPL/LN 6195)<br />
           </span>
         </div>
-        <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
+        <div class="flex justify-center mt-4 sm:justify-start sm:mt-0">
           <a href="https://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <img src="<?= base_url('assets/images/png/link/Facebook.png') ?>" alt="Facebook" class="w-16 h-12 hover:opacity-80" />
           </a>
@@ -354,11 +367,7 @@
 
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-
   <script src="<?= base_url('assets/js/script.js') ?>"></script>
   <script src="<?= base_url('assets/js/carousel.js') ?>"></script>
   <script src="<?= base_url('assets/js/MobileMenu.js') ?>"></script>

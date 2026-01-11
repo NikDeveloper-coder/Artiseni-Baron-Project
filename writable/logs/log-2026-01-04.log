@@ -1,0 +1,120 @@
+CRITICAL - 2026-01-04 03:07:36 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:08:48 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:12:11 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:13:20 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:13:30 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:13:51 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:15:08 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:16:31 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-04 03:16:40 --> Error: Class "GuzzleHttp\Client" not found
+[Method: POST, Route: booking/save]
+in APPPATH/Services/EmailService.php on line 23.
+ 1 APPPATH/Controllers/BookingControllerV1.php(20): App\Services\EmailService->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\BookingControllerV1->__construct()
+ 3 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+ERROR - 2026-01-04 03:51:11 --> {"id":"833c112a48c96850","collection_id":"oh9cjrsf","paid":false,"state":"due","amount":38000,"paid_amount":0,"due_at":"2026-1-4","email":"nizamnik21@gmail.com","mobile":null,"name":"SA","url":"https://www.billplz-sandbox.com/bills/833c112a48c96850","reference_1_label":"Reference 1","reference_1":null,"reference_2_label":"Reference 2","reference_2":null,"redirect_url":"http://localhost:8080/booking/thankyou/121","callback_url":"http://localhost:8080/booking/callback","description":"Mangrove Tour Booking","paid_at":null}
+INFO - 2026-01-04 03:51:25 --> Email sent to nizamnik21@gmail.com | Status: 201 | Response: {"messageId":"<202601040351.17714831544@smtp-relay.mailin.fr>"}
+
+INFO - 2026-01-04 03:51:26 --> Email sent to nizamnik22@gmail.com | Status: 201 | Response: {"messageId":"<202601040351.81020763442@smtp-relay.mailin.fr>"}
+
+DEBUG - 2026-01-04 04:42:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-04 04:42:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-04 04:48:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-04 04:49:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-04 04:49:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-01-04 08:09:20 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "Mangrove (1).jpg"
+[Method: GET, Route: assets/images/Mangrove%20%281%29.jpg]
+in SYSTEMPATH/Router/Router.php on line 741.
+ 1 SYSTEMPATH/Router/Router.php(207): CodeIgniter\Router\Router->checkDisallowedChars()
+ 2 SYSTEMPATH/CodeIgniter.php(832): CodeIgniter\Router\Router->handle()
+ 3 SYSTEMPATH/CodeIgniter.php(455): CodeIgniter\CodeIgniter->tryToRouteIt()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')

@@ -63,8 +63,6 @@
     </nav>
   </header>
 
-
-
   <!--Package section-->
   <section class="py-10" data-aos="fade-up" style="box-shadow: 10px 10px 5px lightblue;">
     <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -236,33 +234,13 @@
     <div id="toastMessage" class="bg-red-500 text-white px-6 py-3 rounded shadow opacity-0 transform transition-all duration-300"></div>
   </div>
 
-  <!-- Testimonials 
-  <section class="p-6 bg-white text-center" data-aos="fade-up">
-    <h3 class="text-2xl font-bold mb-4">What Our Travelers Say</h3>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 1</div>
-      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 2</div>
-      <div class="bg-gray-200 h-24 flex items-center justify-center">Review 3</div>
-    </div>
-    
-  </section>
-  -->
-
-  <!-- Call To Action 
-  <section class="p-6 text-center bg-blue-400 text-white" data-aos="fade-up">
-    <h3 class="text-2xl font-bold mb-2 text-black">Ready to Book Your Trip?</h3>
-    <p class="mb-4 text-black">Explore hundreds of packages from trusted vendors</p>
-    <button class="bg-white text-black px-6 py-2 rounded hover:bg-blue-900 hover:text-white">Explore Packages</button>
-  </section>
-  -->
-
   <!-- Footer -->
   <footer
     id="footer"
     class="text-white text-center text-sm py-6"
     data-aos="fade-down"
     style="background: #023e8a">
-    <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2">
+    <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2 justify-center">
       <div class="md:flex md:justify-between md:items-start gap-8">
 
         <!-- LOGO -->
@@ -275,7 +253,7 @@
 
 
         <!-- LINKS -->
-        <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4">
+        <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4 justify-center">
 
           <div>
             <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
@@ -309,26 +287,37 @@
             </ul>
           </div>
 
-          <div>
-            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+          <div class="col-span-2 sm:col-span-1 text-center sm:mb-6">
+            <h2
+              class="mb-6 text-sm font-semibold uppercase
+         inline-block
+         border-b border-white
+         pb-1
+         w-48
+         text-center">
               Contact
             </h2>
+
+
             <ul class="text-gray-300 font-medium">
               <li class="mb-4">
                 <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
               </li>
-              <li>
+              <li class="mb-8">
                 <a href="#" class="hover:underline hover:text-white">Email</a>
               </li>
             </ul>
           </div>
 
+
+
+
         </div>
       </div>
 
       <!-- PAYMENT METHOD -->
-      <div class="max-w-4xl mx-auto">
-        <h2 class="mb-2 text-center text-sm font-semibold uppercase border-b border-white pb-1">
+      <div class="max-w-8xl mx-auto">
+        <h2 class="mb-8 text-center text-sm font-semibold uppercase border-b border-white pb-1">
           Payment Methods
         </h2>
 
@@ -365,7 +354,7 @@
             855648-A (KPL/LN 6195)<br />
           </span>
         </div>
-        <div class="flex justify-center space-x-6 mt-4 sm:justify-start sm:mt-0">
+        <div class="flex justify-center mt-4 sm:justify-start sm:mt-0">
           <a href="https://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <img src="<?= base_url('assets/images/png/link/Facebook.png') ?>" alt="Facebook" class="w-16 h-12 hover:opacity-80" />
           </a>
@@ -392,7 +381,6 @@
     </div>
 
   </footer>
-
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="<?= base_url('assets/js/script.js') ?>"></script>

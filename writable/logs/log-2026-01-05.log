@@ -1,0 +1,248 @@
+DEBUG - 2026-01-05 01:42:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 01:42:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 02:05:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 02:05:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 02:15:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 02:15:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-01-05 02:23:09 --> ErrorException: Undefined variable $totalEarnings
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 17.
+ 1 APPPATH/Views/admin/dashboard_home.php(17): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(226): include('/home/nik/MANGROOVE-main/MANGROOVE/app/Views/admin/dashboard_home.php')
+ 3 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/AdminController.php(52): view()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:23:18 --> ParseError: syntax error, unexpected token ";"
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 17.
+ 1 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 3 APPPATH/Controllers/AdminController.php(52): view()
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+10 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:23:36 --> ErrorException: Undefined variable $totalCommission
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 21.
+ 1 APPPATH/Views/admin/dashboard_home.php(21): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(226): include('/home/nik/MANGROOVE-main/MANGROOVE/app/Views/admin/dashboard_home.php')
+ 3 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/AdminController.php(52): view()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:42:29 --> Error: Cannot use object of type App\Models\BookingModels as array
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Controllers/AdminController.php on line 44.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 7 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:44:12 --> Error: Object of class App\Models\BookingModels could not be converted to string
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 17.
+ 1 SYSTEMPATH/View/View.php(226): include()
+ 2 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 4 APPPATH/Controllers/AdminController.php(54): view()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+11 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:47:58 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\BookingModels::sum
+[Method: GET, Route: admin/dashboard]
+in SYSTEMPATH/Model.php on line 927.
+ 1 APPPATH/Controllers/AdminController.php(41): CodeIgniter\Model->__call()
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:52:53 --> Error: Object of class App\Models\BookingModels could not be converted to string
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 17.
+ 1 SYSTEMPATH/View/View.php(226): include()
+ 2 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 3 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 4 APPPATH/Controllers/AdminController.php(55): view()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+11 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:53:13 --> CodeIgniter\Exceptions\BadMethodCallException: Call to undefined method App\Models\BookingModels::getRow
+[Method: GET, Route: admin/dashboard]
+in SYSTEMPATH/Model.php on line 927.
+ 1 APPPATH/Controllers/AdminController.php(39): CodeIgniter\Model->__call()
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 02:58:42 --> ErrorException: Array to string conversion
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 17.
+ 1 APPPATH/Views/admin/dashboard_home.php(17): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(226): include('/home/nik/MANGROOVE-main/MANGROOVE/app/Views/admin/dashboard_home.php')
+ 3 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/AdminController.php(56): view()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 03:22:18 --> ErrorException: Undefined property: stdClass::$title
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Controllers/AdminController.php on line 42.
+ 1 APPPATH/Controllers/AdminController.php(42): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 5 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 8 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 03:25:55 --> ErrorException: Undefined variable $list_packages
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 65.
+ 1 APPPATH/Views/admin/dashboard_home.php(65): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(226): include('/home/nik/MANGROOVE-main/MANGROOVE/app/Views/admin/dashboard_home.php')
+ 3 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/AdminController.php(61): view()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 03:26:21 --> ErrorException: Array to string conversion
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard_home.php on line 65.
+ 1 APPPATH/Views/admin/dashboard_home.php(65): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(226): include('/home/nik/MANGROOVE-main/MANGROOVE/app/Views/admin/dashboard_home.php')
+ 3 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1199): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/AdminController.php(61): view()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 03:41:30 --> TypeError: CodeIgniter\Database\BaseBuilder::orderBy(): Argument #3 ($escape) must be of type ?bool, string given, called in /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Model.php on line 925
+[Method: GET, Route: admin/dashboard]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1462.
+ 1 SYSTEMPATH/Model.php(925): CodeIgniter\Database\BaseBuilder->orderBy()
+ 2 APPPATH/Controllers/AdminController.php(29): CodeIgniter\Model->__call()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+CRITICAL - 2026-01-05 03:41:55 --> TypeError: CodeIgniter\Database\BaseBuilder::orderBy(): Argument #3 ($escape) must be of type ?bool, string given, called in /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Model.php on line 925
+[Method: GET, Route: admin/dashboard]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1462.
+ 1 SYSTEMPATH/Model.php(925): CodeIgniter\Database\BaseBuilder->orderBy()
+ 2 APPPATH/Controllers/AdminController.php(29): CodeIgniter\Model->__call()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminController->dashboard()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ 9 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+DEBUG - 2026-01-05 04:07:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 04:07:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 04:28:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 04:29:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 04:30:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 04:31:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 07:37:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-01-05 07:37:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-01-05 07:37:34 --> Error connecting to the database: mysqli_sql_exception: Connection refused in /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:201
+Stack trace:
+#0 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(201): mysqli->real_connect()
+#1 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#2 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#5 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/BaseModel.php(715): CodeIgniter\Model->doFirst()
+#6 /home/nik/MANGROOVE-main/MANGROOVE/app/Controllers/AdminAuth.php(22): CodeIgniter\BaseModel->first()
+#7 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\AdminAuth->authenticate()
+#8 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#9 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#10 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#12 /home/nik/MANGROOVE-main/MANGROOVE/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#13 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Connection refused in /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:246
+Stack trace:
+#0 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect()
+#1 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#3 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#4 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/BaseModel.php(715): CodeIgniter\Model->doFirst()
+#5 /home/nik/MANGROOVE-main/MANGROOVE/app/Controllers/AdminAuth.php(22): CodeIgniter\BaseModel->first()
+#6 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\AdminAuth->authenticate()
+#7 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#8 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#9 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 /home/nik/MANGROOVE-main/MANGROOVE/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#12 /home/nik/MANGROOVE-main/MANGROOVE/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('...')
+#13 {main}
+CRITICAL - 2026-01-05 07:37:34 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: Connection refused
+[Method: POST, Route: admin/authenticate]
+in SYSTEMPATH/Database/BaseConnection.php on line 465.
+ 1 SYSTEMPATH/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 3 SYSTEMPATH/Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH/BaseModel.php(715): CodeIgniter\Model->doFirst()
+ 5 APPPATH/Controllers/AdminAuth.php(22): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\AdminAuth->authenticate()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/nik/MANGROOVE-main/MANGROOVE/public/index.php')
+DEBUG - 2026-01-05 07:38:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

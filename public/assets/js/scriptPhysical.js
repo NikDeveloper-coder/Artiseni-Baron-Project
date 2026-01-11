@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // set tarikh 2 hari sebelum tarikh book dan 90 hari dari tarikh book
   const today = new Date();
-  const minDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
+  const minDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const maxDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 90);
 
   // Format yyyy-mm-dd

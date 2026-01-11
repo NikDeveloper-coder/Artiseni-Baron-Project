@@ -47,12 +47,18 @@ jobs:
 
       - name: Start PHP dev server
         run: php spark serve --port=8080 &
-      
+
       - name: Wait for server to be ready
-        uses: jakejarvis/wait-action@v0.1.6
-        with:
-          url: http://localhost:8080
-          timeout: 60
+        run: |
+          for i in {1..30}; do
+            if curl --silent --fail http://localhost:8080; then
+              echo "Server is up!"
+              break
+            else
+              echo "Waiting for server..."
+              sleep 2
+            fi
+          done
 
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit --colors=always
@@ -62,7 +68,7 @@ jobs:
         with:
           node-version: 18
 
-      - name: Install Node dependencies
+      - name: Install Node dependencies and Playwright browsers
         run: |
           npm install
           npx playwright install

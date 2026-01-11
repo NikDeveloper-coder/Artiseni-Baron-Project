@@ -1,4 +1,4 @@
-name: Run PHPUnit Tests
+name: CI Pipeline (PHPUnit + Playwright)
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  phpunit-tests:
+  phpunit-playwright-tests:
     runs-on: ubuntu-latest
 
     steps:
@@ -45,5 +45,27 @@ jobs:
       - name: Generate app key
         run: php spark key:generate
 
+      - name: Start PHP dev server
+        run: php spark serve --port=8080 &
+      
+      - name: Wait for server to be ready
+        uses: jakejarvis/wait-action@v0.2.0
+        with:
+          url: http://localhost:8080
+          timeout: 60
+
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit --colors=always
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install Node dependencies
+        run: |
+          npm install
+          npx playwright install
+
+      - name: Run Playwright tests
+        run: npm run test:playwright

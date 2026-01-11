@@ -16,20 +16,31 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup PHP 8.1
+      - name: Setup PHP 8.4
         uses: shivammathur/setup-php@v2
         with:
           php-version: 8.4
           extensions: mbstring, intl, mysqli
 
-      - name: Update Composer
-        run: composer update
-
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist
 
-      - name: Copy env file
-        run: cp env .env
+      - name: Create .env file from GitHub Secrets
+        run: |
+          echo "CI_ENVIRONMENT=${{ secrets.CI_ENVIRONMENT }}" >> .env
+          echo "" >> .env
+          echo "# EMAIL CONFIGURATION" >> .env
+          echo "BREVO_API_KEY=${{ secrets.BREVO_API_KEY }}" >> .env
+          echo "PHYSICAL_QR_SECRET=${{ secrets.PHYSICAL_QR_SECRET }}" >> .env
+          echo "" >> .env
+          echo "# DATABASE CONFIGURATION" >> .env
+          echo "database.default.hostname=${{ secrets.DB_HOSTNAME }}" >> .env
+          echo "database.default.database=${{ secrets.DB_DATABASE }}" >> .env
+          echo "database.default.username=${{ secrets.DB_USERNAME }}" >> .env
+          echo "database.default.password=${{ secrets.DB_PASSWORD }}" >> .env
+          echo "database.default.DBDriver=MySQLi" >> .env
+          echo "database.default.DBPrefix=" >> .env
+          echo "database.default.port=3306" >> .env
 
       - name: Generate app key
         run: php spark key:generate

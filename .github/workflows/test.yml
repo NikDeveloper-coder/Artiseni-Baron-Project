@@ -74,4 +74,4 @@ jobs:
           npx playwright install
 
       - name: Run Playwright tests
-        run: npx playwright test
+        run: npx playwright test --debug --reporter=list

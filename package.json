@@ -1,5 +1,20 @@
 {
   "dependencies": {
     "@preline/layout-splitter": "^3.2.3"
-  }
+  },
+  "name": "mangroove",
+  "version": "1.0.0",
+  "description": "Mangroove is a web application built with CodeIgniter 4 that allows users to explore nature packages and book them. It also provides an admin and vendor interface for managing packages, bookings, and users.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:playwright": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

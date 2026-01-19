@@ -1,98 +1,145 @@
 <?= $this->extend('vendor/vendor_dashboard') ?>
 <?= $this->section('content') ?>
 
-<script src="https://cdn.tailwindcss.com"></script>
+<div class="max-w-3xl mx-auto">
 
-<div class="py-8 px-4 mx-auto max-w-2xl lg:py-16">
-    <h2 class="mb-4 text-xl font-bold text-gray-900">Add a New Product</h2>
+    <!-- Page header -->
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold">Add New Package</h1>
+        <p class="text-sm opacity-70">
+            Create a new travel package. Each line in textarea will be saved as a list.
+        </p>
+    </div>
 
-    <form method="post" action="<?= base_url('vendor/save_product') ?>" class="space-y-4">
-        <?= csrf_field() ?>
+    <!-- Card -->
+    <div class="card bg-base-100 border border-base-300 shadow-sm">
+        <div class="card-body">
 
-        <!-- Product Name -->
-        <div>
-            <label class="block mb-2 text-sm font-medium text-gray-900">
-                Product Name
-            </label>
-            <input
-                type="text"
-                name="package_name"
-                id="package_name"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-black focus:border-black"
-                placeholder="Type product name"
-                required
-            >
+            <?php if (session()->getFlashdata('success')): ?>
+                <div class="alert alert-success mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><?= esc(session()->getFlashdata('success')) ?></span>
+                </div>
+            <?php elseif (session()->getFlashdata('failed')): ?>
+                <div class="alert alert-error">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span><?= esc(session()->getFlashdata('failed')) ?></span>
+                </div>
+            <?php endif; ?>
+
+
+            <form method="post" action="<?= base_url('vendor/save_product') ?>" class="space-y-5">
+                <?= csrf_field() ?>
+
+                <!-- Package Name -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Package Name</span>
+                    </label>
+                    <input
+                        type="text"
+                        name="package_name"
+                        class="input input-bordered"
+                        placeholder="Example: Terengganu Island Getaway"
+                        required>
+                </div>
+
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Package Description (OPTIONAL)</span>
+                    </label>
+                    <input
+                        type="text"
+                        name="package_description"
+                        class="input input-bordered"
+                        placeholder="Example: Terengganu Island Getaway"
+                        >
+                </div>
+
+                <!-- Price -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Price (RM)</span>
+                    </label>
+                    <input
+                        type="number"
+                        name="price"
+                        class="input input-bordered"
+                        placeholder="299.00"
+                        required>
+                </div>
+
+                <!-- Itinerary -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Itinerary</span>
+                    </label>
+                    <textarea
+                        name="itinerary"
+                        rows="5"
+                        class="textarea textarea-bordered"
+                        placeholder="Day 1: Arrival&#10;Day 2: Island hopping&#10;Day 3: Checkout"
+                        required></textarea>
+                    <label class="label">
+                        <span class="label-text-alt opacity-70">
+                            One item per line
+                        </span>
+                    </label>
+                </div>
+
+                <!-- What Included -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">What Is Included</span>
+                    </label>
+                    <textarea
+                        name="what_included"
+                        rows="4"
+                        class="textarea textarea-bordered"
+                        placeholder="Hotel accommodation&#10;Boat transfer&#10;Meals"
+                        required></textarea>
+                    <label class="label">
+                        <span class="label-text-alt opacity-70">
+                            One item per line
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Locations -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Locations</span>
+                    </label>
+                    <textarea
+                        name="locations"
+                        rows="3"
+                        class="textarea textarea-bordered"
+                        placeholder="Kuala Terengganu&#10;Redang Island"
+                        required></textarea>
+                    <label class="label">
+                        <span class="label-text-alt opacity-70">
+                            One location per line
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Save Package
+                    </button>
+                </div>
+
+            </form>
+
         </div>
-
-        <!-- Price -->
-        <div>
-            <label class="block mb-2 text-sm font-medium text-gray-900">
-                Price (RM)
-            </label>
-            <input
-                type="number"
-                name="price"
-                id="price"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-black focus:border-black"
-                placeholder="29.99"
-                required
-            >
-        </div>
-
-        <!-- Itinerary -->
-        <div>
-            <label class="block mb-2 text-sm font-medium text-gray-900">
-                Itinerary
-            </label>
-            <textarea
-                name="itinerary"
-                id="itinerary"
-                rows="5"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-black focus:border-black"
-                placeholder="Day 1, Day 2, activities..."
-                required
-            ></textarea>
-        </div>
-
-        <!-- What Included -->
-        <div>
-            <label class="block mb-2 text-sm font-medium text-gray-900">
-                What Is Included
-            </label>
-            <textarea
-                name="what_included"
-                id="what_included"
-                rows="5"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-black focus:border-black"
-                placeholder="Hotel, transport, meals..."
-                required
-            ></textarea>
-        </div>
-
-        <!-- Locations -->
-        <div>
-            <label class="block mb-2 text-sm font-medium text-gray-900">
-                Locations
-            </label>
-            <input
-                name="locations"
-                type="text"
-                id="locations"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 focus:ring-black focus:border-black"
-                placeholder="Kuala Terengganu, Redang Island..."
-                required
-            ></input>
-        </div>
-
-        <!-- Submit -->
-        <button
-            type="submit"
-            class="inline-flex items-center px-6 py-2.5 text-sm font-medium text-white bg-black rounded-lg hover:bg-gray-800"
-        >
-            Add Product
-        </button>
-
-    </form>
+    </div>
 </div>
 
 <?= $this->endSection() ?>

@@ -25,6 +25,9 @@ $routes->get('/vendor/statistic', 'VendorController::statistics');
 $routes->get('/vendor/add_product', 'VendorController::add_product');
 $routes->post('/vendor/save_product', 'VendorController::save_product');
 $routes->get('/vendor/manage_products', 'VendorController::manage_products');
+$routes->get('/vendor/delete_product/(:num)', 'VendorController::delete_product/$1');
+$routes->get('/vendor/edit_product/(:num)', 'VendorController::edit_product/$1');
+$routes->post('/vendor/edit_product/(:num)', 'VendorController::update_product/$1');
 
 
 
@@ -40,11 +43,23 @@ $routes->get('/admin/packages', 'AdminController::packages');
 $routes->get('/admin/report', 'ReportController::packageReport');
 $routes->get('/admin/calendar', 'AdminController::calendars');
 $routes->get('/admin/calendarData', 'AdminController::calendarData');
-$routes->get('/admin/statistic', 'AdminController::statistics');
+$routes->get('/admin/manage_package', 'AdminController::get_product');
+$routes->get('/admin/approved_package/(:num)', 'AdminController::approve_package/$1');
+$routes->get('/admin/reject_package/(:num)', 'AdminController::reject_package/$1');
+$routes->get('admin/card', 'CardController::index');
+$routes->post('admin/card/settings', 'CardController::saveSettings');
+$routes->post('admin/card/card/save', 'CardController::saveCard');
+$routes->get('admin/card/card/delete/(:num)', 'CardController::deleteCard/$1');
+$routes->get('admin/header', 'HeaderController::index');
 
+//Calendar Public View
 $routes->get('public-calendar', 'PublicCalendarController::index');
 $routes->get('public-calendar/bookings', 'PublicCalendarController::bookings');
 $routes->get('public-calendar/summary', 'PublicCalendarController::summary');
+
+$routes->get('public-calendar-view', 'CalendarView::index');
+$routes->get('public-calendar-view/bookings', 'CalendarView::bookings');
+$routes->get('public-calendar-view/summary', 'CalendarView::summary');
 
 
 
@@ -62,14 +77,9 @@ $routes->get('physical-booking', 'PhysicalBooking::index');
 $routes->get('generate-physical-token', 'PhysicalBooking::generateToken');
 
 
-// Show the drag & drop editor form
-$routes->get('/builder/editor', 'Builder::editor');
-
-// Save the page layout (POST)
-$routes->post('/builder/save', 'Builder::save');
-
-// View a saved page by id
-$routes->get('/builder/view', 'Builder::view');
+$routes->get('/admin/media', 'SocialMediaController::media_edit');
+$routes->post('/admin/social-media/save', 'SocialMediaController::save_media');
+$routes->get('/admin/card', 'CardController::index');
 
 
 

@@ -114,44 +114,64 @@
   </section>
 
   <!-- About Us -->
-  <section class="p-6 bg-cover text-center" id="about">
-    <h3 class="text-4xl font-bold mb-6 text-gray-800" data-aos="fade-up">Why Choose Us
+  <?php
+  $sid        = $settings['section_id'] ?? 'about';
+  $title      = $settings['title'] ?? 'Why Choose Us';
+  $titleColor = $settings['title_color'] ?? '#1f2937';
+
+  $bgType = $settings['section_bg_type'] ?? 'color';
+  $bgVal  = $settings['section_bg'] ?? '#ffffff';
+
+  $sectionStyle = ($bgType === 'image')
+    ? "background-image:url('" . esc($bgVal) . "'); background-size:cover; background-position:center;"
+    : "background:" . esc($bgVal) . ";";
+
+    echo $settings['id'];
+  ?>
+
+  <section class="p-6 bg-cover text-center" id="<?= esc($sid) ?>" style="<?= $sectionStyle ?>">
+    <h3 class="text-4xl font-bold mb-6" data-aos="fade-up" style="color: <?= esc($titleColor) ?>;">
+      <?= esc($title) ?>
     </h3>
 
     <div class="flex flex-wrap justify-center gap-6 p-4">
-      <div class="w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
-                  text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
-        data-aos="zoom-in" style="background: #023e8a">
-        <img src="/assets/images/Boat yellow-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Secure Booking</h3>
-        <p class="text-sm">Book with confidence – book directly with the hotel</p>
-      </div>
+      <?php if (!empty($cards)): ?>
+        <?php foreach ($cards as $c): ?>
+          <?php
+          // Card styles (defaults)
+          $cardBg    = $c['card_bg'] ?? '#023e8a';
+          $textColor = $c['text_color'] ?? '#ffffff';
+          $hoverBg   = $c['hover_bg'] ?? '#93c5fd';  // close to hover:bg-blue-300
+          $hoverText = $c['hover_text'] ?? '#d1d5db'; // close to hover:text-gray-300
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
-                  text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
-        data-aos="zoom-in" data-aos-delay="150" style="background: #023e8a">
-        <img src="/assets/images/people-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Book with Confidence</h3>
-        <p class="text-sm">Customer support counter available at the hotel.</p>
-      </div>
+          $aos   = $c['aos'] ?? 'zoom-in';
+          $delay = (int)($c['aos_delay'] ?? 0);
+          ?>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
-                  text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
-        data-aos="zoom-in" data-aos-delay="300" style="background:#023e8a">
-        <img src="/assets/images/leaf-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Booking Convenience & Flexibility</h3>
-        <p class="text-sm">Plan ahead and save time - Choose between private boat with family & friends or shared tours</p>
-      </div>
+          <div
+            class="w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center
+                 text-center rounded-lg shadow-md transition p-4"
+            data-aos="<?= esc($aos) ?>"
+            data-aos-delay="<?= esc((string)$delay) ?>"
+            style="background: <?= esc($cardBg) ?>; color: <?= esc($textColor) ?>;"
+            onmouseenter="this.style.background='<?= esc($hoverBg) ?>'; this.style.color='<?= esc($hoverText) ?>';"
+            onmouseleave="this.style.background='<?= esc($cardBg) ?>'; this.style.color='<?= esc($textColor) ?>';">
+            <?php if (!empty($c['icon'])): ?>
+              <img src="<?= esc($c['icon']) ?>" class="w-12 h-12 mb-3" alt="<?= esc($c['heading'] ?? 'Icon') ?>">
+            <?php endif; ?>
 
-      <div class=" w-64 sm:w-60 md:w-64 h-auto min-h-72 flex flex-col items-center justify-center 
-                  text-center text-white hover:bg-blue-300 hover:text-gray-300 rounded-lg shadow-md transition p-4"
-        data-aos="zoom-in" data-aos-delay="450" style="background: #023e8a">
-        <img src="/assets/images/booking-01.png" class="w-12 h-12 mb-3">
-        <h3 class="font-bold text-lg mb-1">Safe, Reliable & Trustworthy Operations</h3>
-        <p class="text-sm">Proven track record delivering customer satisfaction for Mangrove Tours in Langkawi.</p>
-      </div>
+            <h3 class="font-bold text-lg mb-1"><?= esc($c['heading'] ?? '') ?></h3>
+            <p class="text-sm"><?= esc($c['description'] ?? '') ?></p>
+          </div>
+
+        <?php endforeach; ?>
+      <?php else: ?>
+        <!-- fallback if no cards -->
+        <div class="text-sm text-gray-500">No cards configured yet.</div>
+      <?php endif; ?>
     </div>
   </section>
+
 
   <!-- Book Now Section -->
   <section id="book"
@@ -262,10 +282,10 @@
             </h2>
             <ul class="text-gray-300 font-medium">
               <li class="mb-4">
-                <a href="#" class="hover:underline hover:text-white">Facebook</a>
+                <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort' ?>" class="hover:underline hover:text-white">Facebook</a>
               </li>
               <li>
-                <a href="#" class="hover:underline hover:text-white">Instagram</a>
+                <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort' ?>" class="hover:underline hover:text-white">Instagram</a>
               </li>
             </ul>
           </div>
@@ -338,19 +358,19 @@
           </span>
         </div>
         <div class="flex justify-center mt-4 sm:justify-start sm:mt-0">
-          <a href="https://www.facebook.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort/' ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <img src="<?= base_url('assets/images/png/link/Facebook.png') ?>" alt="Facebook" class="w-16 h-12 hover:opacity-80" />
           </a>
 
-          <a href="https://www.tiktok.com/@malibestresort" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <a href="<?= $social_media['tiktok'] ?? 'https://www.tiktok.com/@malibestresort' ?>" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
             <img src="<?= base_url('assets/images/png/link/Tiktok.png') ?>" alt="TikTok" class="w-16 h-12 hover:opacity-80" />
           </a>
 
-          <a href="https://www.instagram.com/malibestresort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort/' ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <img src="<?= base_url('assets/images/png/link/Instagram.png') ?>" alt="Instagram" class="w-16 h-12 hover:opacity-80" />
           </a>
 
-          <a href="https://www.youtube.com/@malibestresort3930" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <a href="<?= $social_media['youtube'] ?? 'https://www.youtube.com/@malibestresort3930' ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
             <img src="<?= base_url('assets/images/png/link/Youtube.png') ?>" alt="YouTube" class="w-16 h-12 hover:opacity-80" />
           </a>
         </div>

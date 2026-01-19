@@ -93,91 +93,46 @@ class AdminController extends BaseController
         return view('admin/dashboard_home', $data);
     }
 
-    // Vendors page
-    public function vendors()
-    {
-        $vendorModel = new VendorModel();
-        $data['vendors'] = $vendorModel->orderBy('created_at', 'DESC')->findAll();
-        $data['title'] = 'Manage Vendors';
-        return view('admin/manage_vendors', $data);
-    }
+    // ===========================
+    // 🛎️ Booking Management Feature
+    // ===========================
 
-    // Packages page
-    public function packages()
+    public function approve_package($id)
     {
         $packageModel = new PackageModel();
-        $data['packages'] = $packageModel->orderBy('created_at', 'DESC')->findAll();
-        $data['title'] = 'Manage Packages';
+        $packageModel->update($id, ['status' => 'Approved']);
+
+        session()->setFlashdata('success', 'Package approved successfully.');
+
+        return redirect()->back();
+    }
+
+        public function get_product()
+    {
+        $packageModel = new PackageModel();
+        $package = $packageModel->find();
+
+        if (!$package) {
+            return redirect()->back()->with('error', 'Package not found.');
+        }
+
+        $data = [
+            'packages' => $package
+        ];
+
         return view('admin/manage_packages', $data);
     }
 
-    // Approve vendor
-    public function approveVendor($id)
-    {
-        $vendorModel = new VendorModel();
-        $vendor = $vendorModel->find($id);
-
-        if (!$vendor) {
-            return redirect()->back()->with('error', 'Vendor not found.');
-        }
-
-        $vendor['status'] = 'verified';
-        $vendor['updated_at'] = date('Y-m-d H:i:s');
-        $vendorModel->save($vendor);
-
-        return redirect()->back()->with('success', 'Vendor approved.');
-    }
-
-    // Reject vendor
-    public function rejectVendor($id)
-    {
-        $vendorModel = new VendorModel();
-        $vendor = $vendorModel->find($id);
-
-        if (!$vendor) {
-            return redirect()->back()->with('error', 'Vendor not found.');
-        }
-
-        $vendor['status'] = 'rejected';
-        $vendor['updated_at'] = date('Y-m-d H:i:s');
-        $vendorModel->save($vendor);
-
-        return redirect()->back()->with('success', 'Vendor rejected.');
-    }
-
-    // Approve package
-    public function approvePackage($id)
+    public function reject_package($id)
     {
         $packageModel = new PackageModel();
-        $package = $packageModel->find($id);
+        $packageModel->update($id, ['status' => 'Rejected']);
 
-        if (!$package) {
-            return redirect()->back()->with('error', 'Package not found.');
-        }
+        session()->setFlashdata('reject', 'Package rejected successfully.');
 
-        $package['status'] = 'approved';
-        $package['updated_at'] = date('Y-m-d H:i:s');
-        $packageModel->save($package);
-
-        return redirect()->back()->with('success', 'Package approved.');
+        return redirect()->back();
     }
 
-    // Reject package
-    public function rejectPackage($id)
-    {
-        $packageModel = new PackageModel();
-        $package = $packageModel->find($id);
-
-        if (!$package) {
-            return redirect()->back()->with('error', 'Package not found.');
-        }
-
-        $package['status'] = 'rejected';
-        $package['updated_at'] = date('Y-m-d H:i:s');
-        $packageModel->save($package);
-
-        return redirect()->back()->with('success', 'Package rejected.');
-    }
 
     // ===========================
     // 📅 Booking Calendar Feature
@@ -219,76 +174,5 @@ class AdminController extends BaseController
     {
         $data['title'] = 'Booking Calendar';
         return view('admin/calendar_view', $data);
-    }
-
-    public function calendar_single()
-    {
-        $bookingModel = new \App\Models\BookingModels();
-
-        $bookings = $bookingModel
-            ->select('id, name, package, date, time, total, status')
-            ->orderBy('date', 'ASC')
-            ->findAll();
-
-        $events = [];
-        foreach ($bookings as $b) {
-            $events[] = [
-                'id' => $b['id'],
-                'title' => "{$b['package']} ({$b['status']})",
-                'start' => $b['date'],
-                'description' => "Customer: {$b['name']} | Time: {$b['time']} | RM {$b['total']}",
-                'color' => match (strtolower($b['status'])) {
-                    'paid' => '#16a34a',
-                    'pending' => '#facc15',
-                    'cancelled' => '#ef4444',
-                    default => '#3b82f6'
-                }
-            ];
-        }
-
-        $data = [
-            'title' => 'Booking Calendar',
-            'events' => json_encode($events)
-        ];
-
-        return view('calendar', $data);
-    }
-
-    public function calendars_single()
-    {
-        $data['title'] = 'Booking Calendar';
-        return view('calendar', $data);
-    }
-
-    // Calendar data endpoint (returns JSON)
-    public function calendarData()
-    {
-        $bookingModel = new \App\Models\BookingModels();
-
-        // Make sure your table has a 'date' column
-        $bookings = $bookingModel->select('id, name, package, date, status')->findAll();
-
-        $events = [];
-        foreach ($bookings as $b) {
-            // Color based on status
-            $color = '#3b82f6'; // default blue
-            if (strtolower($b['status']) === 'confirmed') {
-                $color = '#22c55e'; // green
-            } elseif (strtolower($b['status']) === 'pending') {
-                $color = '#facc15'; // yellow
-            } elseif (strtolower($b['status']) === 'cancelled') {
-                $color = '#ef4444'; // red
-            }
-
-            $events[] = [
-                'id' => $b['id'],
-                'title' => $b['package'] . ' - ' . $b['name'],
-                'start' => $b['date'], // 🗓 must exist in DB
-                'backgroundColor' => $color,
-                'borderColor' => $color,
-            ];
-        }
-
-        return $this->response->setJSON($events);
     }
 }

@@ -36,17 +36,23 @@ class VendorController extends BaseController
         $sortCol = $this->request->getGet('sortCol') ?? 'created_at';
         $sortDir = $this->request->getGet('sortDir') ?? 'desc';
         $filter_package = $this->request->getGet('filter_package');
+        
 
 
         if ($filter_package == 'all' || $filter_package == null) {
+
             $builder = $bookingModel
-                ->select('id, name, package, total, DATE(created_at) as date, status')
+                ->select('bookingsv1.id, bookingsv1.name, bookingsv1.package, bookingsv1.total, DATE(bookingsv1.created_at) as date, bookingsv1.status')
+                ->join('packages', 'packages.package_name = bookingsv1.package', 'inner')
+                ->where('packages.vendor_id', $vendorId = session()->get('vendor_id'))
                 ->orderBy($sortCol, $sortDir);
         } else {
             $builder = $bookingModel
-                ->select('id, name, package, total, DATE(created_at) as date, status')
+                ->select('bookingsv1.id, bookingsv1.name, bookingsv1.package, bookingsv1.total, DATE(bookingsv1.created_at) as date, bookingsv1.status')
+                ->join('packages', 'packages.package_name = bookingsv1.package', 'inner')
+                ->where('packages.vendor_id', $vendorId = session()->get('vendor_id'))
                 ->orderBy($sortCol, $sortDir)
-                ->where('package', $filter_package);
+                ->where('bookingsv1.package', $filter_package);
         }
 
         //  Show each booking individually 
@@ -62,24 +68,36 @@ class VendorController extends BaseController
 
         $bookings = $builder->findAll();
 
-        $query = $packageModel->get();
+        $query = $packageModel->where('vendor_id', session()->get('vendor_id'))->where('status', 'Approved')->get();
+
+
+        $totalBooking = $bookingModel
+            ->join('packages', 'packages.package_name = bookingsv1.package', 'inner')
+            ->where('packages.vendor_id', $vendorId = session()->get('vendor_id'))
+            ->countAllResults();
+
+        $totalEarning = $bookingModel
+            ->selectSum('total')
+            ->where('bookingsv1.status', 'paid')
+            ->join('packages', 'packages.package_name = bookingsv1.package', 'inner')
+            ->where('packages.vendor_id', $vendorId = session()->get('vendor_id'))
+            ->first()['total'] ?? 0;
+
 
 
         // Get unique package names
         foreach ($query->getResult() as $row) {
             $list_package[] = $row->package_name;
         }
-
-        $totalEarningsValue = $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0;
-
+        $totalEarningsValue = (float) $totalEarning;
         $totalCommission = $totalEarningsValue * 0.10; // Assuming 10% commission
 
 
 
         $data = [
-            'totalPackages' => $packageModel->countAllResults(),
-            'totalBookings' => $bookingModel->countAllResults(),
-            'totalEarnings' => $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0,
+            'totalPackages' => $packageModel->where('vendor_id', session()->get('vendor_id'))->countAllResults(),
+            'totalBookings' => $totalBooking,
+            'totalEarnings' => $totalEarning,
             'totalCommission' => $totalCommission,
             'bookings' => $bookings,
             'list_package' => $list_package,
@@ -92,92 +110,6 @@ class VendorController extends BaseController
         ];
 
         return view('vendor/dashboard_home', $data);
-    }
-
-    // Vendors page
-    public function vendors()
-    {
-        $vendorModel = new VendorModel();
-        $data['vendors'] = $vendorModel->orderBy('created_at', 'DESC')->findAll();
-        $data['title'] = 'Manage Vendors';
-        return view('vendor/manage_vendors', $data);
-    }
-
-    // Packages page
-    public function packages()
-    {
-        $packageModel = new PackageModel();
-        $data['packages'] = $packageModel->orderBy('created_at', 'DESC')->findAll();
-        $data['title'] = 'Manage Packages';
-        return view('admin/manage_packages', $data);
-    }
-
-    // Approve vendor
-    public function approveVendor($id)
-    {
-        $vendorModel = new VendorModel();
-        $vendor = $vendorModel->find($id);
-
-        if (!$vendor) {
-            return redirect()->back()->with('error', 'Vendor not found.');
-        }
-
-        $vendor['status'] = 'verified';
-        $vendor['updated_at'] = date('Y-m-d H:i:s');
-        $vendorModel->save($vendor);
-
-        return redirect()->back()->with('success', 'Vendor approved.');
-    }
-
-    // Reject vendor
-    public function rejectVendor($id)
-    {
-        $vendorModel = new VendorModel();
-        $vendor = $vendorModel->find($id);
-
-        if (!$vendor) {
-            return redirect()->back()->with('error', 'Vendor not found.');
-        }
-
-        $vendor['status'] = 'rejected';
-        $vendor['updated_at'] = date('Y-m-d H:i:s');
-        $vendorModel->save($vendor);
-
-        return redirect()->back()->with('success', 'Vendor rejected.');
-    }
-
-    // Approve package
-    public function approvePackage($id)
-    {
-        $packageModel = new PackageModel();
-        $package = $packageModel->find($id);
-
-        if (!$package) {
-            return redirect()->back()->with('error', 'Package not found.');
-        }
-
-        $package['status'] = 'approved';
-        $package['updated_at'] = date('Y-m-d H:i:s');
-        $packageModel->save($package);
-
-        return redirect()->back()->with('success', 'Package approved.');
-    }
-
-    // Reject package
-    public function rejectPackage($id)
-    {
-        $packageModel = new PackageModel();
-        $package = $packageModel->find($id);
-
-        if (!$package) {
-            return redirect()->back()->with('error', 'Package not found.');
-        }
-
-        $package['status'] = 'rejected';
-        $package['updated_at'] = date('Y-m-d H:i:s');
-        $packageModel->save($package);
-
-        return redirect()->back()->with('success', 'Package rejected.');
     }
 
     // ===========================
@@ -222,76 +154,6 @@ class VendorController extends BaseController
         return view('vendor/calendar_view', $data);
     }
 
-    public function calendar_single()
-    {
-        $bookingModel = new \App\Models\BookingModels();
-
-        $bookings = $bookingModel
-            ->select('id, name, package, date, time, total, status')
-            ->orderBy('date', 'ASC')
-            ->findAll();
-
-        $events = [];
-        foreach ($bookings as $b) {
-            $events[] = [
-                'id' => $b['id'],
-                'title' => "{$b['package']} ({$b['status']})",
-                'start' => $b['date'],
-                'description' => "Customer: {$b['name']} | Time: {$b['time']} | RM {$b['total']}",
-                'color' => match (strtolower($b['status'])) {
-                    'paid' => '#16a34a',
-                    'pending' => '#facc15',
-                    'cancelled' => '#ef4444',
-                    default => '#3b82f6'
-                }
-            ];
-        }
-
-        $data = [
-            'title' => 'Booking Calendar',
-            'events' => json_encode($events)
-        ];
-
-        return view('calendar', $data);
-    }
-
-    public function calendars_single()
-    {
-        $data['title'] = 'Booking Calendar';
-        return view('calendar', $data);
-    }
-
-    // Calendar data endpoint (returns JSON)
-    public function calendarData()
-    {
-        $bookingModel = new \App\Models\BookingModels();
-
-        // Make sure your table has a 'date' column
-        $bookings = $bookingModel->select('id, name, package, date, status')->findAll();
-
-        $events = [];
-        foreach ($bookings as $b) {
-            // Color based on status
-            $color = '#3b82f6'; // default blue
-            if (strtolower($b['status']) === 'confirmed') {
-                $color = '#22c55e'; // green
-            } elseif (strtolower($b['status']) === 'pending') {
-                $color = '#facc15'; // yellow
-            } elseif (strtolower($b['status']) === 'cancelled') {
-                $color = '#ef4444'; // red
-            }
-
-            $events[] = [
-                'id' => $b['id'],
-                'title' => $b['package'] . ' - ' . $b['name'],
-                'start' => $b['date'], // 🗓 must exist in DB
-                'backgroundColor' => $color,
-                'borderColor' => $color,
-            ];
-        }
-
-        return $this->response->setJSON($events);
-    }
 
     public function add_product()
     {
@@ -305,10 +167,21 @@ class VendorController extends BaseController
         $packageModel = new PackageModel();
 
         $package_name   = $this->request->getPost('package_name');
+        $package_description   = $this->request->getPost('package_description');
         $price = $this->request->getPost('price');
         $itinerary      = $this->request->getPost('itinerary');
         $what_included  = $this->request->getPost('what_included');
         $locations      = $this->request->getPost('locations');
+
+        $exists = $packageModel
+            ->where('package_name', $package_name)
+            ->first();
+
+        if ($exists) {
+
+            session()->setFlashdata('failed', 'Package already exists');
+            return redirect()->back();
+        }
 
         // JSON CONVERTION FUNCTION
         $toJson = function ($text) {
@@ -323,25 +196,32 @@ class VendorController extends BaseController
 
         $data = [
             'package_name'  => $package_name,
+            'package_description'  => $package_description,
             'price'         => $price,
             'itinerary'     => $toJson($itinerary),
             'what_included' => $toJson($what_included),
             'locations'     => $toJson($locations),
+            'vendor_id'     => session()->get('vendor_id'),
+            'status'       => "Pending", // Pending approval
         ];
 
         $packageModel->insert($data);
 
+        session()->setFlashdata('success', 'Package added successfully');
+
         // PRG pattern (IMPORTANT)
-        return redirect()->back()->with('success', 'Package added successfully');
+        return redirect()->back();
     }
 
     public function manage_products()
     {
         $packageModel = new PackageModel();
+        $vendor_id = session()->get('vendor_id');
 
 
         $builder = $packageModel
-            ->select('package_name, price, itinerary, what_included, locations');
+            ->select('package_id,package_name,package_description, price, itinerary, what_included, locations, status')
+            ->where('vendor_id', $vendor_id);
 
         $packages = $builder->findAll();
 
@@ -350,5 +230,82 @@ class VendorController extends BaseController
         ];
 
         return view('vendor/manage_product', $data);
+    }
+
+    public function delete_product($id)
+    {
+        $packageModel = new PackageModel();
+
+        $package = $packageModel->find($id);
+
+        if (!$package) {
+            return redirect()->back()->with('error', 'Package not found.');
+        }
+
+        $packageModel->delete($id);
+
+        return redirect()->back()->with('success', 'Package deleted successfully.');
+    }
+
+    public function get_product($id)
+    {
+        $packageModel = new PackageModel();
+        $package = $packageModel->find($id);
+
+        if (!$package) {
+            return redirect()->back()->with('error', 'Package not found.');
+        }
+
+        $data = [
+            'package' => $package
+        ];
+
+        return view('vendor/edit_product', $data);
+    }
+
+    public function update_product($id)
+    {
+        $packageModel = new PackageModel();
+
+        $package = $packageModel->find($id);
+
+        if (!$package) {
+            return redirect()->back()->with('error', 'Package not found.');
+        }
+
+        $package_name   = $this->request->getPost('package_name');
+        $package_description   = $this->request->getPost('package_description');
+        $price = $this->request->getPost('price');
+        $itinerary      = $this->request->getPost('itinerary');
+        $what_included  = $this->request->getPost('what_included');
+        $locations      = $this->request->getPost('locations');
+
+
+
+        $toJson = function ($text) {
+            return json_encode(
+                array_values(
+                    array_filter(
+                        array_map('trim', explode("\n", $text))
+                    )
+                )
+            );
+        };
+
+        $data = [
+            'package_name'  => $package_name,
+            'package_description'  => $package_description,
+            'price'         => $price,
+            'itinerary'     => $toJson($itinerary),
+            'what_included' => $toJson($what_included),
+            'locations'     => $toJson($locations),
+        ];
+
+        $packageModel->update($id, $data);
+
+        session()->setFlashdata('success', 'Package updated successfully');
+
+
+        return redirect()->back();
     }
 }

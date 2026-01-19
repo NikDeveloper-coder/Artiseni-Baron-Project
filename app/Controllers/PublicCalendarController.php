@@ -16,55 +16,66 @@ class PublicCalendarController extends BaseController
     {
         $bookingModel = new BookingModels();
 
-        // Define your 4 main packages
-        $mainPackages = [
-            '6 Hour Sharing Boat Basis for Mangrove Tour',
-            '5 Hour Sharing Boat Basis for Langkawi Mangrove Night Safari',
-            '4 Hour Private Chartered Boat for Mangrove Tour + Swim',
-            '4 Hour Private Chartered Boat for Mangrove Tour + Snorkeling'
-        ];
-
-        // Define colors for each package group
-        $packageColors = [
-            '6 Hour Sharing Boat Basis for Mangrove Tour' => '#3b82f6', // blue
-            '5 Hour Sharing Boat Basis for Langkawi Mangrove Night Safari' => '#22c55e', // green
-            '4 Hour Private Chartered Boat for Mangrove Tour + Swim' => '#facc15', // yellow
-            '4 Hour Private Chartered Boat for Mangrove Tour + Snorkeling' => '#8b5cf6', // purple
-        ];
-
-        // Fetch all bookings
         $bookings = $bookingModel
-            ->select('id, name, package, date, phone, email')
+            ->select('bookingsv1.id, bookingsv1.name, bookingsv1.package, bookingsv1.total,bookingsv1.date, bookingsv1.phone, bookingsv1.email')
+            ->join('packages', 'packages.package_name = bookingsv1.package', 'inner')
+            ->where('packages.vendor_id', $vendorId = session()->get('vendor_id'))
             ->findAll();
 
-        // Group bookings by date and package
+        // helper: normalize package text (avoid mismatch because of spaces/newlines)
+        $norm = function ($s) {
+            $s = (string) $s;
+            $s = trim($s);
+            $s = preg_replace('/\s+/', ' ', $s); // collapse spaces/newlines
+            return $s === '' ? 'Unknown Package' : $s;
+        };
+
+        // ✅ helper: stable DARK readable color from package name (prevents light colors)
+        $colorFor = function (string $packageName) {
+            $hash = crc32($packageName);
+            $h = $hash % 360;   // hue 0-359
+            $s = 65;            // saturation %
+            $l = 45;            // lightness % (keep it darker)
+
+            // HSL -> RGB
+            $c = (1 - abs(2 * $l / 100 - 1)) * ($s / 100);
+            $x = $c * (1 - abs(fmod($h / 60, 2) - 1));
+            $m = $l / 100 - $c / 2;
+
+            if ($h < 60)      [$r, $g, $b] = [$c, $x, 0];
+            elseif ($h < 120) [$r, $g, $b] = [$x, $c, 0];
+            elseif ($h < 180) [$r, $g, $b] = [0, $c, $x];
+            elseif ($h < 240) [$r, $g, $b] = [0, $x, $c];
+            elseif ($h < 300) [$r, $g, $b] = [$x, 0, $c];
+            else              [$r, $g, $b] = [$c, 0, $x];
+
+            $r = (int)(($r + $m) * 255);
+            $g = (int)(($g + $m) * 255);
+            $b = (int)(($b + $m) * 255);
+
+            return sprintf("#%02x%02x%02x", $r, $g, $b);
+        };
+
+        // Group bookings by date + package
         $grouped = [];
 
         foreach ($bookings as $b) {
-            $date = substr($b['date'], 0, 10); // Get date only (YYYY-MM-DD)
-            $package = in_array($b['package'], $mainPackages) ? $b['package'] : 'Other';
+            $date = substr((string)$b['date'], 0, 10);
+            $pkg  = $norm($b['package']);
 
-            if (!isset($grouped[$date])) {
-                $grouped[$date] = [];
-            }
-            if (!isset($grouped[$date][$package])) {
-                $grouped[$date][$package] = [
-                    'bookings' => [],
-                ];
-            }
-            $grouped[$date][$package]['bookings'][] = $b;
+            $b['package'] = $pkg;
+            $grouped[$date][$pkg]['bookings'][] = $b;
         }
 
         $events = [];
 
-        // Build FullCalendar event data per date-package group
         foreach ($grouped as $date => $packages) {
             foreach ($packages as $pkgName => $info) {
                 $count = count($info['bookings']);
-                $color = $packageColors[$pkgName] ?? '#3b82f6'; // fallback to blue
+                $color = $colorFor($pkgName);
 
                 $events[] = [
-                    'id' => md5($date . $pkgName),  // unique ID
+                    'id' => md5($date . $pkgName),
                     'title' => "{$pkgName} ({$count})",
                     'start' => $date,
                     'allDay' => true,
@@ -81,6 +92,8 @@ class PublicCalendarController extends BaseController
 
         return $this->response->setJSON($events);
     }
+
+
 
     public function summary()
     {

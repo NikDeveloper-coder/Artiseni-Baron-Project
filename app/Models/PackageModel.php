@@ -9,7 +9,7 @@ class PackageModel extends Model
     protected $table      = 'packages';
     protected $primaryKey = 'package_id';
     protected $allowedFields = [
-        'package_name', 'price','itinerary', 'what_included', 'locations'
+        'package_name', 'package_description', 'price','itinerary', 'what_included', 'locations', 'vendor_id', 'status'
     ];
 
 }

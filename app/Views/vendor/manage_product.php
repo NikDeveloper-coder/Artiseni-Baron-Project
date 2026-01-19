@@ -1,94 +1,312 @@
 <?= $this->extend('vendor/vendor_dashboard') ?>
 <?= $this->section('content') ?>
 
-<script src="https://cdn.tailwindcss.com"></script>
+<div class="flex items-end justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-2xl font-bold">Product List</h1>
+    </div>
 
-<div class="bg-white p-6 rounded shadow" id="bookingTableSection">
-
-    <h2 class="text-xl font-bold mb-4">Product List</h2>
-
-    <?php
-    $totalAmount = 0;
-    if (!empty($packages)) {
-        foreach ($packages as $p) {
-        }
-    }
-    ?>
-
-    <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden" id="bookingTable">
-        <thead>
-            <tr class="bg-gray-200 text-gray-700">
-                <th class="px-4 py-2 border">Package Name</th>
-                <th class="px-4 py-2 border">Price</th>
-                <th class="px-4 py-2 border">Itinerary</th>
-                <th class="px-4 py-2 border">What Included</th>
-                <th class="px-4 py-2 border">Locations</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <?php if (!empty($packages)): ?>
-                <?php foreach ($packages as $index => $p): ?>
-                    <tr class="hover:bg-gray-50">
-
-                        <td class="px-4 py-2 border">
-                            <?= esc($p['package_name']) ?>
-                        </td>
-                        <td class="px-4 py-2 border">
-                            <?= esc($p['price']) ?>
-                        </td>
-                        <td class="px-4 py-2 border">
-                            <?php
-                            $itinerary = json_decode($p['itinerary'], true);
-                            ?>
-                            <?php if (!empty($itinerary)): ?>
-                                <?php foreach ($itinerary as $item): ?>
-                                    <li class="m-2"><?= esc($item) ?></li>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <li class="italic text-gray-400 m-2">No itinerary</li>
-                            <?php endif; ?>
-
-                        </td>
-                        <td class="px-4 py-2 border">
-                            <?php
-                            $what_included = json_decode($p['what_included'], true);
-                            ?>
-                            <?php if (!empty($what_included)): ?>
-                                <?php foreach ($what_included as $item): ?>
-                                    <li class="m-2"><?= esc($item) ?></li>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <li class="italic text-gray-400 m-2">No itinerary</li>
-                            <?php endif; ?>
-
-                        </td>
-                        <td class="px-4 py-2 border">
-                            <?php
-                            $locations = json_decode($p['locations'], true);
-                            ?>
-                            <?php if (!empty($locations)): ?>
-                                <?php foreach ($locations as $item): ?>
-                                    <li class="m-2"><?= esc($item) ?></li>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <li class="italic text-gray-400 m-2">No itinerary</li>
-                            <?php endif; ?>
-
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-
-            <?php else: ?>
-                <tr>
-                    <td colspan="6" class="text-center p-4 text-gray-500">
-                        No Packages found
-                    </td>
-                </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
-
+    <div class="flex gap-2">
+        <a href="<?= base_url('vendor/add_product') ?>" class="btn btn-primary">+ Add Package</a>
+    </div>
 </div>
+
+<div class="card bg-base-100 border border-base-300 shadow-sm" id="bookingTableSection">
+    <div class="card-body">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+            <h2 class="card-title">Packages</h2>
+
+        </div>
+
+        <div class="overflow-x-auto border border-base-300 rounded-xl">
+            <table class="table table-zebra w-full" id="bookingTable">
+                <thead>
+                    <tr>
+                        <th>Package Name</th>
+                        <th class="w-44 text-center">Actions</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <?php if (!empty($packages)): ?>
+                        <?php foreach ($packages as $index => $p): ?>
+                            <?php
+
+                            $pid = $p['package_id'];
+                            $modalId = "pkg_modal_" . $pid;
+
+                            $itinerary = json_decode($p['itinerary'], true) ?: [];
+                            $what_included = json_decode($p['what_included'], true) ?: [];
+                            $locations = json_decode($p['locations'], true) ?: [];
+                            ?>
+
+                            <tr>
+                                <td class="font-medium">
+                                    <?= esc($p['package_name']) ?>
+                                </td>
+
+                                <td class="text-right">
+                                    <div class="flex justify-start gap-2 flex-wrap">
+
+                                        <!-- Preview modal button -->
+                                        <button class="btn btn-sm btn-outline" onclick="document.getElementById('<?= $modalId ?>').showModal()">
+                                            Preview
+                                        </button>
+
+                                        <!-- Edit link -->
+                                        <button
+                                            class="btn btn-sm btn-primary"
+                                            onclick="document.getElementById('edit_modal_<?= $pid ?>').showModal()">
+                                            Edit
+                                        </button>
+
+                                        <?php
+                                        $itineraryText = implode("\n", $itinerary);
+                                        $includedText  = implode("\n", $what_included);
+                                        $locationsText = implode("\n", $locations);
+                                        ?>
+
+                                        <dialog id="edit_modal_<?= $pid ?>" class="modal">
+                                            <div class="modal-box text-left max-w-3xl">
+
+                                                <!-- Close -->
+                                                <form method="dialog">
+                                                    <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+                                                </form>
+
+                                                <h3 class="text-lg font-bold mb-4">
+                                                    Edit Package
+                                                </h3>
+
+                                                <!-- EDIT FORM -->
+                                                <form method="post" action="<?= base_url('vendor/edit_product/' . $pid) ?>" class="space-y-4">
+                                                    <?= csrf_field() ?>
+
+                                                    <!-- Package Name -->
+                                                    <div class="form-control">
+                                                        <label class="label"><span class="label-text">Package Name</span></label>
+                                                        <input
+                                                            type="text"
+                                                            name="package_name"
+                                                            class="input input-bordered"
+                                                            value="<?= esc($p['package_name']) ?>"
+                                                            required>
+                                                    </div>
+
+                                                    <!-- Package Description -->
+                                                    <div class="form-control">
+                                                        <label class="label"><span class="label-text">Package Description</span></label>
+                                                        <input
+                                                            type="text"
+                                                            name="package_description"
+                                                            class="input input-bordered"
+                                                            value="<?= esc($p['package_description']) ?>"
+                                                            required>
+                                                    </div>
+
+                                                    <!-- Price -->
+                                                    <div class="form-control">
+                                                        <label class="label"><span class="label-text">Price (RM)</span></label>
+                                                        <input
+                                                            type="number"
+                                                            name="price"
+                                                            class="input input-bordered"
+                                                            value="<?= esc($p['price']) ?>"
+                                                            required>
+                                                    </div>
+
+                                                    <!-- Itinerary -->
+                                                    <div class="form-control">
+                                                        <label class="label"><span class="label-text">Itinerary</span></label>
+                                                        <textarea
+                                                            name="itinerary"
+                                                            rows="4"
+                                                            class="textarea textarea-bordered"
+                                                            required><?= esc($itineraryText) ?></textarea>
+                                                    </div>
+
+                                                    <!-- What Included -->
+                                                    <div class="form-control">
+                                                        <label class="label"><span class="label-text">What Included</span></label>
+                                                        <textarea
+                                                            name="what_included"
+                                                            rows="4"
+                                                            class="textarea textarea-bordered"
+                                                            required><?= esc($includedText) ?></textarea>
+                                                    </div>
+
+                                                    <!-- Locations -->
+                                                    <div class="form-control">
+                                                        <label class="label"><span class="label-text">Locations</span></label>
+                                                        <textarea
+                                                            name="locations"
+                                                            rows="3"
+                                                            class="textarea textarea-bordered"
+                                                            required><?= esc($locationsText) ?></textarea>
+                                                    </div>
+
+                                                    <!-- Actions -->
+                                                    <div class="modal-action justify-start">
+                                                        <button type="submit" class="btn btn-primary">
+                                                            Save Changes
+                                                        </button>
+
+                                                        <!-- CLOSE -->
+                                                        <form method="dialog">
+                                                            <button class="btn btn-outline">Close</button>
+                                                        </form>
+                                                    </div>
+                                                </form>
+
+                                            </div>
+                                        </dialog>
+
+
+
+                                        <!-- Delete link -->
+                                        <a href="#"
+                                            class="btn btn-sm btn-error btn-outline"
+                                            data-delete-url="<?= base_url('vendor/delete_product/' . $pid) ?>"
+                                            onclick="openDeleteModal(this)">
+                                            Delete
+                                        </a>
+
+
+                                        <dialog id="deleteModal" class="modal">
+                                            <div class="modal-box">
+                                                <h3 class="font-bold text-lg text-error text-left">Confirm Delete</h3>
+
+                                                <p class="py-4 text-left">
+                                                    Are you sure you want to delete this package?
+                                                    <br>
+                                                    <span class="font-semibold text-error text-left">This action cannot be undone and all Earning and Booking will not be show.</span>
+                                                </p>
+
+                                                <div class="modal-action">
+                                                    <form method="dialog">
+                                                        <button class="btn btn-outline">Cancel</button>
+                                                    </form>
+
+                                                    <a id="confirmDeleteBtn" href="#" class="btn btn-error">
+                                                        Yes, Delete
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </dialog>
+
+
+
+                                    </div>
+
+                                    <!-- Modal (unique per row) -->
+                                    <dialog id="<?= $modalId ?>" class="modal">
+                                        <div class="modal-box text-left">
+                                            <form method="dialog">
+                                                <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+                                            </form>
+
+                                            <h3 class="text-lg font-bold"><?= esc($p['package_name']) ?></h3>
+                                            <h3 class="text-lg text-gray-600"><?= esc($p['package_description']) ?></h3>
+
+                                            <div class="mt-2">
+                                                <span class="badge badge-outline">RM <?= esc($p['price']) ?></span>
+                                            </div>
+
+                                            <div class="divider"></div>
+
+                                            <div class=" text-sm">
+                                                <div>
+                                                    <div class="font-semibold mb-1">Itinerary</div>
+                                                    <?php if (!empty($itinerary)): ?>
+                                                        <ul class="list-disc pl-5 space-y-1">
+                                                            <?php foreach ($itinerary as $item): ?>
+                                                                <li><?= esc($item) ?></li>
+                                                            <?php endforeach; ?>
+                                                        </ul>
+                                                    <?php else: ?>
+                                                        <div class="italic opacity-60">No itinerary</div>
+                                                    <?php endif; ?>
+                                                </div>
+
+                                                <div>
+                                                    <div class="font-semibold mb-1">What Included</div>
+                                                    <?php if (!empty($what_included)): ?>
+                                                        <ul class="list-disc pl-5 space-y-1">
+                                                            <?php foreach ($what_included as $item): ?>
+                                                                <li><?= esc($item) ?></li>
+                                                            <?php endforeach; ?>
+                                                        </ul>
+                                                    <?php else: ?>
+                                                        <div class="italic opacity-60">No included items</div>
+                                                    <?php endif; ?>
+                                                </div>
+
+                                                <div>
+                                                    <div class="font-semibold mb-1">Locations</div>
+                                                    <?php if (!empty($locations)): ?>
+                                                        <div class="flex flex-wrap gap-1">
+                                                            <?php foreach ($locations as $item): ?>
+                                                                <span class="badge badge-ghost"><?= esc($item) ?></span>
+                                                            <?php endforeach; ?>
+                                                        </div>
+                                                    <?php else: ?>
+                                                        <div class="italic opacity-60">No locations</div>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+
+                                            <div class="modal-action">
+                                                <form method="dialog">
+                                                    <button class="btn btn-outline">Close</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </dialog>
+
+                                </td>
+                                <td class="text-center">
+                                    <?php if ($p['status'] === "Approved"): ?>
+                                        <span class="badge badge-success inline-flex items-center justify-center">
+                                            Approved
+                                        </span>
+                                    <?php elseif ($p['status'] === "Pending"): ?>
+                                        <span class="badge badge-warning inline-flex items-center justify-center">
+                                            Pending
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="badge badge-error inline-flex items-center justify-center">
+                                            Rejected
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+
+                            </tr>
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="6">
+                                <div class="alert">
+                                    <span>No packages found.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openDeleteModal(button) {
+        const deleteUrl = button.dataset.deleteUrl;
+        document.getElementById('confirmDeleteBtn').href = deleteUrl;
+        document.getElementById('deleteModal').showModal();
+    }
+</script>
+
+
 
 <?= $this->endSection() ?>

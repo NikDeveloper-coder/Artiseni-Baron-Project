@@ -23,31 +23,38 @@ class BookingControllerV1 extends BaseController
     // ✅ Create booking and generate Billplz link
     public function save()
     {
+        // Accept JSON requests
         $json = $this->request->getJSON(true);
-        $bookingModel = new BookingModels();
 
         if (empty($json)) {
             return $this->fail('Invalid booking data');
         }
 
+        $bookingModel = new BookingModels();
+
+        $total  = (float) ($json['total'] ?? 0);
+        $amount = (int) round($total * 100);
+
         $bookingId = $bookingModel->insert([
-            'name'     => $json['name'] ?? null,
-            'email'    => $json['email'] ?? null,
-            'phone'    => $json['phone'] ?? null,
-            'package'  => $json['package'] ?? null,
-            'date'     => $json['date'] ?? null,
-            'time'     => $json['time'] ?? null,
-            'adults'   => $json['adults'] ?? 0,
-            'children' => $json['children'] ?? 0,
-            'total'    => $json['total'] ?? 0,
-            'status'   => 'pending',
-            'email_sent' => 0, // track if emails are sent
+            'name'       => $json['name'] ?? null,
+            'email'      => $json['email'] ?? null,
+            'phone'      => $json['phone'] ?? null,
+            'location'   => $json['location'] ?? null,
+            'package'    => $json['package'] ?? null,
+            'date'       => $json['date'] ?? null,
+            'time'       => $json['time'] ?? null,
+            'adults'     => (int) ($json['adults'] ?? 0),
+            'children'   => (int) ($json['children'] ?? 0),
+            'total'      => $total,
+            'status'     => 'pending',
+            'email_sent' => 0,
         ], true);
 
         if (!$bookingId) {
             return $this->fail('Failed to create booking record.');
         }
 
+        // BILLPLZ
         $packageKey   = 'packageA';
         $apiKey       = $this->billplz->collections[$packageKey]['api_key'];
         $collectionId = $this->billplz->collections[$packageKey]['collection_id'];
@@ -55,9 +62,9 @@ class BookingControllerV1 extends BaseController
 
         $payload = [
             'collection_id' => $collectionId,
-            'email'         => $json['email'],
-            'name'          => $json['name'],
-            'amount'        => intval($json['total'] * 100),
+            'email'         => $json['email'] ?? '',
+            'name'          => $json['name'] ?? '',
+            'amount'        => $amount,
             'callback_url'  => base_url('booking/callback'),
             'redirect_url'  => base_url('booking/thankyou/' . $bookingId),
             'description'   => 'Mangrove Tour Booking',
@@ -67,14 +74,18 @@ class BookingControllerV1 extends BaseController
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_USERPWD        => $apiKey . ":",
+            CURLOPT_POST           => true,
             CURLOPT_POSTFIELDS     => http_build_query($payload),
             CURLOPT_SSL_VERIFYPEER => false,
             CURLOPT_SSL_VERIFYHOST => false,
         ]);
 
         $result = curl_exec($ch);
+
         if (curl_errno($ch)) {
-            return $this->fail('Billplz Error: ' . curl_error($ch));
+            $err = curl_error($ch);
+            curl_close($ch);
+            return $this->fail('Billplz Error: ' . $err);
         }
         curl_close($ch);
 
@@ -85,20 +96,21 @@ class BookingControllerV1 extends BaseController
                 'success'  => false,
                 'message'  => 'Failed to create Billplz bill.',
                 'response' => $bill,
-            ]);
+            ], 400);
         }
-        log_message('error', $result);
-
 
         $bookingModel->update($bookingId, [
             'bill_id'  => $bill['id'],
             'bill_url' => $bill['url'],
         ]);
 
-        return $this->respond([
-            'success'      => true,
-            'redirect_url' => $bill['url'],
-        ]);
+        // ✅ IMPORTANT: send new CSRF token back (because regenerate=true)
+        return $this->response
+            ->setHeader('X-CSRF-TOKEN', csrf_hash())
+            ->setJSON([
+                'success'      => true,
+                'redirect_url' => $bill['url'],
+            ]);
     }
 
     // ✅ Billplz callback after payment
@@ -124,9 +136,21 @@ class BookingControllerV1 extends BaseController
         log_message('info', "Booking ID {$booking['id']} status updated to {$status}");
 
         $responseLogs = [];
+
         if ($status === "paid" && empty($booking['email_sent'])) {
+
+            // Send emails
+            $customerEmailLog = $this->emailService->sendCustomerEmail($booking);
+            $adminEmailLog    = $this->emailService->sendAdminEmail($booking);
+
+            $responseLogs = [
+                'customer' => $customerEmailLog,
+                'admin'    => $adminEmailLog,
+            ];
+
             $bookingModel->update($booking['id'], ['email_sent' => 1]);
         }
+
 
         return $this->respond([
             'success' => true,
@@ -169,7 +193,6 @@ class BookingControllerV1 extends BaseController
             $customerEmailLog = $this->emailService->sendCustomerEmail($booking);
             $adminEmailLog    = $this->emailService->sendAdminEmail($booking);
             $bookingModel->update($bookingId, ['email_sent' => 1]);
-
         } else {
             $consoleLogs = "<script>console.log('Booking not yet paid or emails already sent.');</script>";
         }

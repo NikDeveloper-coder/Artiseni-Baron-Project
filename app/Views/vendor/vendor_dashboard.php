@@ -1,60 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Cuti Cuti Baron</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
+<html lang="en" data-theme="light">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuti Cuti Baron • Admin</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
+
+  <!-- daisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
 </head>
 
-<body class="h-screen overflow-hidden">
+<body class="min-h-screen bg-base-200">
 
-<!-- App Layout -->
-<div class="flex h-full">
+  <!-- Drawer wrapper -->
+  <div class="drawer lg:drawer-open">
+    <!-- Drawer toggle (mobile) -->
+    <input id="app-drawer" type="checkbox" class="drawer-toggle" />
 
-    <!-- Sidebar -->
-    <aside id="sidebar"
-        class="w-64 h-full bg-gray-900 text-gray-400 flex flex-col
-               transition-all duration-300 overflow-hidden">
+    <!-- Main content -->
+    <div class="drawer-content flex flex-col">
 
-        <!-- Top / Logo -->
-        <div class="p-4 text-white font-bold border-b border-gray-700">
-            Vendor Portal
+      <!-- Topbar -->
+      <div class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-30">
+        <div class="flex-none lg:hidden">
+          <label for="app-drawer" class="btn btn-ghost btn-square">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </label>
         </div>
 
-        <!-- Menu -->
-        <nav class="flex-1 overflow-y-auto p-2 space-y-1">
-            <a href="<?= base_url('vendor/dashboard') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Dashboard</a>
-            <a href="<?= base_url('vendor/calendar') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Calendar</a>
-            <a href="<?= base_url('vendor/add_product') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Add Product</a>
-            <a href="<?= base_url('vendor/manage_products') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Manage Products</a>
-            <a href="<?= base_url('vendor/logout') ?>" class="block px-3 py-2 rounded hover:bg-gray-700 text-white">Logout</a>
+        <div class="flex-1 gap-3">
+          <div class="hidden sm:flex items-center gap-2">
+            <div class="avatar placeholder">
 
-        </nav>
-    </aside>
+            </div>
+            <div>
+              <div class="font-bold leading-tight">Cuti Cuti Baron</div>
+              <div class="text-xs opacity-70 -mt-0.5">Vendor Dashboard</div>
+            </div>
+          </div>
+        </div>
 
-    <!-- Main Content -->
-    <div class="flex-1 flex flex-col">
+        <div class="flex-none gap-2">
 
-        <!-- Top Bar -->
-        <header class="h-12 bg-white border-b flex items-center px-4">
-            <button onclick="toggleSidebar()"
-                class="px-3 py-1 bg-gray-800 text-white rounded hover:bg-gray-700">
-                ☰
-            </button>
-        </header>
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost">
+              <div class="avatar placeholder">
+                <div class="bg-primary text-primary-content rounded-full w-9">
+                  <span class="text-sm">V</span>
+                </div>
+              </div>
+              <span class="hidden md:inline font-medium">Vendor</span>
+            </div>
+            <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 border border-base-300">
 
-        <!-- Page Content -->
-        <main class="flex-1 overflow-y-auto p-3 bg-gray-100">
-            <?= $this->renderSection('content') ?>
-        </main>
+              <li><a class="text-error" href="<?= base_url('vendor/logout') ?>">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page content area -->
+      <main class="flex-1 overflow-y-auto p-4 md:p-6">
+        <?= $this->renderSection('content') ?>
+      </main>
     </div>
 
-</div>
+    <!-- Sidebar -->
+    <div class="drawer-side z-40">
+      <label for="app-drawer" class="drawer-overlay"></label>
+
+      <aside class="w-80 min-h-full bg-base-100 border-r border-base-300">
+        <div class="p-4 border-b border-base-300">
+          <div class="flex items-center gap-3">
+            <div class="avatar placeholder">
+              <div class="bg-neutral text-neutral-content rounded-xl w-12">
+                <span class="text-xl font-bold">T</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs opacity-70">Vendor Dashboard</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4">
+          <div class="text-xs font-semibold opacity-70 mb-2">MAIN</div>
+          <ul class="menu bg-base-100 rounded-box">
+            <li><a href="<?= base_url('vendor/dashboard') ?>">Dashboard</span></a></li>
+            <li><a href="<?= base_url('vendor/calendar') ?>">Calendar</a></li>
+            <li><a href="<?= base_url('vendor/add_product') ?>">Add Product</a></li>
+            <li><a href="<?= base_url('vendor/manage_products') ?>">Manage Product</a></li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <div class="text-xs font-semibold opacity-70 mb-2">SETTINGS</div>
+          <ul class="menu bg-base-100 rounded-box">
+            <li><a class="text-error" href="<?= base_url('vendor/logout') ?>">Logout</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
 
   <script src="<?= base_url('assets/js/admin js/script.js') ?>"></script>
-
-
 </body>
+
 </html>

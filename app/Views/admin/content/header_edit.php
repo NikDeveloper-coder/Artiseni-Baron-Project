@@ -1,26 +1,43 @@
 <?= $this->extend('admin/admin_dashboard') ?>
 <?= $this->section('content') ?>
 
+
 <div class="flex items-end justify-between gap-3 mb-5">
   <div>
     <h1 class="text-2xl font-bold">Navbar Editor</h1>
     <p class="text-sm text-gray-500">Logo + title + nav links (add, edit, delete, reorder).</p>
   </div>
-
-  <!-- Save button triggers confirm, then submits header form -->
-  <button class="btn btn-primary btn-md" type="button" onclick="openSaveConfirm()">Save</button>
 </div>
 
 <!-- Toast -->
-<div class="fixed top-5 right-5 z-[999] pointer-events-none">
+<div class="fixed top-5 right-5 z-999 pointer-events-none">
   <div id="toast" class="pointer-events-auto hidden rounded-lg shadow-lg px-5 py-3 text-sm font-semibold">
     <span id="toastText"></span>
   </div>
 </div>
 
+<?php if (session()->getFlashdata('success')): ?>
+  <div class="alert alert-success mb-6">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span><?= esc(session()->getFlashdata('success')) ?></span>
+  </div>
+<?php elseif (session()->getFlashdata('error')): ?>
+  <div class="alert alert-error mb-6">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+    </svg>
+    <span><?= esc(session()->getFlashdata('error')) ?></span>
+  </div>
+<?php endif; ?>
+
 <!-- HEADER FORM -->
 <form id="headerForm" action="<?= base_url('admin/navbar/saveHeader') ?>" method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
+
 
   <div class="card bg-base-100 border border-base-300 shadow-sm mb-6">
     <div class="card-body">
@@ -32,13 +49,13 @@
         <div class="form-control lg:col-span-2">
           <label class="label"><span class="label-text font-semibold">Logo (Upload Image)</span></label>
           <input type="file" id="logoInput"
-                 name="logo"
-                 class="file-input file-input-bordered w-full"
-                 accept="image/png,image/jpeg,image/jpg,image/webp">
+            name="logo"
+            class="file-input file-input-bordered w-full"
+            accept="image/png,image/jpeg,image/jpg,image/webp">
 
           <div class="mt-2 flex items-center gap-3">
             <img id="logoPreview" src="<?= esc($header['logo_url'] ?? '') ?>" alt="logo"
-                 class="w-14 h-14 rounded bg-base-200 p-2 <?= empty($header['logo_url']) ? 'hidden' : '' ?>">
+              class="w-14 h-14 rounded bg-base-200 p-2 <?= empty($header['logo_url']) ? 'hidden' : '' ?>">
             <span class="text-sm text-gray-500">Upload to preview.</span>
           </div>
           <p class="mt-1 text-sm text-red-600 hidden" id="logo-error"></p>
@@ -48,12 +65,17 @@
         <div class="form-control lg:col-span-2">
           <label class="label"><span class="label-text font-semibold">Brand Title</span></label>
           <input class="input input-bordered w-full" id="brandTitle" name="brand_title"
-                 value="<?= esc($header['brand_title'] ?? '') ?>"
-                 placeholder="Cuti Cuti Baron">
+            value="<?= esc($header['brand_title'] ?? '') ?>"
+            placeholder="Cuti Cuti Baron">
           <p class="mt-1 text-sm text-red-600 hidden" id="brandTitle-error"></p>
         </div>
 
+
+
       </div>
+    </div>
+    <div class="flex items-end gap-3 mb-5 lg:justify-end">
+      <button class="btn btn-primary btn-md ml-auto mr-8" type="button" onclick="openSaveConfirm()">Save</button>
     </div>
   </div>
 </form>
@@ -71,9 +93,9 @@
         <div class="form-control lg:col-span-2">
           <label class="label"><span class="label-text font-semibold">Video Header (MP4)</span></label>
           <input type="file" id="videoInput"
-                 name="video"
-                 class="file-input file-input-bordered w-full"
-                 accept="video/mp4">
+            name="video"
+            class="file-input file-input-bordered w-full"
+            accept="video/mp4">
           <p class="mt-1 text-sm text-red-600 hidden" id="video-error"></p>
 
           <?php if (!empty($header['video_url'])): ?>
@@ -118,9 +140,9 @@
       <?php else: ?>
         <?php foreach ($navItems as $i => $item): ?>
           <div class="border border-base-300 rounded-lg p-3 bg-base-100 flex items-center gap-3"
-               draggable="true"
-               data-id="<?= esc($item['id']) ?>"
-               data-index="<?= $i ?>">
+            draggable="true"
+            data-id="<?= esc($item['id']) ?>"
+            data-index="<?= $i ?>">
             <div class="cursor-move select-none text-gray-400 text-xl px-2" title="Drag to reorder">≡</div>
 
             <div class="flex-1">
@@ -130,12 +152,12 @@
 
             <div class="flex gap-2">
               <button type="button" class="btn btn-sm"
-                      onclick="openEdit('<?= esc($item['id']) ?>','<?= esc($item['text']) ?>','<?= esc($item['link']) ?>')">
+                onclick="openEdit('<?= esc($item['id']) ?>','<?= esc($item['text']) ?>','<?= esc($item['link']) ?>')">
                 Edit
               </button>
 
               <button type="button" class="btn btn-sm btn-error"
-                      onclick="openDelete('<?= esc($item['id']) ?>')">
+                onclick="openDelete('<?= esc($item['id']) ?>')">
                 Delete
               </button>
             </div>
@@ -258,7 +280,7 @@
     const p = document.getElementById('logoPreview');
     if (!file) return;
 
-    const allowed = ['image/jpeg','image/png','image/webp'];
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowed.includes(file.type)) {
       showError('logo', 'Logo must be JPG, PNG, or WebP.');
       e.target.value = '';
@@ -312,7 +334,8 @@
     document.getElementById('nav_id').value = '';
     document.getElementById('nav_text').value = '';
     document.getElementById('nav_link').value = '';
-    hideError('nav_text'); hideError('nav_link');
+    hideError('nav_text');
+    hideError('nav_link');
 
     const form = document.getElementById('navForm');
     form.action = "<?= base_url('admin/navbar/nav/create') ?>";
@@ -324,7 +347,8 @@
     document.getElementById('nav_id').value = id;
     document.getElementById('nav_text').value = text || '';
     document.getElementById('nav_link').value = link || '';
-    hideError('nav_text'); hideError('nav_link');
+    hideError('nav_text');
+    hideError('nav_link');
 
     const form = document.getElementById('navForm');
     form.action = "<?= base_url('admin/navbar/nav/update') ?>/" + encodeURIComponent(id);
@@ -340,8 +364,14 @@
     const link = document.getElementById('nav_link').value.trim();
 
     let ok = true;
-    if (!text) { showError('nav_text', 'Nav text is required.'); ok = false; } else hideError('nav_text');
-    if (!link) { showError('nav_link', 'Nav link is required.'); ok = false; } else hideError('nav_link');
+    if (!text) {
+      showError('nav_text', 'Nav text is required.');
+      ok = false;
+    } else hideError('nav_text');
+    if (!link) {
+      showError('nav_link', 'Nav link is required.');
+      ok = false;
+    } else hideError('nav_link');
     if (!ok) return;
 
     document.getElementById('navForm').submit();
@@ -416,14 +446,20 @@
     const el = document.getElementById(field);
     const err = document.getElementById(field + '-error');
     if (el) el.classList.add('border-red-500');
-    if (err) { err.textContent = msg; err.classList.remove('hidden'); }
+    if (err) {
+      err.textContent = msg;
+      err.classList.remove('hidden');
+    }
   }
 
   function hideError(field) {
     const el = document.getElementById(field);
     const err = document.getElementById(field + '-error');
     if (el) el.classList.remove('border-red-500');
-    if (err) { err.textContent = ''; err.classList.add('hidden'); }
+    if (err) {
+      err.textContent = '';
+      err.classList.add('hidden');
+    }
   }
 </script>
 

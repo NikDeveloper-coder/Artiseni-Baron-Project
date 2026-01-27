@@ -228,10 +228,29 @@
         </details>
 
         <details id="jettyDetails" class="mb-3" open>
-          <summary class="cursor-pointer text-lg font-semibold">Jetty Locations</summary>
-          <ul id="jettyList" class="text-base mt-2 space-y-1"></ul>
-        </details>
+          <summary class="cursor-pointer text-lg font-semibold flex items-center gap-2">
+            📍 Jetty Locations
+          </summary>
 
+          <a
+            id="jettyList"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-10 h-10 hover:bg-blue-200 text-blue-600 mt-2"
+            title="Open Jetty Location">
+            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
+              <path fill="#1c9957" d="M42,39V9c0-1.657-1.343-3-3-3H9C7.343,6,6,7.343,6,9v30c0,1.657,1.343,3,3,3h30C40.657,42,42,40.657,42,39z"></path>
+              <path fill="#3e7bf1" d="M9,42h30c1.657,0-15-16-15-16S7.343,42,9,42z"></path>
+              <path fill="#cbccc9" d="M42,39V9c0-1.657-16,15-16,15S42,40.657,42,39z"></path>
+              <path fill="#efefef" d="M39,42c1.657,0,3-1.343,3-3v-0.245L26.245,23L23,26.245L38.755,42H39z"></path>
+              <path fill="#ffd73d" d="M42,9c0-1.657-1.343-3-3-3h-0.245L6,38.755V39c0,1.657,1.343,3,3,3h0.245L42,9.245V9z"></path>
+              <path fill="#d73f35" d="M36,2c-5.523,0-10,4.477-10,10c0,6.813,7.666,9.295,9.333,19.851C35.44,32.531,35.448,33,36,33s0.56-0.469,0.667-1.149C38.334,21.295,46,18.813,46,12C46,6.477,41.523,2,36,2z"></path>
+              <path fill="#752622" d="M36 8.5A3.5 3.5 0 1 0 36 15.5A3.5 3.5 0 1 0 36 8.5Z"></path>
+              <path fill="#fff" d="M14.493,12.531v2.101h2.994c-0.392,1.274-1.455,2.185-2.994,2.185c-1.833,0-3.318-1.485-3.318-3.318s1.486-3.318,3.318-3.318c0.824,0,1.576,0.302,2.156,0.799l1.548-1.547C17.22,8.543,15.92,8,14.493,8c-3.038,0-5.501,2.463-5.501,5.5s2.463,5.5,5.501,5.5c4.81,0,5.637-4.317,5.184-6.461L14.493,12.531z"></path>
+            </svg>
+          </a>
+        </details>
       </div>
     </div>
   </section>
@@ -352,94 +371,6 @@
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="<?= base_url('assets/js/script.js') ?>"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-  <!-- DB-driven package selection + right-panel fill -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      if (window.AOS) AOS.init();
-
-      const packageButtons = document.querySelectorAll(".package");
-
-      const itineraryList = document.getElementById("itineraryList");
-      const includedList = document.getElementById("includedList");
-      const jettyList = document.getElementById("jettyList");
-
-      const packageInput = document.getElementById("packageInput"); // hidden
-      const totalPriceEl = document.getElementById("totalPrice");
-
-      // store selected base price
-      let selectedBasePrice = 0;
-
-      function renderList(ul, items) {
-        ul.innerHTML = "";
-        if (!items || items.length === 0) {
-          ul.innerHTML = `<li class="italic text-gray-400">No data</li>`;
-          return;
-        }
-        items.forEach(text => {
-          const li = document.createElement("li");
-          li.className = "list-disc ml-5";
-          li.textContent = text;
-          ul.appendChild(li);
-        });
-      }
-
-      function setActive(btn) {
-        packageButtons.forEach(b => {
-          b.classList.remove("border-blue-600", "bg-blue-50", "ring-2", "ring-blue-300");
-        });
-        btn.classList.add("border-blue-600", "bg-blue-50", "ring-2", "ring-blue-300");
-      }
-
-      function updateTotalDisplay() {
-        // If your pricing is per package only (not per pax), keep this.
-        // If you want pax-based pricing, change here:
-        // total = selectedBasePrice * (adult + children)
-        if (totalPriceEl) totalPriceEl.textContent = (selectedBasePrice || 0).toFixed(2);
-      }
-
-      packageButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          setActive(btn);
-
-          const name = btn.dataset.name || "";
-          const price = parseFloat(btn.dataset.price || "0");
-
-          let itinerary = [];
-          let included = [];
-          let locations = [];
-
-          try {
-            itinerary = JSON.parse(btn.dataset.itinerary || "[]");
-          } catch (e) {}
-          try {
-            included = JSON.parse(btn.dataset.included || "[]");
-          } catch (e) {}
-          try {
-            locations = JSON.parse(btn.dataset.locations || "[]");
-          } catch (e) {}
-
-          // update right panel lists
-          renderList(itineraryList, itinerary);
-          renderList(includedList, included);
-          // Jetty list: show as bullets too
-          renderList(jettyList, locations);
-
-          // set hidden package
-          if (packageInput) packageInput.value = name;
-
-          selectedBasePrice = price;
-          updateTotalDisplay();
-        });
-      });
-
-      // Auto-select first package if exists
-      if (packageButtons.length > 0) {
-        packageButtons[0].click();
-      }
-    });
-  </script>
-
 </body>
 
 </html>

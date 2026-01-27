@@ -58,8 +58,7 @@
                         type="text"
                         name="package_description"
                         class="input input-bordered"
-                        placeholder="Example: Terengganu Island Getaway"
-                        >
+                        placeholder="Example: Terengganu Island Getaway">
                 </div>
 
                 <!-- Price -->
@@ -112,22 +111,41 @@
                 </div>
 
                 <!-- Locations -->
-                <div class="form-control">
+                <div class="form-control w-full">
                     <label class="label">
-                        <span class="label-text font-medium">Locations</span>
+                        <span class="label-text font-medium">Location URL</span>
                     </label>
-                    <textarea
-                        name="locations"
-                        rows="3"
-                        class="textarea textarea-bordered"
-                        placeholder="Kuala Terengganu&#10;Redang Island"
-                        required></textarea>
+
+                    <div class="input input-bordered flex items-center gap-2 validator">
+                        <svg class="h-4 w-4 opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <g
+                                stroke-linejoin="round"
+                                stroke-linecap="round"
+                                stroke-width="2.5"
+                                fill="none"
+                                stroke="currentColor">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </g>
+                        </svg>
+
+                        <input
+                            name="locations"
+                            type="url"
+                            class="grow"
+                            required
+                            placeholder="https://maps.google.com/..."
+                            pattern="https?://.+"
+                            title="Must be a valid URL (https://)" />
+                    </div>
+
                     <label class="label">
-                        <span class="label-text-alt opacity-70">
-                            One location per line
+                        <span class="label-text-alt text-error validator-hint">
+                            Must be a valid URL
                         </span>
                     </label>
                 </div>
+
 
                 <!-- Actions -->
                 <div class="flex gap-3 justify-end pt-4">

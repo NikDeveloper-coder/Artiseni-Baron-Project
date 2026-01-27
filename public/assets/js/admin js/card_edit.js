@@ -1,5 +1,6 @@
 const cardModal = document.getElementById("cardModal");
 const cardSaveModal = document.getElementById("cardSaveModal");
+const deleteModal = document.getElementById("deleteModal");
 
 function openCardModal() {
   document.getElementById("cardModalTitle").textContent = "Add Card";
@@ -16,6 +17,10 @@ function openCardModal() {
   p.src = "";
 
   cardModal.showModal();
+}
+
+function deleteModals() {
+  deleteModal.showModal();
 }
 
 function editCard(c) {
@@ -71,8 +76,8 @@ document.getElementById("icon").addEventListener("change", (e) => {
     p.classList.add("hidden");
     return;
   }
-  if (file.size > 2 * 1024 * 1024) {
-    showError("icon", "Icon max size is 2MB.");
+  if (file.size > 10 * 1024 * 1024) {
+    showError("icon", "Icon max size is 10MB.");
     e.target.value = "";
     p.src = "";
     p.classList.add("hidden");

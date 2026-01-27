@@ -16,7 +16,7 @@
 <body class="min-h-screen bg-base-200">
 
   <!-- Drawer wrapper -->
-  <div class="drawer lg:drawer-open">
+  <div class="drawer">
     <!-- Drawer toggle (mobile) -->
     <input id="app-drawer" type="checkbox" class="drawer-toggle" />
 
@@ -24,25 +24,30 @@
     <div class="drawer-content flex flex-col">
 
       <!-- Topbar -->
+      <!-- Topbar -->
       <div class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-30">
-        <div class="flex-none lg:hidden">
+
+        <!-- Sidebar toggle -->
+        <div class="flex-none">
           <label for="app-drawer" class="btn btn-ghost btn-square">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <!-- Hamburger / close icon -->
+            <svg xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </label>
         </div>
 
         <div class="flex-1 gap-3">
           <div class="hidden sm:flex items-center gap-2">
-            <div class="avatar placeholder">
-              <div class="bg-neutral text-neutral-content rounded-xl w-10">
-                <span class="text-lg font-bold">A</span>
-              </div>
-            </div>
             <div>
-              <div class="font-bold leading-tight">Cuti Cuti Baron</div>
-              <div class="text-xs opacity-70 -mt-0.5">Admin Dashboard</div>
+              <span class="text-lg -mt-0.5">Admin Dashboard</span>
             </div>
           </div>
         </div>
@@ -77,13 +82,8 @@
       <aside class="w-80 min-h-full bg-base-100 border-r border-base-300">
         <div class="p-4 border-b border-base-300">
           <div class="flex items-center gap-3">
-            <div class="avatar placeholder">
-              <div class="bg-neutral text-neutral-content rounded-xl w-12">
-                <span class="text-xl font-bold">T</span>
-              </div>
-            </div>
             <div>
-              <div class="text-xs opacity-70">Admin Dashboard</div>
+              <span class="text-lg">Admin Dashboard</span>
             </div>
           </div>
         </div>
@@ -93,15 +93,20 @@
           <ul class="menu bg-base-100 rounded-box">
             <li><a href="<?= base_url('admin/dashboard') ?>">Dashboard</span></a></li>
             <li><a href="<?= base_url('admin/calendar') ?>">Calendar</a></li>
-            <li><a href="<?= base_url('admin/manage_package') ?>">Manage Package</a></li>          </ul>
+            <li><a href="<?= base_url('admin/manage_package') ?>">Manage Package</a></li>
+          </ul>
 
-                      
+
           <div class="divider"></div>
           <div class="text-xs font-semibold opacity-70 mb-2">CONTENT MANAGEMENT</div>
           <ul class="menu bg-base-100 rounded-box">
-            <li><a href="<?= base_url('admin/media') ?>">Social Media</a></li>
+            <li><a href="<?= base_url('admin/navbar') ?>">Header</a></li>
+            <li><a href="<?= base_url('admin/description') ?>">Description</a></li>
             <li><a href="<?= base_url('admin/card') ?>">Card</a></li>
-            <li><a href="<?= base_url('admin/header') ?>">Header</a></li>
+            <li><a href="<?= base_url('admin/book_now_section') ?>">Book Now Section</a></li>
+            <li><a href="<?= base_url('admin/carousel') ?>">Carousel</a></li>
+            <li><a href="<?= base_url('admin/media') ?>">Social Media</a></li>
+
 
           </ul>
 

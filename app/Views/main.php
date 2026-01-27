@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cuti Cuti Baron Mangrove Tour">
   <title>Cuti Cuti Baron</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -11,9 +12,6 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
   <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
-
-
-
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
 
@@ -22,40 +20,53 @@
 
 <body class="bg-white text-gray-800">
 
+  <?php
+  // fallback values (if DB empty)
+  $logoUrl  = !empty($header['logo_url']) ? $header['logo_url'] : base_url('assets/images/png/Logo CCB/Icon CCB White.png');
+  $brand    = !empty($header['brand_title']) ? $header['brand_title'] : 'Cuti Cuti Baron';
+  $videoUrl = !empty($header['video_url']) ? $header['video_url'] : base_url('assets/images/Banner.mp4');
+
+  // only show active nav (if you later add is_active column)
+  // for now show all:
+  $nav = $navItems ?? [];
+  ?>
+
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500 rounded-b-xl">
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
       <a href="<?= base_url('/') ?>" class="flex items-center gap-3">
         <img
-          src="<?= base_url('assets/images/png/Logo CCB/Icon CCB White.png') ?>"
-          alt="Cuti Cuti Baron Logo"
+          src="<?= esc($logoUrl) ?>"
+          alt="<?= esc($brand) ?> Logo"
           class="h-10 w-auto" />
 
         <h1
           id="logo-text"
           class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
-          Cuti Cuti Baron
+          <?= esc($brand) ?>
         </h1>
       </a>
 
-
       <!-- Desktop Navigation -->
       <nav id="nav-links" class="hidden md:flex space-x-8">
-        <a href="<?= base_url('/') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">Home
-          <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#about" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">About Us
-          <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="<?= site_url('packageBooking') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">Book Now
-          <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#gallery" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">Gallery
-          <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
-        </a>
+        <?php if (empty($nav)): ?>
+          <!-- fallback if no nav items in DB -->
+          <a href="<?= base_url('/') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">
+            Home
+            <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+        <?php else: ?>
+          <?php foreach ($nav as $item): ?>
+            <a href="<?= esc($item['link']) ?>"
+              class="text-xl nav-item relative text-white font-semibold transition duration-300 group">
+              <?= esc($item['text']) ?>
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110">
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110" type="button">
         <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -67,16 +78,23 @@
 
     <!-- Mobile Dropdown Menu -->
     <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-white/90 backdrop-blur-md rounded-xl shadow-lg mx-4 mt-3 space-y-2">
-      <a href="<?= base_url('/') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">Home</a>
-      <a href="#about" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">About Us</a>
-      <a href="<?= site_url('packageBooking') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">Book Now</a>
-      <a href="#gallery" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">Gallery</a>
+      <?php if (empty($nav)): ?>
+        <a href="<?= base_url('/') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">
+          Home
+        </a>
+      <?php else: ?>
+        <?php foreach ($nav as $item): ?>
+          <a href="<?= esc($item['link']) ?>"
+            class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">
+            <?= esc($item['text']) ?>
+          </a>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </nav>
   </header>
 
   <!-- Hero Section -->
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
-    <!-- Background Image with Zoom Animation -->
     <div class="absolute inset-0">
       <video
         autoplay
@@ -84,30 +102,26 @@
         muted
         playsinline
         disablepictureinpicture
+        preload="none"
         class="w-full h-full object-cover aspect-square">
-        <source src="<?= base_url('assets/images//Banner.mp4') ?>" type="video/mp4" alt="Mangrove Tour">
+        <source src="<?= esc($videoUrl) ?>" type="video/mp4">
       </video>
     </div>
   </section>
 
+
   <!-- Description -->
   <section class="p-6 bg-cover flex items-center justify-center text-center overflow-hidden">
     <!-- Content Box -->
-    <div class="relative max-w-2xl border border-blue-300 p-10 bg-[#023e8a] backdrop-blur-md" data-aos="fade-down">
+    <div class="relative max-w-2xl border border-blue-300 p-10 bg-[<?= esc($description['background_color']); ?>] backdrop-blur-md" data-aos="fade-down">
 
-      <h3 class="text-4xl font-bold mb-6 text-white" data-aos="fade-up">What To Expect
-      </h3>
+      <h3 class="text-4xl font-bold mb-6" style="color: <?= esc($description['title_color']); ?>;" data-aos="fade-up"><?= esc($description['title']) ?></h3>
       <!-- Small Line -->
       <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
-      <!-- Title -->
-
-
       <!-- Description -->
-      <p class="text-white mb-6 font-semibold">
-        Set sail into the Kilim Geoforest Park, a UNESCO Network of Global Geoparks and the first of its kind in Southeast Asia.
-        This is your gateway to ancient geological heritage, an abundance of natural wonders, and a vibrant community in Kilim Village.
-        With 100 square kilometers of nature reserve and breathtaking landscapes, our Mangrove Tour promises an unforgettable journey.
+      <p class=" mb-6 font-semibold whitespace-pre-line" style="color: <?= esc($description['text_color']); ?>">
+        <?= esc($description['description']) ?>
       </p>
     </div>
 
@@ -126,9 +140,10 @@
     ? "background-image:url('" . esc($bgVal) . "'); background-size:cover; background-position:center;"
     : "background:" . esc($bgVal) . ";";
 
-    echo $settings['id'];
+  echo $settings['id'];
   ?>
 
+<!--Card Section--!>
   <section class="p-6 bg-cover text-center" id="<?= esc($sid) ?>" style="<?= $sectionStyle ?>">
     <h3 class="text-4xl font-bold mb-6" data-aos="fade-up" style="color: <?= esc($titleColor) ?>;">
       <?= esc($title) ?>
@@ -201,36 +216,37 @@
 
   </section>
 
-
   <!-- Carousel -->
   <section id="gallery" class="py-12">
     <div class="w-full relative">
       <div class="swiper multiple-slide-carousel swiper-container relative">
         <div class="swiper-wrapper mb-16">
-          <div class="swiper-slide">
-            <div class="rounded-2xl h-96 flex justify-center items-center">
-              <img src="assets/images/Mangrove (1).png" alt="" class="rounded-2xl h-96 object-cover" />
+
+          <?php if (!empty($carouselItems)): ?>
+            <?php foreach ($carouselItems as $it): ?>
+              <div class="swiper-slide">
+                <div class="rounded-2xl h-96 flex justify-center items-center">
+                  <img
+                    src="<?= esc($it['image_url']) ?>"
+                    alt="<?= esc($it['alt_text'] ?? '') ?>"
+                    class="rounded-2xl h-96 object-cover w-full"
+                    loading="lazy" />
+                </div>
+              </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <!-- fallback if no images in DB -->
+            <div class="swiper-slide">
+              <div class="rounded-2xl h-96 flex justify-center items-center bg-base-200">
+                <span class="text-gray-500 text-sm">No carousel images yet.</span>
+              </div>
             </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="rounded-2xl h-96 flex justify-center items-center">
-              <img src="assets/images/Mangrove (2).png" alt="" class="rounded-2xl h-96 object-cover" />
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="rounded-2xl h-96 flex justify-center items-center">
-              <img src="assets/images/Mangrove (3).png" alt="" class="rounded-2xl h-96 object-cover" />
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="rounded-2xl h-96 flex justify-center items-center">
-              <img src="assets/images/Mangrove (4).png" alt="" class="rounded-2xl h-96 object-cover" />
-            </div>
-          </div>
+          <?php endif; ?>
+
         </div>
       </div>
     </div>
-    </div>
+
 
   </section>
 
@@ -378,7 +394,7 @@
       </div>
     </div>
     <div class="mt-auto pt-4">
-      <p class="text-center text-xs text-white text-lg">
+      <p class="text-center text-xs text-white">
         © Copyright <?= date('Y') ?> Developed by Artiseni Sdn Bhd
       </p>
     </div>

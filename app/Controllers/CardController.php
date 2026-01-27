@@ -73,10 +73,10 @@ class CardController extends BaseController
             // CI4 validation for image
             $rules = [
                 'icon' => [
-                    'rules'  => 'is_image[icon]|max_size[icon,2048]|mime_in[icon,image/jpg,image/jpeg,image/png,image/webp]',
+                    'rules'  => 'is_image[icon]|max_size[icon,10240]|mime_in[icon,image/jpg,image/jpeg,image/png,image/webp]',
                     'errors' => [
                         'is_image' => 'Icon must be an image.',
-                        'max_size' => 'Icon max size is 2MB.',
+                        'max_size' => 'Icon max size is 10MB.',
                         'mime_in'  => 'Icon must be JPG, PNG, or WebP.',
                     ],
                 ],

@@ -6,15 +6,37 @@
         <h1 class="text-2xl font-bold">Product List</h1>
     </div>
 
+
+
     <div class="flex gap-2">
         <a href="<?= base_url('vendor/add_product') ?>" class="btn btn-primary">+ Add Package</a>
     </div>
 </div>
 
+<?php if (session()->getFlashdata('success')): ?>
+    <div class="alert alert-success mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span><?= esc(session()->getFlashdata('success')) ?></span>
+    </div>
+<?php elseif (session()->getFlashdata('error')): ?>
+    <div class="alert alert-error">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span><?= esc(session()->getFlashdata('failed')) ?></span>
+    </div>
+<?php endif; ?>
+
 <div class="card bg-base-100 border border-base-300 shadow-sm" id="bookingTableSection">
     <div class="card-body">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
             <h2 class="card-title">Packages</h2>
+
+
 
         </div>
 
@@ -38,7 +60,7 @@
 
                             $itinerary = json_decode($p['itinerary'], true) ?: [];
                             $what_included = json_decode($p['what_included'], true) ?: [];
-                            $locations = json_decode($p['locations'], true) ?: [];
+                            $locations = json_decode($p['locations']) ?: [];
                             ?>
 
                             <tr>
@@ -234,7 +256,7 @@
                                                     <?php if (!empty($what_included)): ?>
                                                         <ul class="list-disc pl-5 space-y-1">
                                                             <?php foreach ($what_included as $item): ?>
-                                                                <li><?= esc($item) ?></li>
+                                                                <li class="break-all whitespace-normal"><?= esc($item) ?></li>
                                                             <?php endforeach; ?>
                                                         </ul>
                                                     <?php else: ?>
@@ -243,25 +265,27 @@
                                                 </div>
 
                                                 <div>
-                                                    <div class="font-semibold mb-1">Locations</div>
-                                                    <?php if (!empty($locations)): ?>
-                                                        <div class="flex flex-wrap gap-1">
-                                                            <?php foreach ($locations as $item): ?>
-                                                                <span class="badge badge-ghost"><?= esc($item) ?></span>
-                                                            <?php endforeach; ?>
-                                                        </div>
-                                                    <?php else: ?>
-                                                        <div class="italic opacity-60">No locations</div>
-                                                    <?php endif; ?>
+                                                    <div>
+                                                        <div class="font-semibold mb-1">Locations</div>
+
+                                                        <?php if (!empty($locations) && is_array($locations)): ?>
+                                                            <div class="flex flex-wrap gap-1">
+                                                                <?php foreach ($locations as $loc): ?>
+                                                                    <span class="break-all whitespace-normal"><?= esc($loc) ?></span>
+                                                                <?php endforeach; ?>
+                                                            </div>
+                                                        <?php else: ?>
+                                                            <div class="italic opacity-60">No locations</div>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+
+                                                <div class="modal-action">
+                                                    <form method="dialog">
+                                                        <button class="btn btn-outline">Close</button>
+                                                    </form>
                                                 </div>
                                             </div>
-
-                                            <div class="modal-action">
-                                                <form method="dialog">
-                                                    <button class="btn btn-outline">Close</button>
-                                                </form>
-                                            </div>
-                                        </div>
                                     </dialog>
 
                                 </td>

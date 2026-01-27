@@ -50,8 +50,6 @@ $routes->get('admin/card', 'CardController::index');
 $routes->post('admin/card/settings', 'CardController::saveSettings');
 $routes->post('admin/card/card/save', 'CardController::saveCard');
 $routes->get('admin/card/card/delete/(:num)', 'CardController::deleteCard/$1');
-$routes->get('admin/header', 'HeaderController::index');
-
 //Calendar Public View
 $routes->get('public-calendar', 'PublicCalendarController::index');
 $routes->get('public-calendar/bookings', 'PublicCalendarController::bookings');
@@ -82,5 +80,23 @@ $routes->post('/admin/social-media/save', 'SocialMediaController::save_media');
 $routes->get('/admin/card', 'CardController::index');
 
 
+$routes->get('admin/qr-code', 'CustomQRController::custom_qr');
 
 
+$routes->get('admin/carousel', 'CarouselController::index');
+$routes->post('admin/carousel/upload', 'CarouselController::upload');
+$routes->post('admin/carousel/delete/(:num)', 'CarouselController::delete/$1');
+$routes->post('admin/carousel/reorder', 'CarouselController::reorder');
+
+$routes->get('admin/navbar', 'NavBarController::index');
+
+$routes->post('admin/navbar/saveHeader', 'NavBarController::saveHeader');
+$routes->post('admin/navbar/saveVideo',  'NavBarController::saveVideo');
+
+$routes->post('admin/navbar/nav/create', 'NavBarController::createNav');
+$routes->post('admin/navbar/nav/update/(:num)', 'NavBarController::updateNav/$1');
+$routes->post('admin/navbar/nav/delete/(:num)', 'NavBarController::deleteNav/$1');
+$routes->post('admin/navbar/nav/reorder', 'NavBarController::reorderNav');
+
+$routes->get('admin/description', 'DescriptionController::index');
+$routes->post('admin/description/save','DescriptionController::save');

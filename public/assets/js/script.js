@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const includedList = document.getElementById("includedList");
   const includedDetails = document.getElementById("includedDetails");
 
-  const jettyList = document.getElementById("jettyList");
+  const jettyList = document.getElementById("jettyList");     // <a>
   const jettyDetails = document.getElementById("jettyDetails");
 
   const timePickerContainer = document.getElementById("timePickerContainer");
@@ -103,27 +103,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderBullets(ul, items) {
     if (!ul) return;
     ul.innerHTML = "";
-    if (!items || items.length === 0) {
+    if (!Array.isArray(items) || items.length === 0) {
       ul.innerHTML = `<li class="italic text-gray-400">No data</li>`;
       return;
     }
     items.forEach((text) => {
       const li = document.createElement("li");
       li.innerHTML = `&bull; ${escapeHtml(text)}`;
-      ul.appendChild(li);
-    });
-  }
-
-  function renderBadges(ul, items) {
-    if (!ul) return;
-    ul.innerHTML = "";
-    if (!items || items.length === 0) {
-      ul.innerHTML = `<li class="italic text-gray-400">No data</li>`;
-      return;
-    }
-    items.forEach((text) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<span class="inline-block px-3 py-1 rounded bg-white border">${escapeHtml(text)}</span>`;
       ul.appendChild(li);
     });
   }
@@ -144,7 +130,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function clearRightPanel() {
     if (itineraryList) itineraryList.innerHTML = "";
     if (includedList) includedList.innerHTML = "";
-    if (jettyList) jettyList.innerHTML = "";
+
+    // reset jetty icon link
+    if (jettyList) {
+      jettyList.href = "#";
+      jettyList.classList.add("hidden");
+    }
 
     if (itineraryDetails) itineraryDetails.open = false;
     if (includedDetails) includedDetails.open = false;
@@ -195,6 +186,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (dateHidden && dateInput) dateHidden.value = dateInput.value || "";
   }
 
+  // Turn array value (maps url or place text) into a valid href
+  function buildJettyHrefFromLocations(locArr) {
+    if (!Array.isArray(locArr) || locArr.length === 0) return "";
+
+    // take first entry (you can expand later)
+    const first = String(locArr[0] || "").trim();
+    if (!first) return "";
+
+    // if already a url
+    if (/^https?:\/\//i.test(first)) return first;
+
+    // else treat as place name and build google maps search
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(first)}`;
+  }
+
   // click package
   packageButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -223,15 +229,28 @@ document.addEventListener("DOMContentLoaded", () => {
       // read DB JSON arrays
       let itinerary = [];
       let included = [];
-      let locations = [];
+      let locationsArr = [];
 
       try { itinerary = JSON.parse(btn.dataset.itinerary || "[]"); } catch (e) {}
-      try { included = JSON.parse(btn.dataset.included || "[]"); } catch (e) {}
-      try { locations = JSON.parse(btn.dataset.locations || "[]"); } catch (e) {}
+      try { included  = JSON.parse(btn.dataset.included  || "[]"); } catch (e) {}
+      try { locationsArr = JSON.parse(btn.dataset.locations || "[]"); } catch (e) {}
 
       renderBullets(itineraryList, itinerary);
       renderBullets(includedList, included);
-      renderBadges(jettyList, locations);
+
+      // ✅ Jetty icon href (A tag)
+      const jettyHref = buildJettyHrefFromLocations(locationsArr);
+
+      if (jettyList) {
+        if (jettyHref) {
+          jettyList.href = jettyHref;
+          jettyList.classList.remove("hidden");
+        } else {
+          jettyList.href = "#";
+          jettyList.classList.add("hidden");
+        }
+      }
+
 
       if (itineraryDetails) itineraryDetails.open = true;
       if (includedDetails) includedDetails.open = true;
@@ -343,7 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ----------------------------
-  // FETCH submit with CSRF + JSON (your config)
+  // FETCH submit with CSRF + JSON
   // ----------------------------
   const form = document.getElementById("customerForm");
   if (form) {
@@ -383,12 +402,11 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: {
             "Content-Type": "application/json",
             "X-Requested-With": "XMLHttpRequest",
-            "X-CSRF-TOKEN": csrfToken, // exact headerName
+            "X-CSRF-TOKEN": csrfToken,
           },
           body: JSON.stringify(bookingData),
         });
 
-        // update token (regenerate=true)
         const newToken = res.headers.get("X-CSRF-TOKEN");
         if (newToken && csrfInput) csrfInput.value = newToken;
 
@@ -398,7 +416,6 @@ document.addEventListener("DOMContentLoaded", () => {
           window.location.href = result.redirect_url;
         } else {
           showToast(result.message || "❌ Failed to save booking.");
-          console.log(result);
         }
       } catch (err) {
         console.error(err);

@@ -13,13 +13,13 @@
    breakpoints: {
     1082: {
         slidesPerView: 3,
-        spaceBetween: 30
+        spaceBetween: 10
     },
     768: {
         slidesPerView: 2,
-        spaceBetween: 30
+        spaceBetween: 10
     },
-    400: {
+    300: {
         slidesPerView: 1,
         spaceBetween: 0
     }

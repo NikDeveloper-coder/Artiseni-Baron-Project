@@ -1,6 +1,7 @@
 <?php namespace App\Controllers;
 
 use App\Models\PhysicalBookingTokenModel;
+use App\Models\PackageModel;
 use CodeIgniter\Controller;
 use CodeIgniter\I18n\Time;
 
@@ -39,6 +40,9 @@ class PhysicalBooking extends Controller
     // Physical booking page
     public function index()
     {
+
+        $packageModel = new PackageModel();
+        $data['packages'] = $packageModel->where('status', 'Approved')->findAll();
         $token = $this->request->getGet('token');
 
         // STEP 1: Access via QR
@@ -68,6 +72,6 @@ class PhysicalBooking extends Controller
             return view('errors/error');
         }
 
-        return view('physical_page/view');
+        return view('physical_page/view', $data);
     }
 }

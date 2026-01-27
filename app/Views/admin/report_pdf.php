@@ -159,9 +159,6 @@
     $totalEarnings = 0;
     $totalCommission = 0;
 
-    // If you want a single global date range, you can set these from controller:
-    // $reportStart = $reportStart ?? null;
-    // $reportEnd   = $reportEnd ?? null;
   ?>
 
   <div class="container">

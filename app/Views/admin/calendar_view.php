@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
             right: 'dayGridMonth,listWeek'
         },
 
-        events: '<?= site_url('public-calendar/bookings') ?>',
+        events: '<?= site_url('public-calendar-view/bookings') ?>',
 
         eventClick(info) {
             const p = info.event.extendedProps;

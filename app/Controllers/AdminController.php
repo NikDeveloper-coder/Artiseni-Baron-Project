@@ -26,7 +26,7 @@ class AdminController extends BaseController
     {
         $vendorModel = new VendorModel();
         $packageModel = new PackageModel();
-        $bookingModel = new \App\Models\BookingModels();
+        $bookingModel = new BookingModels();
         $list_package = [];
 
         $filter = $this->request->getGet('filter');
@@ -61,7 +61,7 @@ class AdminController extends BaseController
 
         $bookings = $builder->findAll();
 
-        $query = $packageModel->get();
+        $query = $packageModel->where('status','Approved')->get();
 
 
         // Get unique package names
@@ -69,14 +69,19 @@ class AdminController extends BaseController
             $list_package[] = $row->package_name;
         }
 
+        $totalEarnings = $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0;
+        
         $totalEarningsValue = $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0;
 
         $totalCommission = $totalEarningsValue * 0.10; // Assuming 10% commission
+        
+
+        $totalPackages = $packageModel->where('status','Approved')->countAllResults();
 
 
 
         $data = [
-            'totalPackages' => $packageModel->countAllResults(),
+            'totalPackages' => $totalPackages,
             'totalBookings' => $bookingModel->countAllResults(),
             'totalEarnings' => $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0,
             'totalCommission' => $totalCommission,
@@ -174,5 +179,10 @@ class AdminController extends BaseController
     {
         $data['title'] = 'Booking Calendar';
         return view('admin/calendar_view', $data);
+    }
+
+    public function carousel()
+    {
+        return view('admin/content/carousel_editor');
     }
 }

@@ -26,7 +26,7 @@ class AdminAuth extends BaseController
             return redirect()->back()->with('error', 'Email not found')->withInput();
         }
 
-        if ($admin['password'] === $password) {
+        if (password_verify($password, $admin['password'])) {
             // Set session data on successful login
             $session->set([
                 'admin_id' => $admin['admin_id'],

@@ -32,16 +32,9 @@ class VendorAuth extends BaseController
         }
 
         // ✅ 2) check password
-        if ($vendor['password'] !== $password) {
+        if (password_verify($password, $vendor['password'])) {
             return redirect()->back()
                 ->with('error', 'Invalid email or password')
-                ->withInput();
-        }
-
-        // ✅ 3) check verified
-        if ($vendor['status'] !== 'verified') {
-            return redirect()->back()
-                ->with('error', 'Your account is not verified by admin yet.')
                 ->withInput();
         }
 

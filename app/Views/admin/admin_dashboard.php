@@ -103,7 +103,6 @@
             <li><a href="<?= base_url('admin/navbar') ?>">Header</a></li>
             <li><a href="<?= base_url('admin/description') ?>">Description</a></li>
             <li><a href="<?= base_url('admin/card') ?>">Card</a></li>
-            <li><a href="<?= base_url('admin/book_now_section') ?>">Book Now Section</a></li>
             <li><a href="<?= base_url('admin/carousel') ?>">Carousel</a></li>
             <li><a href="<?= base_url('admin/media') ?>">Social Media</a></li>
 
@@ -111,6 +110,13 @@
           </ul>
 
           <div class="divider"></div>
+
+          <div class="text-xs font-semibold opacity-70 mb-2"> VENDOR MANAGEMENT</div"></div>
+          <ul class="menu bg-base-100 rounded-box">
+            <li><a href="<?= base_url('admin/vendor_register') ?>">Registration Vendor</a></li>
+          </ul>
+          <div class="divider"></div>
+
 
           <div class="text-xs font-semibold opacity-70 mb-2">SETTINGS</div>
           <ul class="menu bg-base-100 rounded-box">

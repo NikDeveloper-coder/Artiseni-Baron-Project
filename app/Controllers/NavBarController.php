@@ -182,7 +182,6 @@ class NavBarController extends BaseController
 
     // -----------------------------
     // Reorder nav items
-    // order_json = ["5","2","9",...]
     // -----------------------------
     public function reorderNav()
     {

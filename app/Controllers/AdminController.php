@@ -185,4 +185,39 @@ class AdminController extends BaseController
     {
         return view('admin/content/carousel_editor');
     }
+
+    public function vendor_register_view()
+    {
+        return view('admin/vendor_manage/register_vendor');
+    }
+
+    public function vendor_register(){
+
+        $vendorModel = new VendorModel();
+
+        $email = $this->request->getPost('email');
+
+        $existingVendor = $vendorModel
+            ->where('email', $email)
+            ->first();
+
+        if ($existingVendor) {
+            session()->setFlashdata('error', 'Email has been registered');
+            return redirect()->back()->withInput();
+        }else{
+
+            $vendorModel->insert([
+                'vendor_name' => $this->request->getPost('name'),
+                'email' => $this->request->getPost('email'),
+                'password' => $this->request->getPost('password'),
+                'phone' => $this->request->getPost('phone')
+            ]);
+
+        }
+
+
+        
+
+        return redirect()->to('/admin/vendor_register')->with('success', 'Vendor registered successfully.');
+    }   
 }

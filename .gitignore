@@ -1,3 +1,25 @@
 .env
 .env.*
 .env
+
+# =========================
+# CodeIgniter 4 writable
+# =========================
+
+/writable/*
+!/writable/.gitkeep
+
+!/writable/cache
+!/writable/cache/.gitkeep
+
+!/writable/logs
+!/writable/logs/.gitkeep
+
+!/writable/uploads
+!/writable/uploads/.gitkeep
+
+# Ignore logs & cache content
+/writable/logs/*
+/writable/cache/*
+/writable/session/*
+/writable/debugbar/*

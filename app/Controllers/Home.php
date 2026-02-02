@@ -9,6 +9,7 @@ use App\Models\CarouselImageModel;
 use App\Models\DescriptionModel;
 use App\Models\NavbarHeaderModel;
 use App\Models\NavbarItemModel;
+use App\Models\VendorModel;
 
 class Home extends BaseController
 {
@@ -21,6 +22,7 @@ class Home extends BaseController
         $headerModel = new NavbarHeaderModel();
         $itemModel   = new NavbarItemModel();
         $descriptionModel = new DescriptionModel();
+        $vendorModel = new VendorModel();
 
         $cards = $card_details_model->where('is_active', 1)->findAll();
         $settings = $card_settings_model->find(1);
@@ -49,13 +51,29 @@ class Home extends BaseController
 
         $description = $descriptionModel->where('id', 1)->first();
 
-        return view('main', ['cards' => $cards, 'settings' => $settings, 'social_media' => $social_media, 'carouselItems' => $carouselItems, 'header' => $header, 'navItems' => $navItems, 'description' => $description]);
+        $vendor = $vendorModel->select('vendor_name')->where('status', 'verified')->first();
+
+        return view('main', ['cards' => $cards, 'settings' => $settings, 'social_media' => $social_media, 'carouselItems' => $carouselItems, 'header' => $header, 'navItems' => $navItems, 'description' => $description, 'vendor' => $vendor]);
 
     }
 
-    public function packageBooking(): string
+    public function packageBooking($name_vendor): string
     {
         $packageModel = new PackageModel();
+
+        $vendorModel = new VendorModel();
+        $vendor = $vendorModel->where('status', 'approved')->findAll();
+
+        $name_vendor = $vendor['vendor_name'];
+
+        $data['vendor'] = $vendor;
+        $data['packages'] = $packageModel
+                            ->where('status','Approved')
+                            ->where('vendor_id', $vendor['id'])
+                            ->findAll();
+
+
+
         $data['packages'] = $packageModel->where('status', 'Approved')->findAll();
         return view('Discovery/packageBooking', $data);
 

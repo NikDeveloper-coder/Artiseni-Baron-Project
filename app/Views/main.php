@@ -199,7 +199,7 @@
     </h2>
 
     <p class="mb-6 text-xl">
-      Book your mangrove adventure today and experience nature like never beforesTEsts.
+      Book your mangrove adventure today and experience nature like never beforesTEstsss.
     </p>
 
     <a href="<?= site_url('packageBooking') ?>"

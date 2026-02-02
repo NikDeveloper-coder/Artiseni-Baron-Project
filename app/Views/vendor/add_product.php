@@ -95,7 +95,7 @@
                 <!-- What Included -->
                 <div class="form-control">
                     <label class="label">
-                        <span class="label-text font-medium">What Is Included</span>
+                        <span class="label-text font-medium">What Is Includeds</span>
                     </label>
                     <textarea
                         name="what_included"

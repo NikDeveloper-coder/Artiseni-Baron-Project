@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (result.success) {
           window.location.href = result.redirect_url;
         } else {
-          showToast(result.message || "❌ Failed to save booking.");
+          showToast(result.message || "❌ Failed to save bookingss");
         }
       } catch (err) {
         console.error(err);

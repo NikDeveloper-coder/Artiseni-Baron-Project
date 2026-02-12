@@ -200,24 +200,43 @@ class AdminController extends BaseController
         $existingVendor = $vendorModel
             ->where('email', $email)
             ->first();
+        
+        $existingName = $vendorModel
+            ->where('vendor_name', $this->request->getPost('name'))
+            ->first();
 
         if ($existingVendor) {
             session()->setFlashdata('error', 'Email has been registered');
+            return redirect()->back()->withInput();
+        }else if ($existingName) {
+            session()->setFlashdata('error', 'Vendor name has been registered');
             return redirect()->back()->withInput();
         }else{
 
             $vendorModel->insert([
                 'vendor_name' => $this->request->getPost('name'),
                 'email' => $this->request->getPost('email'),
-                'password' => $this->request->getPost('password'),
-                'phone' => $this->request->getPost('phone')
+                'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+                'phone_number' => $this->request->getPost('phone')
             ]);
 
         }
+        return redirect()->to('/admin/vendor_register')->with('success', 'Vendor registered successfully.');
+    } 
+    
+    public function vendor_card(){
+        return view('admin/vendor_manage/profile');
+    }
 
+    public function vendor_card_edit(){
+        $vendorModel = new VendorModel();
 
         
-
-        return redirect()->to('/admin/vendor_register')->with('success', 'Vendor registered successfully.');
-    }   
+    }
+    
+    public function vendor_manage(){
+        $vendorModel = new VendorModel();
+        $data['vendors'] = $vendorModel->findAll();
+        return view('admin/vendor_manage/manage_vendor', $data);
+    }
 }

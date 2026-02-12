@@ -64,36 +64,6 @@
               required>
           </div>
 
-          <!-- Email -->
-          <div class="form-control">
-            <label class="label">
-              <span class="label-text font-medium">Email</span>
-            </label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              class="input input-bordered"
-              value="<?= esc($vendor['email'] ?? '') ?>"
-              placeholder="vendor@email.com"
-              required>
-          </div>
-
-          <!-- Phone -->
-          <div class="form-control">
-            <label class="label">
-              <span class="label-text font-medium">Phone Number</span>
-            </label>
-            <input
-              id="phone"
-              type="tel"
-              name="phone"
-              class="input input-bordered"
-              value="<?= esc($vendor['phone'] ?? '') ?>"
-              placeholder="+60 12-345 6789"
-              required>
-          </div>
-
           <!-- Description -->
           <div class="form-control">
             <label class="label">
@@ -154,14 +124,6 @@
           <h2 id="previewBusinessName" class="card-title justify-center text-center w-full">
             <?= esc($vendor['business_name'] ?? 'Business Name') ?>
           </h2>
-
-          <p id="previewEmail" class="text-sm text-center opacity-80">
-            <?= esc($vendor['email'] ?? 'email@example.com') ?>
-          </p>
-
-          <p id="previewPhone" class="text-sm text-center opacity-80">
-            <?= esc($vendor['phone'] ?? '+60 12-345 6789') ?>
-          </p>
 
           <p id="previewDescription" class="text-sm text-center opacity-80 leading-relaxed">
             <?= esc($vendor['description'] ?? 'No description yet.') ?>

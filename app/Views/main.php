@@ -189,71 +189,143 @@
 </div>
 </section>
 
-
 <!-- Book Now Section -->
-<section id="book"
-  class="text-black text-center py-14 my-12 rounded-xl mx-6"
-  data-aos="fade-down"
-  data-aos-delay="150">
+<section id="book" class="py-14 my-12 mx-6" data-aos="fade-down" data-aos-delay="150">
+  <div class="max-w-7xl mx-auto">
 
-  <div class="card w-96 bg-base-100 shadow-xl rounded-2xl">
-    <figure class="px-4 pt-4">
-      <img
-        src="https://images.unsplash.com/photo-1629367494173-c78a56567877?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=927&q=80"
-        alt="Apple AirPods"
-        class="h-96 w-full object-cover rounded-xl" />
-    </figure>
-
-    <div class="card-body">
-      <h2 class="card-title justify-center text-center w-full">
-        Apple AirPods
-      </h2>
-
-      <div class="card-actions pt-2">
-        <button class="btn w-full bg-blue-500 hover:bg-blue-600 text-base">
-          Book Now
-        </button>
-      </div>
+    <!-- Title -->
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-slate-800">Book Now</h2>
+      <p class="mt-2 text-slate-500 text-sm">
+        Choose your trusted vendor and book instantly
+      </p>
     </div>
-<<<<<<< ours
-  </section>
 
+    <?php if (empty($vendor)): ?>
+      <div class="text-center text-slate-500 py-10">
+        No vendors available.
+      </div>
+    <?php else: ?>
 
-  <!-- Book Now Section -->
-  <section id="book"
-    class="text-black text-center py-14 my-12 rounded-xl mx-6"
-    data-aos="fade-down"
-    data-aos-delay="150">
+      <div class="relative">
 
-    <h2 class="text-4xl font-bold mb-3">
-      Ready to Experience Mangrove Tour?
-    </h2>
+        <!-- SCROLLER -->
+        <div
+          id="vendorScroller"
+          class="flex gap-6
+                 overflow-x-auto
+                 pb-6
+                 scroll-smooth
+                 snap-x snap-mandatory
+                 cursor-grab active:cursor-grabbing
+                 [-webkit-overflow-scrolling:touch]
+                 [scrollbar-width:none]
+                 [&::-webkit-scrollbar]:hidden">
 
-    <p class="mb-6 text-xl">
-      Book your mangrove adventure today and experience nature like never befores.
-    </p>
-||||||| ancestor
-  </section>
+          <?php foreach ($vendor as $v): ?>
+            <div class="snap-start shrink-0 w-[85%] sm:w-[360px]">
 
+              <!-- CARD -->
+              <div
+                class="bg-white border border-slate-200
+                       rounded-xl shadow-sm
+                       hover:shadow-md transition">
 
-  <!-- Book Now Section -->
-  <section id="book"
-    class="text-black text-center py-14 my-12 rounded-xl mx-6"
-    data-aos="fade-down"
-    data-aos-delay="150">
+                <!-- Image -->
+                <img
+                  src="<?= base_url("assets/images/png/static.png") ?>"
+                  alt="<?= esc($v['vendor_name'] ?? 'Vendor') ?>"
+                  loading="lazy"
+                  class="rounded-t-xl h-48 w-full object-cover" />
 
-    <h2 class="text-4xl font-bold mb-3">
-      Ready to Experience Mangrove Tour?
-    </h2>
+                <!-- Content -->
+                <div class="p-6 text-center">
 
-    <p class="mb-6 text-xl">
-      Book your mangrove adventure today and experience nature like never before.
-    </p>
-=======
+                  <!-- Badge -->
+                  <span
+                    class="inline-flex items-center
+                           bg-teal-100 text-teal-700
+                           text-xs font-medium
+                           px-2 py-0.5 rounded-full">
+                    Trusted Vendor
+                  </span>
+
+                  <!-- Title -->
+                  <h3 class="mt-3 mb-2 text-xl font-semibold text-slate-800">
+                    <?= esc($v['vendor_name'] ?? 'Unknown Vendor') ?>
+                  </h3>
+
+                  <p class="text-sm text-slate-500 mb-5">
+                    Fast booking • Verified partner
+                  </p>
+
+                  <!-- Buttons -->
+                  <div class="flex gap-3 justify-center">
+
+                    <a
+                      href="#"
+                      class="inline-flex items-center
+                             text-slate-700
+                             border border-slate-300
+                             hover:bg-slate-100
+                             font-medium rounded-lg
+                             text-sm px-4 py-2.5
+                             transition">
+                      Read more
+                    </a>
+
+                    <?php if (!session()->get('booking_channel') == 'physical'): ?>
+                    <a
+                      href="<?= site_url('packageBooking/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                      class="inline-flex items-center
+                             text-white bg-teal-500
+                             hover:bg-teal-600
+                             font-semibold rounded-lg
+                             text-sm px-4 py-2.5
+                             shadow-sm
+                             transition
+                             focus:outline-none
+                             focus-visible:ring-2
+                             focus-visible:ring-teal-400">
+                      Book Now
+                    </a>
+                    <?php else: ?>
+                    <a
+                      href="<?= site_url('packageBooking/physical/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                      class="inline-flex items-center
+                             text-white bg-teal-500
+                             hover:bg-teal-600
+                             font-semibold rounded-lg
+                             text-sm px-4 py-2.5
+                             shadow-sm
+                             transition
+                             focus:outline-none
+                             focus-visible:ring-2
+                             focus-visible:ring-teal-400">
+                      Book Now
+                    </a>
+                      
+                    <?php endif; ?>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+
+        </div>
+
+        <!-- Scroll Hint -->
+        <p class="mt-4 text-center text-sm text-slate-500 lg:hidden">
+          Tip: swipe left or right to see more
+        </p>
+
+      </div>
+    <?php endif; ?>
   </div>
->>>>>>> theirs
-
 </section>
+
+
 
 <!-- Carousel -->
 <section id="gallery" class="py-12">
@@ -298,80 +370,89 @@
   class="text-white text-center text-sm py-6"
   data-aos="fade-down"
   style="background: #023e8a">
-  <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2 justify-center">
-    <div class="md:flex md:justify-between md:items-start gap-8">
+  <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2 justify-center items-center">
+    <div class="w-full flex justify-center">
 
-      <!-- LOGO -->
-      <div class="md:w-1/4 flex justify-center md:justify-start">
-        <img
-          src="<?= base_url('assets/images/png/Logo CCB/CCB_White_NEW.png') ?>"
-          class="h-40 -translate-y-6"
-          alt="CCB Logo" />
-      </div>
+      <div
+        class="grid grid-cols-1 md:grid-cols-[auto_auto]
+         items-center justify-center
+         gap-6 md:gap-10
+         text-center md:pl-32">
 
-
-      <!-- LINKS -->
-      <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4 justify-center">
-
-        <div>
-          <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
-            Links
-          </h2>
-          <ul class="text-gray-300 font-medium">
-            <li class="mb-4">
-              <a href="<?= base_url('/') ?>" class="hover:underline hover:text-white">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="<?= site_url('packageBooking') ?>" class="hover:underline hover:text-white">
-                Book Now
-              </a>
-            </li>
-          </ul>
+        <!-- LOGO -->
+        <div class="flex items-center justify-center pl-12">
+          <img
+            src="<?= base_url('assets/images/png/Logo CCB/CCB_White_NEW.png') ?>"
+            class="h-40 -translate-y-4 md:-ml-12"
+            alt="CCB Logo" />
         </div>
 
-        <div>
-          <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
-            Follow us
-          </h2>
-          <ul class="text-gray-300 font-medium">
-            <li class="mb-4">
-              <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort' ?>" class="hover:underline hover:text-white">Facebook</a>
-            </li>
-            <li>
-              <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort' ?>" class="hover:underline hover:text-white">Instagram</a>
-            </li>
-          </ul>
+        <!-- LINKS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-6 justify-center">
+
+          <!-- LINKS -->
+          <div>
+            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+              Links
+            </h2>
+            <ul class="text-gray-300 font-medium">
+              <li class="mb-4">
+                <a href="<?= base_url('/') ?>" class="hover:underline hover:text-white">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="<?= site_url('packageBooking') ?>" class="hover:underline hover:text-white">
+                  Book Now
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- FOLLOW US -->
+          <div>
+            <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
+              Follow us
+            </h2>
+            <ul class="text-gray-300 font-medium">
+              <li class="mb-4">
+                <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort' ?>"
+                  class="hover:underline hover:text-white">
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort' ?>"
+                  class="hover:underline hover:text-white">
+                  Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- CONTACT -->
+          <div class="col-span-2 sm:col-span-1 text-center sm:mb-6">
+            <h2
+              class="mb-6 text-sm font-semibold uppercase
+                 inline-block border-b border-white pb-1 w-48">
+              Contact
+            </h2>
+            <ul class="text-gray-300 font-medium">
+              <li class="mb-4">
+                <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
+              </li>
+              <li class="mb-8">
+                <a href="#" class="hover:underline hover:text-white">Email</a>
+              </li>
+            </ul>
+          </div>
+
         </div>
-
-        <div class="col-span-2 sm:col-span-1 text-center sm:mb-6">
-          <h2
-            class="mb-6 text-sm font-semibold uppercase
-         inline-block
-         border-b border-white
-         pb-1
-         w-48
-         text-center">
-            Contact
-          </h2>
-
-
-          <ul class="text-gray-300 font-medium">
-            <li class="mb-4">
-              <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
-            </li>
-            <li class="mb-8">
-              <a href="#" class="hover:underline hover:text-white">Email</a>
-            </li>
-          </ul>
-        </div>
-
-
-
 
       </div>
     </div>
+
+
 
     <!-- PAYMENT METHOD -->
     <div class="max-w-8xl mx-auto">

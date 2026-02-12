@@ -10,7 +10,8 @@ use CodeIgniter\Router\RouteCollection;
 // Public
 // ==================================================
 $routes->get('/', 'Home::index');
-$routes->get('booking/(:segment)', 'Home::packageBooking/$1');
+$routes->get('packageBooking/(:segment)', 'Home::packageBooking/$1');
+$routes->get('detail', 'Home::detail');
 
 
 // ==================================================
@@ -71,6 +72,8 @@ $routes->group('admin', function ($routes) {
     // Vendor Registration
     $routes->get('vendor_register', 'AdminController::vendor_register_view');
     $routes->post('vendor_save', 'AdminController::vendor_register');
+    $routes->get('vendor_card', 'AdminController::vendor_card');
+    $routes->get('vendor_manage', 'AdminController::vendor_manage');
 
     // Cards
     $routes->get('card', 'CardController::index');
@@ -135,3 +138,6 @@ $routes->group('public-calendar-view', function ($routes) {
 // ==================================================
 $routes->get('physical-booking', 'PhysicalBooking::index');
 $routes->get('generate-physical-token', 'PhysicalBooking::generateToken');
+$routes->get('packageBooking/physical/(:segment)', 'PhysicalBooking::index/$1');
+
+

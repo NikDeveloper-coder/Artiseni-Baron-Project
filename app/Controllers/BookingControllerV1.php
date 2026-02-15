@@ -167,27 +167,6 @@ class BookingControllerV1 extends BaseController
         $booking = $bookingModel->find($bookingId);
         if (!$booking) return "Booking not found!";
 
-        // Check Billplz API to update status
-        $apiKey = $this->billplz->collections['packageA']['api_key'];
-        $billId = $booking['bill_id'];
-        $url    = "https://www.billplz-sandbox.com/api/v3/bills/{$billId}";
-
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_USERPWD        => $apiKey . ":",
-            CURLOPT_SSL_VERIFYPEER => false,
-        ]);
-
-        $result = curl_exec($ch);
-        if (!curl_errno($ch)) {
-            $bill = json_decode($result, true);
-            $status = (isset($bill['paid']) && $bill['paid']) ? 'paid' : 'failed';
-            $bookingModel->update($bookingId, ['status' => $status]);
-            $booking['status'] = $status;
-        }
-        curl_close($ch);
-
         // ✅ Send emails only once if paid
         if ($booking['status'] === 'paid' && empty($booking['email_sent'])) {
             $customerEmailLog = $this->emailService->sendCustomerEmail($booking);
@@ -198,9 +177,7 @@ class BookingControllerV1 extends BaseController
         }
 
         return view('notification/thank_you', [
-            'booking' => $booking,
-            'bill'    => $bill ?? [],
-
+            'booking' => $booking
         ]);
     }
 }

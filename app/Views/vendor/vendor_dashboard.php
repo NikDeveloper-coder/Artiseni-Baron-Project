@@ -107,7 +107,9 @@
           <div class="divider"></div>
 
           <div class="text-xs font-semibold opacity-70 mb-2">SETTINGS</div>
+
           <ul class="menu bg-base-100 rounded-box">
+            <li><a href="<?= base_url('vendor/profile') ?>">Profile</a></li>
             <li><a class="text-error" href="<?= base_url('vendor/logout') ?>">Logout</a></li>
           </ul>
         </div>

@@ -11,6 +11,8 @@
 
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" href="<?= base_url('assets/images/png/Logo CCB/CCB Color.png') ?>">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
@@ -143,7 +145,7 @@
   echo $settings['id'];
   ?>
 
-<!--Card Section--!>
+  <!--Card Section--!>
   <section class="p-6 bg-cover text-center" id="<?= esc($sid) ?>" style="<?= $sectionStyle ?>">
     <h3 class="text-4xl font-bold mb-6" data-aos="fade-up" style="color: <?= esc($titleColor) ?>;">
       <?= esc($title) ?>
@@ -182,98 +184,213 @@
         <?php endforeach; ?>
       <?php else: ?>
         <!-- fallback if no cards -->
-        <div class="text-sm text-gray-500">No cards configured yet.</div>
-      <?php endif; ?>
+  <div class="text-sm text-gray-500">No cards configured yet.</div>
+<?php endif; ?>
+</div>
+</section>
+
+<!-- Book Now Section -->
+<section id="book" class="py-14 my-12 mx-6" data-aos="fade-down" data-aos-delay="150">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Title -->
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-slate-800">Book Now</h2>
+      <p class="mt-2 text-slate-500 text-sm">
+        Choose your trusted vendor and book instantly
+      </p>
     </div>
-  </section>
 
+    <?php if (empty($vendor)): ?>
+      <div class="text-center text-slate-500 py-10">
+        No vendors available.
+      </div>
+    <?php else: ?>
 
-  <!-- Book Now Section -->
-  <section id="book"
-    class="text-black text-center py-14 my-12 rounded-xl mx-6"
-    data-aos="fade-down"
-    data-aos-delay="150">
+      <div class="relative">
 
-    <h2 class="text-4xl font-bold mb-3">
-      Ready to Experience Mangrove Tour?
-    </h2>
+        <!-- SCROLLER -->
+        <div
+          id="vendorScroller"
+          class="flex gap-6
+                 overflow-x-auto
+                 pb-6
+                 scroll-smooth
+                 snap-x snap-mandatory
+                 cursor-grab active:cursor-grabbing
+                 [-webkit-overflow-scrolling:touch]
+                 [scrollbar-width:none]
+                 [&::-webkit-scrollbar]:hidden">
 
-    <p class="mb-6 text-xl">
-      Book your mangrove adventure today and experience nature like never beforesTEstsss.
-    </p>
+          <?php foreach ($vendor as $v): ?>
+            <div class="snap-start shrink-0 w-[85%] sm:w-[360px]">
 
-    <a href="<?= site_url('packageBooking') ?>"
-      class="block w-full max-w-xs mx-auto
-          bg-blue-400 text-black font-bold
-          px-6 py-4 text-base
-          sm:px-54 sm:py-5 sm:text-lg
-          rounded-lg
-          hover:bg-blue-900 hover:text-white
-          transition duration-300
-          text-center">
-      Book Now
-    </a>
+              <!-- CARD -->
+              <div
+                class="bg-white border border-slate-200
+                       rounded-xl shadow-sm
+                       hover:shadow-md transition">
 
-  </section>
+                <!-- Image -->
+                <img
+                  src="<?= base_url("assets/images/png/static.png") ?>"
+                  alt="<?= esc($v['vendor_name'] ?? 'Vendor') ?>"
+                  loading="lazy"
+                  class="rounded-t-xl h-48 w-full object-cover" />
 
-  <!-- Carousel -->
-  <section id="gallery" class="py-12">
-    <div class="w-full relative">
-      <div class="swiper multiple-slide-carousel swiper-container relative">
-        <div class="swiper-wrapper mb-16">
+                <!-- Content -->
+                <div class="p-6 text-center">
 
-          <?php if (!empty($carouselItems)): ?>
-            <?php foreach ($carouselItems as $it): ?>
-              <div class="swiper-slide">
-                <div class="rounded-2xl h-96 flex justify-center items-center">
-                  <img
-                    src="<?= esc($it['image_url']) ?>"
-                    alt="<?= esc($it['alt_text'] ?? '') ?>"
-                    class="rounded-2xl h-96 object-cover w-full"
-                    loading="lazy" />
+                  <!-- Badge -->
+                  <span
+                    class="inline-flex items-center
+                           bg-teal-100 text-teal-700
+                           text-xs font-medium
+                           px-2 py-0.5 rounded-full">
+                    Trusted Vendor
+                  </span>
+
+                  <!-- Title -->
+                  <h3 class="mt-3 mb-2 text-xl font-semibold text-slate-800">
+                    <?= esc($v['vendor_name'] ?? 'Unknown Vendor') ?>
+                  </h3>
+
+                  <p class="text-sm text-slate-500 mb-5">
+                    Fast booking • Verified partner
+                  </p>
+
+                  <!-- Buttons -->
+                  <div class="flex gap-3 justify-center">
+
+                    <a
+                      href="#"
+                      class="inline-flex items-center
+                             text-slate-700
+                             border border-slate-300
+                             hover:bg-slate-100
+                             font-medium rounded-lg
+                             text-sm px-4 py-2.5
+                             transition">
+                      Read more
+                    </a>
+
+                    <?php if (!session()->get('booking_channel') == 'physical'): ?>
+                    <a
+                      href="<?= site_url('packageBooking/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                      class="inline-flex items-center
+                             text-white bg-teal-500
+                             hover:bg-teal-600
+                             font-semibold rounded-lg
+                             text-sm px-4 py-2.5
+                             shadow-sm
+                             transition
+                             focus:outline-none
+                             focus-visible:ring-2
+                             focus-visible:ring-teal-400">
+                      Book Now
+                    </a>
+                    <?php else: ?>
+                    <a
+                      href="<?= site_url('packageBooking/physical/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                      class="inline-flex items-center
+                             text-white bg-teal-500
+                             hover:bg-teal-600
+                             font-semibold rounded-lg
+                             text-sm px-4 py-2.5
+                             shadow-sm
+                             transition
+                             focus:outline-none
+                             focus-visible:ring-2
+                             focus-visible:ring-teal-400">
+                      Book Now
+                    </a>
+                      
+                    <?php endif; ?>
+
+                  </div>
                 </div>
               </div>
-            <?php endforeach; ?>
-          <?php else: ?>
-            <!-- fallback if no images in DB -->
-            <div class="swiper-slide">
-              <div class="rounded-2xl h-96 flex justify-center items-center bg-base-200">
-                <span class="text-gray-500 text-sm">No carousel images yet.</span>
-              </div>
             </div>
-          <?php endif; ?>
+          <?php endforeach; ?>
 
         </div>
+
+        <!-- Scroll Hint -->
+        <p class="mt-4 text-center text-sm text-slate-500 lg:hidden">
+          Tip: swipe left or right to see more
+        </p>
+
+      </div>
+    <?php endif; ?>
+  </div>
+</section>
+
+
+
+<!-- Carousel -->
+<section id="gallery" class="py-12">
+  <div class="w-full relative">
+    <div class="swiper multiple-slide-carousel swiper-container relative">
+      <div class="swiper-wrapper mb-16">
+
+        <?php if (!empty($carouselItems)): ?>
+          <?php foreach ($carouselItems as $it): ?>
+            <div class="swiper-slide">
+              <div class="rounded-2xl h-96 flex justify-center items-center">
+                <img
+                  src="<?= esc($it['image_url']) ?>"
+                  alt="<?= esc($it['alt_text'] ?? '') ?>"
+                  class="rounded-2xl h-96 object-cover w-full"
+                  loading="lazy" />
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <!-- fallback if no images in DB -->
+          <div class="swiper-slide">
+            <div class="rounded-2xl h-96 flex justify-center items-center bg-base-200">
+              <span class="text-gray-500 text-sm">No carousel images yet.</span>
+            </div>
+          </div>
+        <?php endif; ?>
+
       </div>
     </div>
-
-
-  </section>
-
-
   </div>
-  </section>
-  <!-- Footer -->
-  <footer
-    id="footer"
-    class="text-white text-center text-sm py-6"
-    data-aos="fade-down"
-    style="background: #023e8a">
-    <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2 justify-center">
-      <div class="md:flex md:justify-between md:items-start gap-8">
+
+
+</section>
+
+
+</div>
+</section>
+<!-- Footer -->
+<footer
+  id="footer"
+  class="text-white text-center text-sm py-6"
+  data-aos="fade-down"
+  style="background: #023e8a">
+  <div class="mx-auto w-full max-w-7xl px-4 py-4 lg:py-2 justify-center items-center">
+    <div class="w-full flex justify-center">
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-[auto_auto]
+         items-center justify-center
+         gap-6 md:gap-10
+         text-center md:pl-32">
 
         <!-- LOGO -->
-        <div class="md:w-1/4 flex justify-center md:justify-start">
+        <div class="flex items-center justify-center pl-12">
           <img
             src="<?= base_url('assets/images/png/Logo CCB/CCB_White_NEW.png') ?>"
-            class="h-40 -translate-y-6"
+            class="h-40 -translate-y-4 md:-ml-12"
             alt="CCB Logo" />
         </div>
 
-
         <!-- LINKS -->
-        <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 md:w-3/4 justify-center">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-6 justify-center">
 
+          <!-- LINKS -->
           <div>
             <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
               Links
@@ -292,32 +409,34 @@
             </ul>
           </div>
 
+          <!-- FOLLOW US -->
           <div>
             <h2 class="mb-6 text-sm font-semibold uppercase border-b border-white pb-1">
               Follow us
             </h2>
             <ul class="text-gray-300 font-medium">
               <li class="mb-4">
-                <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort' ?>" class="hover:underline hover:text-white">Facebook</a>
+                <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort' ?>"
+                  class="hover:underline hover:text-white">
+                  Facebook
+                </a>
               </li>
               <li>
-                <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort' ?>" class="hover:underline hover:text-white">Instagram</a>
+                <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort' ?>"
+                  class="hover:underline hover:text-white">
+                  Instagram
+                </a>
               </li>
             </ul>
           </div>
 
+          <!-- CONTACT -->
           <div class="col-span-2 sm:col-span-1 text-center sm:mb-6">
             <h2
               class="mb-6 text-sm font-semibold uppercase
-         inline-block
-         border-b border-white
-         pb-1
-         w-48
-         text-center">
+                 inline-block border-b border-white pb-1 w-48">
               Contact
             </h2>
-
-
             <ul class="text-gray-300 font-medium">
               <li class="mb-4">
                 <a href="#" class="hover:underline hover:text-white">Whatsapp</a>
@@ -328,85 +447,86 @@
             </ul>
           </div>
 
-
-
-
-        </div>
-      </div>
-
-      <!-- PAYMENT METHOD -->
-      <div class="max-w-8xl mx-auto">
-        <h2 class="mb-8 text-center text-sm font-semibold uppercase border-b border-white pb-1">
-          Payment Methods
-        </h2>
-
-        <div class="flex flex-wrap justify-center gap-6 mt-4">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>" class="h-12 rounded-lg" alt="FPX">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>" class="h-12 rounded-lg" alt="Maybank QRPay">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>" class="h-12 rounded-lg" alt="TNG">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>" class="h-12 rounded-lg" alt="Boost">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>" class="h-12 rounded-lg" alt="GrabPay">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>" class="h-12 rounded-lg" alt="Grab PayLater">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>" class="h-12 rounded-lg" alt="ShopeePay">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>" class="h-12 rounded-lg" alt="Mastercard">
-          <img src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>" class="h-12 rounded-lg" alt="Visa">
-        </div>
-      </div>
-
-
-
-      <hr
-        class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
-
-      <div
-        class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight">
-        <!-- Logo + Company Info -->
-        <div class="flex flex-col items-center sm:items-start mb-4 sm:mb-0">
-          <img
-            src="<?= base_url('assets/images/png/Logo CCB/De Baron Holiday.png') ?>"
-            alt="Cuti Cuti Baron Logo"
-            class="h-20 mb-2" />
-
-          <span class="text-center sm:text-left block">
-            Operated by:<br />
-            DE BARON HOLIDAYS SDN BHD<br />
-            855648-A (KPL/LN 6195)<br />
-          </span>
-        </div>
-        <div class="flex justify-center mt-4 sm:justify-start sm:mt-0">
-          <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort/' ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <img src="<?= base_url('assets/images/png/link/Facebook.png') ?>" alt="Facebook" class="w-16 h-12 hover:opacity-80" />
-          </a>
-
-          <a href="<?= $social_media['tiktok'] ?? 'https://www.tiktok.com/@malibestresort' ?>" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-            <img src="<?= base_url('assets/images/png/link/Tiktok.png') ?>" alt="TikTok" class="w-16 h-12 hover:opacity-80" />
-          </a>
-
-          <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort/' ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <img src="<?= base_url('assets/images/png/link/Instagram.png') ?>" alt="Instagram" class="w-16 h-12 hover:opacity-80" />
-          </a>
-
-          <a href="<?= $social_media['youtube'] ?? 'https://www.youtube.com/@malibestresort3930' ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <img src="<?= base_url('assets/images/png/link/Youtube.png') ?>" alt="YouTube" class="w-16 h-12 hover:opacity-80" />
-          </a>
         </div>
 
       </div>
     </div>
-    <div class="mt-auto pt-4">
-      <p class="text-center text-xs text-white">
-        © Copyright <?= date('Y') ?> Developed by Artiseni Sdn Bhd
-      </p>
+
+
+
+    <!-- PAYMENT METHOD -->
+    <div class="max-w-8xl mx-auto">
+      <h2 class="mb-8 text-center text-sm font-semibold uppercase border-b border-white pb-1">
+        Payment Methods
+      </h2>
+
+      <div class="flex flex-wrap justify-center gap-6 mt-4">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/FPX.png') ?>" class="h-12 rounded-lg" alt="FPX">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MAYBANKQRPAY.png') ?>" class="h-12 rounded-lg" alt="Maybank QRPay">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/TNG.png') ?>" class="h-12 rounded-lg" alt="TNG">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/BOOST.png') ?>" class="h-12 rounded-lg" alt="Boost">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/GRABPAY.png') ?>" class="h-12 rounded-lg" alt="GrabPay">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/PAYLATERGRAB.png') ?>" class="h-12 rounded-lg" alt="Grab PayLater">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/SHOPEEPAY.png') ?>" class="h-12 rounded-lg" alt="ShopeePay">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/MASTERCARD.png') ?>" class="h-12 rounded-lg" alt="Mastercard">
+        <img src="<?= base_url('assets/images/png/LogoPaymentMethod/VISA.png') ?>" class="h-12 rounded-lg" alt="Visa">
+      </div>
     </div>
 
-  </footer>
 
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="<?= base_url('assets/js/script.js') ?>"></script>
-  <script src="<?= base_url('assets/js/carousel.js') ?>"></script>
-  <script src="<?= base_url('assets/js/MobileMenu.js') ?>"></script>
+    <hr
+      class="my-6 border-gray-200 sm:mx-auto dark:border-white lg:my-8" />
+
+    <div
+      class="sm:flex sm:items-center sm:justify-between text-gray-300 text-xs leading-tight">
+      <!-- Logo + Company Info -->
+      <div class="flex flex-col items-center sm:items-start mb-4 sm:mb-0">
+        <img
+          src="<?= base_url('assets/images/png/Logo CCB/De Baron Holiday.png') ?>"
+          alt="Cuti Cuti Baron Logo"
+          class="h-20 mb-2" />
+
+        <span class="text-center sm:text-left block">
+          Operated by:<br />
+          DE BARON HOLIDAYS SDN BHD<br />
+          855648-A (KPL/LN 6195)<br />
+        </span>
+      </div>
+      <div class="flex justify-center mt-4 sm:justify-start sm:mt-0">
+        <a href="<?= $social_media['facebook'] ?? 'https://www.facebook.com/malibestresort/' ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <img src="<?= base_url('assets/images/png/link/Facebook.png') ?>" alt="Facebook" class="w-16 h-12 hover:opacity-80" />
+        </a>
+
+        <a href="<?= $social_media['tiktok'] ?? 'https://www.tiktok.com/@malibestresort' ?>" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <img src="<?= base_url('assets/images/png/link/Tiktok.png') ?>" alt="TikTok" class="w-16 h-12 hover:opacity-80" />
+        </a>
+
+        <a href="<?= $social_media['instagram'] ?? 'https://www.instagram.com/malibestresort/' ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="<?= base_url('assets/images/png/link/Instagram.png') ?>" alt="Instagram" class="w-16 h-12 hover:opacity-80" />
+        </a>
+
+        <a href="<?= $social_media['youtube'] ?? 'https://www.youtube.com/@malibestresort3930' ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <img src="<?= base_url('assets/images/png/link/Youtube.png') ?>" alt="YouTube" class="w-16 h-12 hover:opacity-80" />
+        </a>
+      </div>
+
+    </div>
+  </div>
+  <div class="mt-auto pt-4">
+    <p class="text-center text-xs text-white">
+      © Copyright <?= date('Y') ?> Developed by Artiseni Sdn Bhd
+    </p>
+  </div>
+
+</footer>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="<?= base_url('assets/js/script.js') ?>"></script>
+<script src="<?= base_url('assets/js/carousel.js') ?>"></script>
+<script src="<?= base_url('assets/js/MobileMenu.js') ?>"></script>
 
 </body>
 

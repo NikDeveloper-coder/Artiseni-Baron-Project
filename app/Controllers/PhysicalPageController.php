@@ -167,6 +167,7 @@ class PhysicalPageController extends BaseController
             $customerEmailLog = $this->emailService->sendCustomerEmail($booking);
             $adminEmailLog    = $this->emailService->sendAdminEmail($booking);
             $bookingModel->update($bookingId, ['email_sent' => 1]);
+            session()->remove('booking_channel');
 
         } else {
             $consoleLogs = "<script>console.log('Booking not yet paid or emails already sent.');</script>";

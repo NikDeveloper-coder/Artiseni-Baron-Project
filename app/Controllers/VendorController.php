@@ -308,4 +308,8 @@ class VendorController extends BaseController
 
         return redirect()->back();
     }
+
+    function profile(){
+        return view('vendor/profile');
+    }
 }

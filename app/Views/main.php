@@ -263,7 +263,7 @@
                   <div class="flex gap-3 justify-center">
 
                     <a
-                      href="#"
+                      href="<?= site_url('detail/' . urlencode($v['vendor_name'] ?? '')) ?>"
                       class="inline-flex items-center
                              text-slate-700
                              border border-slate-300

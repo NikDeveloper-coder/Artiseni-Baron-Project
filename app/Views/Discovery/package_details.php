@@ -59,6 +59,11 @@
             Home
             <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
           </a>
+          <a href="<?= site_url('packageBooking/' . $vendor['vendor_name']) ?>"
+            class="text-xl nav-item relative font-semibold transition duration-300 group text-white">
+            Book Now
+            <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+          </a>
         <?php else: ?>
           <?php foreach ($nav as $item): ?>
             <a href="<?= esc($item['link']) ?>"
@@ -123,8 +128,7 @@
 
     <div class="relative max-w-7xl mx-auto px-4 py-16 lg:py-24">
       <div class="max-w-3xl">
-        <div class="badge badge-outline text-white border-white/50">Discovery</div>
-        <h1 class="mt-4 text-4xl lg:text-5xl font-bold text-white">Mangrove Tour</h1>
+        <h1 class="mt-4 text-4xl lg:text-5xl font-bold text-white"><?= esc($vendor['vendor_name']) ?></h1>
         <p class="mt-4 text-white/90 text-lg leading-relaxed">
           Explore the wonders of Kilim Geoforest Park — breathtaking landscapes, bat & crocodile caves,
           eagle watching, and swimming at a private beach. Choose from private or shared packages,

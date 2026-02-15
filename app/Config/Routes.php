@@ -11,7 +11,7 @@ use CodeIgniter\Router\RouteCollection;
 // ==================================================
 $routes->get('/', 'Home::index');
 $routes->get('packageBooking/(:segment)', 'Home::packageBooking/$1');
-$routes->get('detail', 'Home::detail');
+$routes->get('detail/(:segment)', 'Home::detail/$1');
 
 
 // ==================================================

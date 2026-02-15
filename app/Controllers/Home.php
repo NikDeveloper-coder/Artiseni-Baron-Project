@@ -84,56 +84,23 @@ class Home extends BaseController
 
 
 
-    public function detail(): string
+    public function detail($name_vendor): string
     {
 
         $packageModel = new PackageModel();
-        $carouselModel = new CarouselImageModel();
-        $socialMediaModel = new SocialMediaModel();
-        $card_details_model = new CardDetailsModel();
-        $card_settings_model = new CardSettingModel();
-        $headerModel = new NavbarHeaderModel();
-        $itemModel   = new NavbarItemModel();
-        $descriptionModel = new DescriptionModel();
         $vendorModel = new VendorModel();
 
-        $cards = $card_details_model->where('is_active', 1)->findAll();
-        $settings = $card_settings_model->find(1);
+        $vendor = $vendorModel
+            ->where('vendor_name', $name_vendor)
+            ->where('status', 'verified')
+            ->first();
 
-        $social_media = $socialMediaModel->findAll();
-        $social_media['social_media'] = $social_media;
-
-        $header = $headerModel->find(1);
-        if (!$header) {
-            $header = [
-                'brand_title' => 'Cuti Cuti Baron',
-                'logo_url'    => null,
-                'video_url'   => null,
-            ];
+        if (!$vendor) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException('Vendor not found');
         }
 
-        $navItems = $itemModel
-            ->orderBy('sort_order', 'ASC')
-            ->findAll();
-
-        $carouselItems = $carouselModel
-            ->where('is_active', 1)
-            ->orderBy('sort_order', 'ASC')
-            ->findAll();
-
-        $description = $descriptionModel->where('id', 1)->first();
-
-        $vendor = $vendorModel->select('vendor_name')->where('status', 'verified')->first();
-
-        $data['cards'] = $cards;
-        $data['settings'] = $settings;
-        $data['social_media'] = $social_media;
-        $data['carouselItems'] = $carouselItems;
-        $data['header'] = $header;
-        $data['navItems'] = $navItems;
-        $data['description'] = $description;
         $data['vendor'] = $vendor;
-        $data['packages'] = $packageModel->where('status', 'Approved')->findAll();
+        $data['packages'] = $packageModel->where('status', 'Approved')->where('vendor_id', $vendor['vendor_id'])->findAll();
 
         return view('Discovery/package_details', $data);
     }

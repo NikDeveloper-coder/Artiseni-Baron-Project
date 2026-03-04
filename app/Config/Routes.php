@@ -12,7 +12,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 $routes->get('packageBooking/(:segment)', 'Home::packageBooking/$1');
 $routes->get('detail/(:segment)', 'Home::detail/$1');
-
+$routes->get('terms', 'Home::terms');
 
 // ==================================================
 // Vendor Auth
@@ -33,7 +33,7 @@ $routes->group('vendor', function ($routes) {
     $routes->get('calendar', 'VendorController::calendars');
     $routes->get('calendarData', 'VendorController::calendarData');
     $routes->get('statistic', 'VendorController::statistics');
-    $routes->get('profile', 'VendorController::profile');
+    $routes->get('profile', 'aVendorController::profile');
 
     // Products
     $routes->get('add_product', 'VendorController::add_product');

@@ -104,4 +104,8 @@ class Home extends BaseController
 
         return view('Discovery/package_details', $data);
     }
+
+    public function terms(){
+        return view('Discovery/termcondition');
+    }
 }

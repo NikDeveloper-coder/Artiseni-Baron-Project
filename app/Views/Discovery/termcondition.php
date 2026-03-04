@@ -23,62 +23,6 @@
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto px-6 py-10 space-y-12">
 
-        <!-- Hotel Policy & Booking Conditions -->
-        <section class="bg-white rounded-2xl shadow-lg p-8 border-2 border-blue-200">
-            <h2 class="text-2xl font-bold text-blue-900 mb-4">Hotel Policy & Booking Conditions</h2>
-
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-xl font-semibold text-blue-800">Hotel Policy</h3>
-                    <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
-                        <li>Pets are not allowed.</li>
-                        <li>Free Wi-Fi available in the lobby only.</li>
-                        <li>No corporate rates available.</li>
-                        <li>Rates may change without notice.</li>
-                        <li>Children under 12 sharing with parents stay free.</li>
-                        <li>Reservations must be guaranteed by card or deposit.</li>
-                        <li>Rates are in MYR and do not include breakfast.</li>
-                        <li>Late check-out incurs additional charges.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-semibold text-blue-800">Cancellation Policy</h3>
-                    <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
-                        <li>No refunds for cancellations or no-shows.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-semibold text-blue-800">Booking Conditions</h3>
-                    <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
-                        <li>Deposit of 1 night required to secure booking.</li>
-                        <li>Special requests subject to availability only.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                    <h3 class="text-xl font-semibold text-red-500  mb-2">Important Tax Information (Langkawi)</h3>
-                    <p class="text-gray-700">Government taxes are not included and are payable upon check-in:</p>
-                    <ol class="list-decimal list-inside space-y-1 mt-2 text-gray-700">
-                        <li><b>Tourism Tax</b>: RM10 per room per night (foreign guests).</li>
-                        <li><b>Heritage Tax</b>: RM3 per room per night (all guests).</li>
-                    </ol>
-                    <p class="mt-2 text-gray-700">Taxes payable in cash only.</p>
-                </div>
-
-                <div>
-                    <h3 class="text-xl font-semibold text-blue-800">Security Key Deposit</h3>
-                    <p class="text-gray-700 mt-2">
-                        A refundable RM100 deposit is collected upon check‑in. Returned at check‑out if key is in good condition.
-                        Lost or damaged keys will forfeit the deposit.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!--img here-->
-
         <!-- Outdoor Activities & Tours -->
         <section class="bg-white rounded-2xl shadow-lg p-8 border-2 border-blue-200">
             <h2 class="text-2xl font-bold text-blue-800 mb-4">Outdoor Activities & Tour Policies</h2>
@@ -116,9 +60,71 @@
                         <a href="mailto:cuticutibaron@gmail.com" class="text-blue-800 underline">cuticutibaron@gmail.com</a>.
                     </p>
                 </div>
-            </div>  
+            </div>
         </section>
+
+
+        <!-- Privacy Policy -->
+        <section class="bg-white rounded-2xl shadow-lg p-8 border-2 border-blue-200">
+            <h2 class="text-2xl font-bold text-blue-900 mb-4">Privacy Policy</h2>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-blue-800">Information Collection</h3>
+                    <p class="text-gray-700 mt-2 text-justify">
+                        We collect information from you when you book a tour on our site.
+                        This includes your name, email address, phone number, and payment details.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-blue-800">Use of Information</h3>
+                    <p class="text-gray-700 mt-2">The information we collect is used to:</p>
+                    <ul class="list-disc list-inside space-y-1 mt-2 text-gray-700">
+                        <li>Process your tour bookings and payments.</li>
+                        <li>Send you confirmation emails and pick-up details.</li>
+                        <li>Improve our customer service and website experience.</li>
+                    </ul>
+
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-blue-800">Data Protections</h3>
+                    <p class="text-gray-700 mt-2 text-justify">
+                        We implement a variety of security measures to maintain the safety of your personal information.
+                        All sensitive/credit information is transmitted via Secure Socket Layer (SSL) technology and then encrypted
+                        into our payment provider's (Billplz) database only to be accessible by those authorized with special access rights to such systems.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-blue-800">Disclosure to Third Parties</h3>
+                    <p class="text-gray-700 mt-2 text-justify">
+                        We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties. 
+                        This does not include trusted third parties who assist us in operating our website and conducting 
+                        our business (such as Billplz for payment processing), so long as those parties agree to keep this information confidential.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-blue-800">Consent</h3>
+                    <p class="text-gray-700 mt-2">
+                        By using our site, you consent to our website's privacy policy.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
     </main>
+    <!-- FOOTER -->
+    <section>
+        <?= $this->renderSection('content') ?>
+        <?= $this->include('footer/footer') ?>
+    </section>
+
+
 </body>
 
 </html>

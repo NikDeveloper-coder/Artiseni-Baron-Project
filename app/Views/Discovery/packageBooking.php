@@ -56,7 +56,7 @@
   </header>
 
   <!-- Package section -->
-  <section class="py-10" data-aos="fade-up" style="box-shadow: 10px 10px 5px lightblue;">
+  <section class="py-10" data-aos="fade-up">
     <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
       <!-- Left Section: Options -->

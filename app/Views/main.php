@@ -145,7 +145,7 @@
   echo $settings['id'];
   ?>
 
-  <!--Card Section--!>
+  <!--Card Section-->
   <section class="p-6 bg-cover text-center" id="<?= esc($sid) ?>" style="<?= $sectionStyle ?>">
     <h3 class="text-4xl font-bold mb-6" data-aos="fade-up" style="color: <?= esc($titleColor) ?>;">
       <?= esc($title) ?>
@@ -183,36 +183,36 @@
 
         <?php endforeach; ?>
       <?php else: ?>
-        <!- fallback if no cards -->
-  <div class="text-sm text-gray-500">No cards configured yet.</div>
-<?php endif; ?>
-</div>
-</section>
-
-<!-- Book Now Section -->
-<section id="book" class="py-14 my-12 mx-6" data-aos="fade-down" data-aos-delay="150">
-  <div class="max-w-7xl mx-auto">
-
-    <!-- Title -->
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-bold text-slate-800">Book Now</h2>
-      <p class="mt-2 text-slate-500 text-sm">
-        Choose your trusted vendor and book instantly
-      </p>
+        <!-- fallback if no cards -->
+        <div class="text-sm text-gray-500">No cards configured yet.</div>
+      <?php endif; ?>
     </div>
+  </section>
 
-    <?php if (empty($vendor)): ?>
-      <div class="text-center text-slate-500 py-10">
-        No vendors available.
+  <!-- Book Now Section -->
+  <section id="book" class="my-12 mx-6" data-aos="fade-down" data-aos-delay="150">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Title -->
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-slate-800">Book Now</h2>
+        <p class="mt-2 text-slate-500 text-sm">
+          Choose your trusted vendor and book instantly
+        </p>
       </div>
-    <?php else: ?>
 
-      <div class="relative">
+      <?php if (empty($vendor)): ?>
+        <div class="text-center text-slate-500 py-10">
+          No vendors available.
+        </div>
+      <?php else: ?>
 
-        <!-- SCROLLER -->
-        <div
-          id="vendorScroller"
-          class="flex gap-6
+        <div class="relative">
+
+          <!-- SCROLLER -->
+          <div
+            id="vendorScroller"
+            class="flex gap-6
                  overflow-x-auto
                  pb-6
                  scroll-smooth
@@ -222,158 +222,166 @@
                  [scrollbar-width:none]
                  [&::-webkit-scrollbar]:hidden">
 
-          <?php foreach ($vendor as $v): ?>
-            <div class="snap-start shrink-0 w-[85%] sm:w-[360px]">
+            <?php foreach ($vendor as $v): ?>
+              <div class="snap-start shrink-0 w-[85%] sm:w-[360px]">
 
-              <!-- CARD -->
-              <div
-                class="bg-white border border-slate-200
-                       rounded-xl shadow-sm
-                       hover:shadow-md transition">
+                <!-- CARD -->
+                <div
+                  class="bg-white border border-blue-100
+                   rounded-2xl overflow-hidden
+                   shadow-md hover:shadow-xl
+                   hover:-translate-y-1
+                   transition duration-300">
 
-                <!-- Image -->
-                <img
-                  src="<?= base_url("assets/images/png/static.png") ?>"
-                  alt="<?= esc($v['vendor_name'] ?? 'Vendor') ?>"
-                  loading="lazy"
-                  class="rounded-t-xl h-48 w-full object-cover" />
+                  <!-- Image -->
+                  <div class="relative">
+                    <img
+                      src="<?= base_url("assets/images/png/static.png") ?>"
+                      alt="<?= esc($v['vendor_name'] ?? 'Vendor') ?>"
+                      loading="lazy"
+                      class="h-52 w-full object-cover" />
 
-                <!-- Content -->
-                <div class="p-6 text-center">
+                    <!-- Gradient Overlay -->
+                    <div class="absolute inset-0 bg-linear-to-t from-blue-900/60 to-transparent"></div>
 
-                  <!-- Badge -->
-                  <span
-                    class="inline-flex items-center
-                           bg-teal-100 text-teal-700
-                           text-xs font-medium
-                           px-2 py-0.5 rounded-full">
-                    Trusted Vendor
-                  </span>
+                    <!-- Badge -->
+                    <span
+                      class="absolute top-4 left-4
+                     bg-white/90 backdrop-blur-sm
+                     text-blue-600
+                     text-xs font-semibold
+                     px-3 py-1 rounded-full
+                     shadow">
+                      Trusted Vendor
+                    </span>
+                  </div>
 
-                  <!-- Title -->
-                  <h3 class="mt-3 mb-2 text-xl font-semibold text-slate-800">
-                    <?= esc($v['vendor_name'] ?? 'Unknown Vendor') ?>
-                  </h3>
+                  <!-- Content -->
+                  <div class="p-6 text-center space-y-3">
 
-                  <p class="text-sm text-slate-500 mb-5">
-                    Fast booking • Verified partner
-                  </p>
+                    <!-- Title -->
+                    <h3 class="text-2xl font-bold text-blue-900">
+                      <?= esc($v['vendor_name'] ?? 'Unknown Vendor') ?>
+                    </h3>
 
-                  <!-- Buttons -->
-                  <div class="flex gap-3 justify-center">
+                    <!-- Subtitle -->
+                    <p class="text-sm text-blue-500">
+                      Fast booking • Verified partner
+                    </p>
 
-                    <a
-                      href="<?= site_url('detail/' . urlencode($v['vendor_name'] ?? '')) ?>"
-                      class="inline-flex items-center
-                             text-slate-700
-                             border border-slate-300
-                             hover:bg-slate-100
-                             font-medium rounded-lg
-                             text-sm px-4 py-2.5
-                             transition">
-                      Read more
-                    </a>
+                    <!-- Buttons -->
+                    <div class="flex gap-3 justify-center pt-3">
 
-                    <?php if (!session()->get('booking_channel') == 'physical'): ?>
-                    <a
-                      href="<?= site_url('packageBooking/' . urlencode($v['vendor_name'] ?? '')) ?>"
-                      class="inline-flex items-center
-                             text-white bg-teal-500
-                             hover:bg-teal-600
-                             font-semibold rounded-lg
-                             text-sm px-4 py-2.5
-                             shadow-sm
-                             transition
-                             focus:outline-none
-                             focus-visible:ring-2
-                             focus-visible:ring-teal-400">
-                      Book Now
-                    </a>
-                    <?php else: ?>
-                    <a
-                      href="<?= site_url('packageBooking/physical/' . urlencode($v['vendor_name'] ?? '')) ?>"
-                      class="inline-flex items-center
-                             text-white bg-teal-500
-                             hover:bg-teal-600
-                             font-semibold rounded-lg
-                             text-sm px-4 py-2.5
-                             shadow-sm
-                             transition
-                             focus:outline-none
-                             focus-visible:ring-2
-                             focus-visible:ring-teal-400">
-                      Book Now
-                    </a>
-                      
-                    <?php endif; ?>
+                      <a
+                        href="<?= site_url('detail/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                        class="inline-flex items-center
+                        border border-blue-500
+                        text-blue-600
+                        hover:bg-blue-50
+                        font-medium rounded-lg
+                        text-sm px-5 py-2.5
+                        transition">
+                        Read More
+                      </a>
 
+                      <?php if (!session()->get('booking_channel') == 'physical'): ?>
+                        <a
+                          href="<?= site_url('packageBooking/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                          class="inline-flex items-center
+                          border border-blue-500
+                          text-white
+                          bg-blue-600   
+                          hover:bg-blue-700                          
+                          font-medium rounded-lg
+                          text-sm px-5 py-2.5
+                          transition">
+                          Book Now
+                        </a>
+                      <?php else: ?>
+                        <a
+                          href="<?= site_url('packageBooking/physical/' . urlencode($v['vendor_name'] ?? '')) ?>"
+                          class="inline-flex items-center
+                         text-white
+                         bg-linear-to-r from-blue-500 to-blue-600
+                         hover:from-blue-600 hover:to-blue-700
+                         font-semibold rounded-lg
+                         text-sm px-5 py-2.5
+                         shadow-md
+                         transition
+                         focus:outline-none
+                         focus-visible:ring-2
+                         focus-visible:ring-blue-400">
+                          Book Now
+                        </a>
+                      <?php endif; ?>
+
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          <?php endforeach; ?>
+            <?php endforeach; ?>
+
+          </div>
+
+          <!-- Scroll Hint -->
+          <p class="mt-4 text-center text-sm text-slate-500 lg:hidden">
+            Tip: swipe left or right to see more
+          </p>
 
         </div>
-
-        <!-- Scroll Hint -->
-        <p class="mt-4 text-center text-sm text-slate-500 lg:hidden">
-          Tip: swipe left or right to see more
-        </p>
-
-      </div>
-    <?php endif; ?>
-  </div>
-</section>
+      <?php endif; ?>
+    </div>
+  </section>
 
 
 
-<!-- Carousel -->
-<section id="gallery" class="py-12">
-  <div class="w-full relative">
-    <div class="swiper multiple-slide-carousel swiper-container relative">
-      <div class="swiper-wrapper mb-16">
+  <!-- Carousel -->
+  <section id="gallery">
+    <div class="w-full relative">
+      <div class="swiper multiple-slide-carousel swiper-container relative">
+        <div class="swiper-wrapper mb-16">
 
-        <?php if (!empty($carouselItems)): ?>
-          <?php foreach ($carouselItems as $it): ?>
+          <?php if (!empty($carouselItems)): ?>
+            <?php foreach ($carouselItems as $it): ?>
+              <div class="swiper-slide">
+                <div class="rounded-2xl h-96 flex justify-center items-center">
+                  <img
+                    src="<?= esc($it['image_url']) ?>"
+                    alt="<?= esc($it['alt_text'] ?? '') ?>"
+                    class="rounded-2xl h-96 object-cover w-full"
+                    loading="lazy" />
+                </div>
+              </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <!-- fallback if no images in DB -->
             <div class="swiper-slide">
-              <div class="rounded-2xl h-96 flex justify-center items-center">
-                <img
-                  src="<?= esc($it['image_url']) ?>"
-                  alt="<?= esc($it['alt_text'] ?? '') ?>"
-                  class="rounded-2xl h-96 object-cover w-full"
-                  loading="lazy" />
+              <div class="rounded-2xl h-96 flex justify-center items-center bg-base-200">
+                <span class="text-gray-500 text-sm">No carousel images yet.</span>
               </div>
             </div>
-          <?php endforeach; ?>
-        <?php else: ?>
-          <!-- fallback if no images in DB -->
-          <div class="swiper-slide">
-            <div class="rounded-2xl h-96 flex justify-center items-center bg-base-200">
-              <span class="text-gray-500 text-sm">No carousel images yet.</span>
-            </div>
-          </div>
-        <?php endif; ?>
+          <?php endif; ?>
 
+        </div>
       </div>
     </div>
+
+
+  </section>
+
+
   </div>
+  </section>
 
 
-</section>
+  <!-- Footer -->
+  <?php include("footer/footer.php"); ?>
 
-
-</div>
-</section>
-
-
-<!-- Footer -->
-<?php include("footer/footer.php"); ?>
-
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="<?= base_url('assets/js/script.js') ?>"></script>
-<script src="<?= base_url('assets/js/carousel.js') ?>"></script>
-<script src="<?= base_url('assets/js/MobileMenu.js') ?>"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="<?= base_url('assets/js/script.js') ?>"></script>
+  <script src="<?= base_url('assets/js/carousel.js') ?>"></script>
+  <script src="<?= base_url('assets/js/MobileMenu.js') ?>"></script>
 
 </body>
 

@@ -85,7 +85,7 @@
                         <div class>
                             <h2
                                 class="mb-6 text-sm font-semibold uppercase
-                 inline-block border-b border-white pb-1 w-48">
+                                        inline-block border-b border-white pb-1 w-48">
                                 Terms & Conditions
                             </h2>
                             <ul class="text-gray-300 font-medium">

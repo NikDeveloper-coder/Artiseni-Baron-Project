@@ -1,3 +1,5 @@
+
+
 document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------
   // AOS
@@ -17,6 +19,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     toastMsg.classList.add("opacity-100", "scale-100");
     setTimeout(() => toastMsg.classList.remove("opacity-100"), 2000);
+  }
+
+  function checkStatus() {
+    // Get the checkbox element by its ID
+    var checkBox = document.getElementById("myCheck");
+    // Get the element where the message will be displayed
+    var messageArea = document.getElementById("statusMessage");
+
+    // Check the 'checked' property
+    if (checkBox.checked == true) {
+      messageArea.innerHTML = "Checkbox is checked!";
+    } else {
+      messageArea.innerHTML = "Checkbox is not checked.";
+    }
   }
 
   // ----------------------------
@@ -381,6 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
         email: document.getElementById("custEmail")?.value || "",
         phone: document.getElementById("custPhone")?.value || "",
         location: document.getElementById("custLocation")?.value || "",
+        HPtime : document.getElementById("hp_time")?.value || "",
 
         package: packageInput?.value || "",
         date: dateHidden?.value || "",
@@ -393,6 +410,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!bookingData.package) return showToast("⚠️ Please select a package.");
       if (!bookingData.date) return showToast("⚠️ Please choose a tour date.");
       if ((bookingData.adults + bookingData.children) <= 0) return showToast("⚠️ Please select pax.");
+      const checkBox = document.getElementById("terms");
+      if(!checkBox.checked) return showToast("⚠️ Please agree to the terms and conditions.");
 
       const csrfToken = csrfInput?.value || "";
 

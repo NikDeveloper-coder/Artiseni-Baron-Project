@@ -51,8 +51,8 @@ class Filters extends BaseFilters
      */
     public array $required = [
         'before' => [
-            'forcehttps', // Force Global Secure Requests
-            'pagecache',  // Web Page Caching
+            //'forcehttps', // Force Global Secure Requests
+            'pagecache'  // Web Page Caching
         ],
         'after' => [
             'pagecache',   // Web Page Caching
@@ -72,12 +72,13 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
-            // 'honeypot',
+             'honeypot',
             // 'csrf',
             // 'invalidchars',
         ],
         'after' => [
-            // 'honeypot',
+            'honeypot',
+            'toolbar',
             // 'secureheaders',
         ],
     ];
@@ -95,7 +96,9 @@ class Filters extends BaseFilters
      *
      * @var array<string, list<string>>
      */
-    public array $methods = [];
+    public array $methods = [
+        'post' => ['honeypot']
+    ];
 
     /**
      * List of filter aliases that should run on any

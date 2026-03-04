@@ -27,26 +27,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnCheckDate = document.getElementById("checkAvailability");
 
   if (btnCheckDate && dateWrapper && dateInput) {
-    const today = new Date();
-    const minDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
-    const maxDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 90);
+
+    const malaysiaTime = new Date(
+      new Date().toLocaleString("en-US", { timeZone: "Asia/Kuala_Lumpur" })
+    );
+
+    const now = malaysiaTime;
+
+    const CUTOFF_HOUR = 20; // 8PM Malaysia time
+    const isAfterCutoff = now.getHours() >= CUTOFF_HOUR;
+
+    const minDaysAhead = isAfterCutoff ? 2 : 1;
+
+    const minDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() + minDaysAhead);
+    const maxDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 90);
 
     const pad = (n) => (n < 10 ? "0" + n : n);
-    const formatDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const formatDate = (d) =>
+      `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
     const minDate = formatDate(minDateObj);
     const maxDate = formatDate(maxDateObj);
 
     btnCheckDate.addEventListener("click", () => {
       dateWrapper.classList.remove("hidden");
+
       dateInput.min = minDate;
       dateInput.max = maxDate;
-      if (!dateInput.value) dateInput.value = minDate;
+
+      if (!dateInput.value || dateInput.value < minDate || dateInput.value > maxDate) {
+        dateInput.value = minDate;
+      }
+
+      if (isAfterCutoff) {
+        showToast("⏰ After 8PM Malaysia time. Earliest booking is day after tomorrow.");
+      }
     });
 
     dateInput.addEventListener("change", () => {
-      if (dateInput.value < minDate) dateInput.value = minDate;
-      if (dateInput.value > maxDate) dateInput.value = maxDate;
+      if (dateInput.value < minDate) {
+        dateInput.value = minDate;
+        showToast("⚠️ Selected date is not allowed.");
+      }
+
+      if (dateInput.value > maxDate) {
+        dateInput.value = maxDate;
+      }
     });
   }
 

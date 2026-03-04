@@ -208,18 +208,22 @@ class AdminController extends BaseController
         if ($existingVendor) {
             session()->setFlashdata('error', 'Email has been registered');
             return redirect()->back()->withInput();
-        }else if ($existingName) {
-            session()->setFlashdata('error', 'Vendor name has been registered');
-            return redirect()->back()->withInput();
-        }else{
+            if ($existingName) {
+                session()->setFlashdata('error', 'Vendor name has been registered');
+                return redirect()->back()->withInput();
+            }else{
+
+            }
+        } else {
 
             $vendorModel->insert([
                 'vendor_name' => $this->request->getPost('name'),
                 'email' => $this->request->getPost('email'),
                 'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
-                'phone_number' => $this->request->getPost('phone')
-            ]);
+                'phone_number' => $this->request->getPost('phone'),
+                'status' => 'verified'
 
+            ]);
         }
         return redirect()->to('/admin/vendor_register')->with('success', 'Vendor registered successfully.');
     } 

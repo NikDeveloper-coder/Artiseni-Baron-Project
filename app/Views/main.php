@@ -227,11 +227,11 @@
 
                 <!-- CARD -->
                 <div
-                  class="bg-white border border-blue-100
+                  class="bg-blue-50 border border-blue-100
                    rounded-2xl overflow-hidden
                    shadow-md hover:shadow-xl
                    hover:-translate-y-1
-                   transition duration-300">
+                   transition duration-30">
 
                   <!-- Image -->
                   <div class="relative">
@@ -242,7 +242,7 @@
                       class="h-52 w-full object-cover" />
 
                     <!-- Gradient Overlay -->
-                    <div class="absolute inset-0 bg-linear-to-t from-blue-900/60 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent"></div>
 
                     <!-- Badge -->
                     <span

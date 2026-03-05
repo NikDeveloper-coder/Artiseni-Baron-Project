@@ -110,6 +110,64 @@
                     </label>
                 </div>
 
+                <!--Add time (Optional) -->
+                <div class="form-control w-full">
+                    <label>
+                        <input type="checkbox" id="myCheck" onclick="toggleCard()">
+                        <span class="label-text font-medium">Add time? (Optional)</span>
+                    </label>
+
+                    <!-- Content Hidden by default -->
+                    <div id="text" style="display: none; margin-top:15px;">
+                        <span class="label-text font-medium">Instruction here</span>
+
+                        <!-- Container for time inputs -->
+                        <div id="timeContainer"></div>
+
+                        <!-- Add button -->
+                        <button class="btn btn-outline" type="button" onclick="addTimeBox()"
+                            style="margin-top:10px; padding:5px 10px;">
+                            + Add Time
+                        </button>
+
+
+                    </div>
+
+                    <script>
+                        var checkBox = document.getElementById("myCheck");
+                        var text = document.getElementById("text");
+
+                        checkBox.addEventListener("change", function() {
+                            text.style.display = this.checked ? "block" : "none";
+                        });
+
+                        // Add new time input
+                        function addTimeBox() {
+
+                            var container = document.getElementById("timeContainer");
+
+                            // Create wrapper div
+                            var div = document.createElement("div");
+                            div.style.marginTop = "8px";
+
+                            // Create time input
+                            var input = document.createElement("input");
+                            input.type = "time";
+                            input.name = "time[]"; // important for PHP array
+                            input.required = true;
+
+                            //styling
+                            input.style.marginTop = "10px";
+                            input.style.padding = "5px 10px";
+                            input.className = "border-b-2 border-b-blue-400 bg-blue-100 rounded outline-none";
+
+                            div.appendChild(input);
+                            container.appendChild(div);
+                        }
+                    </script>
+                </div>
+
+
                 <!-- Locations -->
                 <div class="form-control w-full">
                     <label class="label">
@@ -145,7 +203,6 @@
                         </span>
                     </label>
                 </div>
-
 
                 <!-- Actions -->
                 <div class="flex gap-3 justify-end pt-4">

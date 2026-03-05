@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const CUTOFF_HOUR = 20; // 8PM Malaysia time
     const isAfterCutoff = now.getHours() >= CUTOFF_HOUR;
 
-    const minDaysAhead = isAfterCutoff ? 2 : 1;
+    const minDaysAhead = isAfterCutoff ? 2 : 0;
 
     const minDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() + minDaysAhead);
     const maxDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 90);
@@ -368,9 +368,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----------------------------
-  // FETCH submit with CSRF + JSON (your config)
-  // ----------------------------
   const form = document.getElementById("customerForm");
   if (form) {
     const csrfInput = form.querySelector('input[name="csrf_test_name"]'); // exact tokenName

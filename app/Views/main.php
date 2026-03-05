@@ -301,16 +301,13 @@
                         <a
                           href="<?= site_url('packageBooking/physical/' . urlencode($v['vendor_name'] ?? '')) ?>"
                           class="inline-flex items-center
-                         text-white
-                         bg-linear-to-r from-blue-500 to-blue-600
-                         hover:from-blue-600 hover:to-blue-700
-                         font-semibold rounded-lg
-                         text-sm px-5 py-2.5
-                         shadow-md
-                         transition
-                         focus:outline-none
-                         focus-visible:ring-2
-                         focus-visible:ring-blue-400">
+                          border border-blue-500
+                          text-white
+                          bg-blue-600   
+                          hover:bg-blue-700                          
+                          font-medium rounded-lg
+                          text-sm px-5 py-2.5
+                          transition">
                           Book Now
                         </a>
                       <?php endif; ?>

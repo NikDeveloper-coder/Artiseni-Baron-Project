@@ -88,7 +88,7 @@
           <div id="packageOptions" class="grid sm:grid-cols-2 gap-3">
             <?php
 
- if (!empty($packages)): ?>
+            if (!empty($packages)): ?>
               <?php foreach ($packages as $p): ?>
                 <?php
                 $itinerary = json_decode($p['itinerary'], true) ?: [];
@@ -163,115 +163,71 @@
 
       </div>
 
-     <!-- Popup Overlay -->
-<div id="bookingPopup"
-  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <!-- Popup Overlay -->
+      <div id="bookingPopup" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 transition-opacity duration-300 ease-in-out">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
+          <!-- Close Button -->
+          <button id="closePopup"
+            class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">&times;</button>
 
-  <!-- Modal -->
-  <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
+          <h2 class="text-xl font-bold mb-4">Booking Summary</h2>
 
-    <!-- Header -->
-    <div class="flex items-start justify-between gap-4 px-6 py-5 border-b">
-      <div>
-        <h2 class="text-xl font-semibold text-gray-900">Booking Summary</h2>
-        <p class="text-sm text-gray-500 mt-1">Review and confirm your booking details.</p>
-      </div>
-
-      <button id="closePopup" type="button"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800
-               focus:outline-none focus:ring-2 focus:ring-blue-500"
-        aria-label="Close">
-        <span class="text-2xl leading-none">&times;</span>
-      </button>
-    </div>
-
-    <!-- Content -->
-    <div class="px-6 py-5 max-h-[75vh] overflow-y-auto">
-      <!-- Summary -->
-      <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
-        <h3 class="text-sm font-semibold text-gray-900">Your booking</h3>
-        <div id="bookingSummary" class="mt-3 space-y-2 text-sm text-gray-700"></div>
-      </div>
-
-      <!-- Form -->
-      <div class="mt-6">
-        <h3 class="text-sm font-semibold text-gray-900">Your Details</h3>
-
-        <form id="customerForm" method="post" action="<?= base_url('booking/save') ?>" class="mt-4 space-y-4">
-          <?= csrf_field() ?>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="md:col-span-2">
-              <label for="custName" class="block text-sm font-medium text-gray-700">Full Name</label>
-              <input type="text" id="custName" name="name" required placeholder="Cuti Cuti Baron"
-                class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-gray-900 shadow-sm
-                       focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition">
-            </div>
-
-            <div>
-              <label for="custEmail" class="block text-sm font-medium text-gray-700">Email</label>
-              <input type="email" id="custEmail" name="email" required placeholder="example@gmail.com"
-                class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-gray-900 shadow-sm
-                       focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition">
-            </div>
-
-            <div>
-              <label for="custPhone" class="block text-sm font-medium text-gray-700">Phone Number</label>
-              <input type="tel" id="custPhone" name="phone" required placeholder="0123456789"
-                class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-gray-900 shadow-sm
-                       focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition">
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="custLocation" class="block text-sm font-medium text-gray-700">Place of Stay</label>
-              <input type="text" id="custLocation" name="location" required placeholder="Hotel Mangrove"
-                class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-gray-900 shadow-sm
-                       focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition">
-              <p class="mt-2 text-xs text-gray-500">Example: hotel name / resort / pickup area.</p>
-            </div>
+          <!-- Summary Section -->
+          <div id="bookingSummary" class="mb-4 text-sm space-y-1">
+            <!-- Filled dynamically -->
           </div>
 
-          <input type="checkbox" class="checkbox checkbox-primary" id="terms" />
-          <label class="label">
-            <span class="label-text">I agree to the <a href ="<?php echo base_url('terms')?>" class="link link-hover text-blue-600">terms and conditions</a></span>
-          </label>
+          <!-- Customer Details -->
+          <h3 class="font-semibold mb-2">Your Details</h3>
+          <form id="customerForm" class="space-y-3" method="post" action="<?= base_url('booking/save') ?>">
+            <div>
+              <label class="block text-sm font-medium">Full Name</label>
+              <input type="text" id="custName" name="name" class="border rounded p-2 w-full" required autocomplete="name">
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Email</label>
+              <input type="email" id="custEmail" name="email" class="border rounded p-2 w-full" required autocomplete="email">
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Phone Number</label>
+              <input type="tel" id="custPhone" name="phone" class="border rounded p-2 w-full" required autocomplete="tel">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium">Place of Stay</label>
+              <input type="text" inputmode="text" id="custLocation" name="location" class="border rounded p-2 w-full" required>
+            </div>
 
 
-          <!-- Hidden booking values filled by JS -->
-          <input type="hidden" id="packageInput" name="package">
-          <input type="hidden" id="dateInput" name="date">
-          <input type="hidden" id="timeInput" name="time">
-          <input type="hidden" id="adultsInput" name="adults">
-          <input type="hidden" id="childrenInput" name="children">
-          <input type="hidden" id="totalInput" name="total">
-          <input type="hidden" id="hp_time" name="hp_time" value="<?= time() ?>">
+            <!-- Hidden fields for booking details -->
+            <input type="hidden" id="packageInput" name="package">
+            <input type="hidden" id="dateInput" name="date">
+            <input type="hidden" id="timeInput" name="time">
+            <input type="hidden" id="adultsInput" name="adults">
+            <input type="hidden" id="childrenInput" name="children">
+            <input type="hidden" id="totalInput" name="total">
 
-          <!-- Actions -->
-          <div class="flex flex-col-reverse sm:flex-row gap-3 pt-2">
-            <button type="button" id="cancelPopup"
-              class="w-full sm:w-auto rounded-xl border border-gray-300 px-4 py-2.5 text-gray-800 font-semibold
-                     hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-100 transition">
-              Cancel
-            </button>
+            <h6 class="text-sm font-bold">Reminder: please make sure all details are correct before booking confirmation.</h6>
+            <input type="checkbox" class="checkbox checkbox-primary" id="terms" />
+            <label class="label">
+              <span class="label-text">I agree to the <a href="<?php echo base_url('terms') ?>" class="link link-hover text-blue-600">terms and conditions</a></span>
+            </label>
 
-            <button type="submit"
-              class="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-white font-semibold shadow-sm
-                     hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99] transition">
+            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full"
+              style="background: #002DFF">
               Confirm Booking
             </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
+          </form>
 
-<script>
-  // Optional: make Cancel work like close
-  document.getElementById("cancelPopup")?.addEventListener("click", () => {
-    document.getElementById("closePopup")?.click();
-  });
-</script>
+        </div>
+      </div>
+
+      <script>
+        // Optional: make Cancel work like close
+        document.getElementById("cancelPopup")?.addEventListener("click", () => {
+          document.getElementById("closePopup")?.click();
+        });
+      </script>
 
       <!-- Right Section: Details -->
       <div class="bg-gray-100 rounded-xl shadow p-6" data-aos="zoom-in"

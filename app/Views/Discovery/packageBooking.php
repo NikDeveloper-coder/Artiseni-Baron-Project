@@ -81,7 +81,6 @@
           Note: Package can only be booked at the very least 2 days prior to tour date of your choice and maximum 90 days from booking.
         </h6>
 
-        <!-- Package Type (DB DRIVEN) -->
         <div class="mt-6" data-aos="zoom-in">
           <h3 class="font-semibold mb-2">Package type</h3>
 
@@ -94,21 +93,27 @@
                 $itinerary = json_decode($p['itinerary'], true) ?: [];
                 $what_included = json_decode($p['what_included'], true) ?: [];
                 $locations = json_decode($p['locations'], true) ?: [];
+                $is_private = stripos($p['package_name'], 'Private') !== false;
                 ?>
 
                 <button
                   type="button"
-                  class="package border rounded-lg p-3 hover:border-blue-500 font-bold text-center transition"
+                  class="package border rounded-lg p-3 hover:border-blue-500 font-bold text-center transition relative"
                   data-name="<?= esc($p['package_name']) ?>"
                   data-description="<?= esc($p['package_description']) ?>"
                   data-price="<?= esc($p['price']) ?>"
                   data-itinerary='<?= esc(json_encode($itinerary)) ?>'
                   data-included='<?= esc(json_encode($what_included)) ?>'
                   data-locations='<?= esc(json_encode($locations)) ?>'>
+
                   <?= esc($p['package_name']) ?><br>
 
-                  <span class="text-gray-500 font-normal">
+                  <span class="text-gray-500 font-normal text-sm">
                     <?= esc($p['package_description']) ?>
+                  </span>
+
+                  <span class="block mt-2 text-blue-600 font-bold">
+                    RM <?= esc(number_format($p['price'], 2)) ?>
                   </span>
                 </button>
 
@@ -160,7 +165,6 @@
             </button>
           </div>
         </div>
-
       </div>
 
       <!-- Popup Overlay -->

@@ -57,6 +57,12 @@
 
   <!-- Package section -->
   <section class="py-10" data-aos="fade-up">
+
+    <!--NOTIFICATION-->
+    <div role="alert" class="bg-red-500 text-white p-4 rounded-lg mb-8 mx-10">
+      <span>Error! Task failed successfully.</span>
+    </div>
+
     <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
       <!-- Left Section: Options -->

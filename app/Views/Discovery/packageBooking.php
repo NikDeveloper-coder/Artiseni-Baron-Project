@@ -91,7 +91,6 @@
 
           <div id="packageOptions" class="grid sm:grid-cols-2 gap-3">
             <?php
-
             if (!empty($packages)): ?>
               <?php foreach ($packages as $p): ?>
                 <?php
@@ -99,6 +98,7 @@
                 $what_included = json_decode($p['what_included'], true) ?: [];
                 $locations = json_decode($p['locations'], true) ?: [];
                 $is_private = stripos($p['package_name'], 'Private') !== false;
+                $time = $p['time'] ? json_decode($p['time'], true) : [];
                 ?>
 
                 <button
@@ -109,9 +109,13 @@
                   data-price="<?= esc($p['price']) ?>"
                   data-itinerary='<?= esc(json_encode($itinerary)) ?>'
                   data-included='<?= esc(json_encode($what_included)) ?>'
+                  data-time='<?= esc(json_encode($time)) ?>'
                   data-locations='<?= esc(json_encode($locations)) ?>'>
+                  
 
                   <?= esc($p['package_name']) ?><br>
+                  <div id="timeContainer" data-times='<?= json_encode($time) ?>'></div>
+
 
                   <span class="text-gray-500 font-normal text-sm">
                     <?= esc($p['package_description']) ?>
@@ -130,7 +134,14 @@
         </div>
 
         <!-- Container where time picker will appear -->
+         <?php if (!empty($packages)): ?>
+            <?php foreach ($packages as $p): ?><?php
+                $times = $p['time'] ? json_decode($p['time'], true) : [];
+            ?>
+        <div id="timeContainer" data-times='<?= json_encode($times) ?>'></div>
         <div id="timePickerContainer" class="mt-4 hidden"></div>
+            <?php endforeach; ?>
+         <?php endif; ?>
 
         <!-- Quantity -->
         <div class="mt-6" data-aos="zoom-in">
@@ -236,6 +247,7 @@
         document.getElementById("cancelPopup")?.addEventListener("click", () => {
           document.getElementById("closePopup")?.click();
         });
+
       </script>
 
       <!-- Right Section: Details -->

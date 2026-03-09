@@ -171,6 +171,7 @@ class VendorController extends BaseController
         $price = $this->request->getPost('price');
         $itinerary      = $this->request->getPost('itinerary');
         $what_included  = $this->request->getPost('what_included');
+        $times          = $this->request->getPost('time');
         $locations      = $this->request->getPost('locations');
 
         $exists = $packageModel
@@ -201,6 +202,7 @@ class VendorController extends BaseController
             'itinerary'     => $toJson($itinerary),
             'what_included' => $toJson($what_included),
             'locations'     => $toJson($locations),
+            'time'          => json_encode($times),
             'vendor_id'     => session()->get('vendor_id'),
             'status'       => "Pending", // Pending approval
         ];

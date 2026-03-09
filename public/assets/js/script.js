@@ -97,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedTime = "";
   let quantities = { adult: 0, children: 0 };
 
-  const times = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"];
 
   function escapeHtml(str) {
     return String(str)
@@ -165,14 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedTime = "";
   }
 
-  function renderPrivateTimePicker() {
+  function renderPrivateTimePicker($times = []) {
     if (!timePickerContainer) return;
 
     timePickerContainer.innerHTML = `
       <label for="timePicker" class="font-medium block mb-1">Select Time</label>
       <select id="timePicker" class="border rounded p-2 w-48">
         <option value="" selected disabled>Select a time</option>
-        ${times.map((t) => `<option value="${t}">${formatTimeToAMPM(t)}</option>`).join("")}
+        ${$times.map((time) => `<option value="${time}">${formatTimeToAMPM(time)}</option>`).join('')}
       </select>
     `;
     timePickerContainer.classList.remove("hidden");
@@ -246,10 +245,12 @@ document.addEventListener("DOMContentLoaded", () => {
       let itinerary = [];
       let included = [];
       let locationsArr = [];
+      let times = [];
 
       try { itinerary = JSON.parse(btn.dataset.itinerary || "[]"); } catch (e) {}
       try { included  = JSON.parse(btn.dataset.included  || "[]"); } catch (e) {}
       try { locationsArr = JSON.parse(btn.dataset.locations || "[]"); } catch (e) {}
+      try { times = JSON.parse(btn.dataset.time || "[]"); } catch (e) {}
 
       renderBullets(itineraryList, itinerary);
       renderBullets(includedList, included);
@@ -272,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (includedDetails) includedDetails.open = true;
       if (jettyDetails) jettyDetails.open = true;
 
-      if (selectedType === "private") renderPrivateTimePicker();
+      if (times && times.length > 0 ) renderPrivateTimePicker(times);
       else hideTimePicker();
 
       resetQty();
@@ -376,10 +377,6 @@ document.addEventListener("DOMContentLoaded", () => {
       bookingPopup.classList.remove("flex");
     });
   }
-
-  // ----------------------------
-  // FETCH submit with CSRF + JSON
-  // ----------------------------
 
   // ----------------------------
   // Mobile menu toggle

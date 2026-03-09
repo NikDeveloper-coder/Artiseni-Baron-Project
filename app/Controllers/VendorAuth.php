@@ -32,7 +32,7 @@ class VendorAuth extends BaseController
         }
 
         // ✅ 2) check password
-        if (password_verify($password, $vendor['password'])) {
+        if (!password_verify($password, $vendor['password'])) {
             return redirect()->back()
                 ->with('error', 'Invalid email or password')
                 ->withInput();

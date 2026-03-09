@@ -110,6 +110,7 @@
                   data-itinerary='<?= esc(json_encode($itinerary)) ?>'
                   data-included='<?= esc(json_encode($what_included)) ?>'
                   data-time='<?= esc(json_encode($time)) ?>'
+                  data-type_price='<?= esc($p['type_price']) ?>'
                   data-locations='<?= esc(json_encode($locations)) ?>'>
                   
 

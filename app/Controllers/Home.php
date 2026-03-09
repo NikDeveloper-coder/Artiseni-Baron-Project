@@ -53,7 +53,7 @@ class Home extends BaseController
         $description = $descriptionModel->where('id', 1)->first();
 
         $vendor = $vendorModel->select('vendor_name')->where('status', 'verified')->findAll();
-
+        
         return view('main', ['cards' => $cards, 'settings' => $settings, 'social_media' => $social_media, 'carouselItems' => $carouselItems, 'header' => $header, 'navItems' => $navItems, 'description' => $description, 'vendor' => $vendor]);
     }
 

@@ -14,6 +14,7 @@ $routes->get('packageBooking/(:segment)', 'Home::packageBooking/$1');
 $routes->get('detail/(:segment)', 'Home::detail/$1');
 $routes->get('terms', 'Home::terms');
 
+
 // ==================================================
 // Vendor Auth
 // ==================================================

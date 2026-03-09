@@ -307,7 +307,7 @@ class BookingControllerV1 extends BaseController
             $adminEmailLog    = $this->emailService->sendAdminEmail($booking);
             $bookingModel->update($bookingId, ['email_sent' => 1]);
         } else {
-            $consoleLogs = "<script>console.log('Booking not yet paid or emails already sent.');</script>";
+            log_message('info', "Booking ID {$bookingId} already processed with status {$booking['status']} and email_sent={$booking['email_sent']}");
         }
 
         return view('notification/thank_you', [

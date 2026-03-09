@@ -150,6 +150,7 @@ class EmailService
                       <tr><td style='padding: 6px 0; border-bottom: 1px solid #eee;'>Time Slot:</td><td style='padding: 6px 0; border-bottom: 1px solid #eee; text-align: right;'>{$booking['time']}</td></tr>
                       <tr><td style='padding: 6px 0; border-bottom: 1px solid #eee;'>Adults:</td><td style='padding: 6px 0; border-bottom: 1px solid #eee; text-align: right;'>{$booking['adults']}</td></tr>
                       <tr><td style='padding: 6px 0; border-bottom: 1px solid #eee;'>Children:</td><td style='padding: 6px 0; border-bottom: 1px solid #eee; text-align: right;'>{$booking['children']}</td></tr>
+                      <tr><td style='padding: 6px 0; border-bottom: 1px solid #eee;'>Place Of Stay :</td><td style='padding: 6px 0; border-bottom: 1px solid #eee; text-align: right;'>{$booking['place_stay']}</td></tr>
                       <tr><td style='padding: 6px 0; border-bottom: 1px solid #eee;'><b>Total Amount:</b></td><td style='padding: 6px 0; border-bottom: 1px solid #eee; text-align: right; color: #16a34a;'><b>RM {$booking['total']}</b></td></tr>
                       <tr><td style='padding: 6px 0; border-bottom: 1px solid #eee;'><b>Payment Status:</b></td><td style='padding: 6px 0; border-bottom: 1px solid #eee; text-align: right; text-transform: uppercase;'><b>{$booking['status']}</b></td></tr>
                     </table>

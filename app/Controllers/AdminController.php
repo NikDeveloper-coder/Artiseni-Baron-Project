@@ -45,11 +45,7 @@ class AdminController extends BaseController
             $builder = $bookingModel
             ->select('id, name, package, total, DATE(created_at) as date, status')
             ->orderBy($sortCol, $sortDir)
-            ->where('package', $filter_package);
-        }
-
-        //  Show each booking individually 
-
+            ->where('package', $filter_package);        }
 
         if ($filter === 'month') {
             $builder->where('MONTH(created_at)', date('m'))
@@ -57,12 +53,11 @@ class AdminController extends BaseController
         } elseif ($filter === 'custom' && $start_date && $end_date) {
             $builder->where('DATE(created_at) >=', $start_date)
                 ->where('DATE(created_at) <=', $end_date);
-        }
+                        }
 
-        $bookings = $builder->findAll();
+        $bookings = $builder->paginate(10);
 
         $query = $packageModel->where('status','Approved')->get();
-
 
         // Get unique package names
         foreach ($query->getResult() as $row) {
@@ -79,13 +74,13 @@ class AdminController extends BaseController
         $totalPackages = $packageModel->where('status','Approved')->countAllResults();
 
 
-
         $data = [
             'totalPackages' => $totalPackages,
             'totalBookings' => $bookingModel->countAllResults(),
             'totalEarnings' => $bookingModel->selectSum('total')->where('status', 'paid')->first()['total'] ?? 0,
             'totalCommission' => $totalCommission,
             'bookings' => $bookings,
+            'pager' => $bookingModel->pager,
             'list_package' => $list_package,
             'filter' => $filter,
             'start_date' => $start_date,
@@ -243,4 +238,5 @@ class AdminController extends BaseController
         $data['vendors'] = $vendorModel->findAll();
         return view('admin/vendor_manage/manage_vendor', $data);
     }
+
 }

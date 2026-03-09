@@ -318,6 +318,37 @@
               </div>
             <?php endforeach; ?>
 
+            <?php
+            $vendorCount = count($vendor);
+            $ghostCards = max(0, 4 - $vendorCount);
+
+            for ($i = 0; $i < $ghostCards; $i++): ?>
+
+              <div class="snap-start shrink-0 w-[85%] sm:w-[360px] opacity-40 pointer-events-none">
+
+                <div class="bg-white border border-dashed border-slate-300
+                rounded-2xl overflow-hidden
+                shadow-sm">
+
+                  <div class="h-52 w-full bg-slate-100 flex items-center justify-center">
+                    <span class="text-slate-400 text-sm">Coming Soon</span>
+                  </div>
+
+                  <div class="p-6 text-center space-y-3">
+                    <h3 class="text-xl font-semibold text-slate-400">
+                      More Vendors Soon
+                    </h3>
+                    <p class="text-sm text-slate-400">
+                      Stay tuned for new partners
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
+
+            <?php endfor; ?>
+
           </div>
 
           <!-- Scroll Hint -->

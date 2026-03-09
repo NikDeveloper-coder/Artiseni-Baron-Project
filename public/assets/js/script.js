@@ -380,68 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------
   // FETCH submit with CSRF + JSON
   // ----------------------------
-  const form = document.getElementById("customerForm");
-  if (form) {
-    const csrfInput = form.querySelector('input[name="csrf_test_name"]'); // exact tokenName
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      const bookingData = {
-        name: document.getElementById("custName")?.value || "",
-        email: document.getElementById("custEmail")?.value || "",
-        phone: document.getElementById("custPhone")?.value || "",
-        location: document.getElementById("custLocation")?.value || "",
-        HPtime : document.getElementById("hp_time")?.value || "",
-
-        package: packageInput?.value || "",
-        date: dateHidden?.value || "",
-        time: timeHidden?.value || "",
-        adults: parseInt(adultsHidden?.value || "0", 10),
-        children: parseInt(childrenHidden?.value || "0", 10),
-        total: parseFloat(totalHidden?.value || "0"),
-      };
-
-      if (!bookingData.package) return showToast("⚠️ Please select a package.");
-      if (!bookingData.date) return showToast("⚠️ Please choose a tour date.");
-      if ((bookingData.adults + bookingData.children) <= 0) return showToast("⚠️ Please select pax.");
-      const checkBox = document.getElementById("terms");
-      if(!checkBox.checked) return showToast("⚠️ Please agree to the terms and conditions.");
-
-      const csrfToken = csrfInput?.value || "";
-
-      try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Requested-With": "XMLHttpRequest",
-            "X-CSRF-TOKEN": csrfToken,
-          },
-          body: JSON.stringify(bookingData),
-        });
-
-        const newToken = res.headers.get("X-CSRF-TOKEN");
-        if (newToken && csrfInput) csrfInput.value = newToken;
-
-        const result = await res.json();
-
-        if (result.success) {
-          window.location.href = result.redirect_url;
-        } else {
-          showToast(result.message || "❌ Failed to save bookingss");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("⚠️ Network/server error.");
-      }
-    });
-  }
 
   // ----------------------------
   // Mobile menu toggle

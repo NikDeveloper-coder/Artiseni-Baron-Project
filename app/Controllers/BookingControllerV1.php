@@ -25,7 +25,7 @@ class BookingControllerV1 extends BaseController
     public function save()
     {
         // Accept JSON requests
-        $json = $this->request->getJSON(true);
+        $json = $this->request->getPost();
 
         if (empty($json)) {
             return $this->fail('Invalid booking data');
@@ -148,10 +148,10 @@ class BookingControllerV1 extends BaseController
         $amount = (int) round($total * 100);
 
         $bookingId = $bookingModel->insert([
-            'name'            => $data['name'] ?? null,
-            'email'           => $data['email'] ?? null,
-            'phone'           => $data['phone'] ?? null,
-            'place_stay'      => $data['location'] ?? null,
+            'name'            => $json['name'] ?? null,
+            'email'           => $json['email'] ?? null,
+            'phone'           => $json['phone'] ?? null,
+            'place_stay'      => $json['location'] ?? null,
             'package'         => $json['package'] ?? null,
             'date'            => $json['date'] ?? null,
             'time'            => $json['time'] ?? null,
@@ -216,13 +216,7 @@ class BookingControllerV1 extends BaseController
             'bill_url' => $bill['url'],
         ]);
 
-        // ✅ IMPORTANT: send new CSRF token back (because regenerate=true)
-        return $this->response
-            ->setHeader('X-CSRF-TOKEN', csrf_hash())
-            ->setJSON([
-                'success'      => true,
-                'redirect_url' => $bill['url'],
-            ]);
+        return redirect()->to($bill['url']);
     }
 
     // ✅ Billplz callback after payment

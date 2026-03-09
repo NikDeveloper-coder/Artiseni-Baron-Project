@@ -35,10 +35,7 @@ class BookingControllerV1 extends BaseController
 
         $bookingDateStr = (string) ($json['date'] ?? '');
         if ($bookingDateStr === '') {
-            return $this->respond([
-                'success' => false,
-                'message' => 'Please choose a tour date.',
-            ]);
+            return redirect()->back()->with('error', 'Please choose a tour date.');
         }
 
         // Validate format YYYY-MM-DD strictly
@@ -68,20 +65,12 @@ class BookingControllerV1 extends BaseController
         // Block too early
         if ($bookingDate < $minDate) {
             $minStr = $minDate->format('Y-m-d');
-            return $this->respond([
-                'success' => false,
-                'message' => $isAfterCutoff
-                    ? "⏰ After 8PM Malaysia time. Earliest booking date is {$minStr}."
-                    : "⚠️ Earliest booking date is {$minStr}.",
-            ]);
+            return redirect()->back()->with('error', 'Booking date is too early. Minimum is ' . $minStr);
         }
 
         // Block too far
         if ($bookingDate > $maxDate) {
-            return $this->respond([
-                'success' => false,
-                'message' => '⚠️ Booking date is too far. Maximum is 90 days ahead.',
-            ], 400);
+            return redirect()->back()->with('error', 'Booking date is too far. Maximum is 90 days ahead.');
         }
 
         $validation = \Config\Services::validation();
@@ -94,34 +83,23 @@ class BookingControllerV1 extends BaseController
         ]);
 
         if (!$validation->run($json)) {
-            return $this->respond([
-                'success' => false,
-                'message'  => "Please fill in all required fields correctly.",
-            ]);
+            return redirect()->back()
+            ->with('error', 'Please fill in all required fields correctly.');
         }
 
         //prevent spam by IP and Name
 
         $name = trim((string) ($json['name'] ?? ''));
         if ($name === '') {
-            return $this->response
-                ->setStatusCode(400)
-                ->setJSON([
-                    'success' => false,
-                    'message' => 'Name is required.',
-                ]);
+            return redirect()->back()
+            ->with('error', 'Name is required');
         }
 
         $throttler = service('throttler');
         $ip = $this->request->getIPAddress();
 
         if (! $throttler->check('booking-save-' . $ip, 10, 60)) {
-            return $this->response
-                ->setStatusCode(429)
-                ->setJSON([
-                    'success' => false,
-                    'message' => 'Too many requests. Please wait 1 minute and try again.',
-                ]);
+            return redirect()->back()->with('error', 'Too many requests. Please wait 1 minute and try again.');
         }
 
         // 3) Duplicate lock by name (1 minute)
@@ -131,12 +109,7 @@ class BookingControllerV1 extends BaseController
         $dupKey = $json['name'];
 
         if ($cache->get($dupKey) !== null) {
-            return $this->response
-                ->setStatusCode(409)
-                ->setJSON([
-                    'success' => false,
-                    'message' => 'Duplicate booking detected. Please wait 1 minute before trying again.',
-                ]);
+            return redirect()->back()->with('error', 'Duplicate booking detected. Please wait 1 minute before trying again.');
         }
 
         // lock it for 60s

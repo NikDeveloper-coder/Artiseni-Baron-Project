@@ -68,7 +68,7 @@
       <!-- Left Section: Options -->
       <div class="lg:col-span-2 rounded-xl shadow p-6 bg-gray-100"
         style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
-
+                                                                                            
         <h2 class="text-xl font-bold mb-4">Package options</h2>
 
         <!-- Button check -->

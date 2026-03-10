@@ -173,6 +173,7 @@ class VendorController extends BaseController
         $what_included  = $this->request->getPost('what_included');
         $times          = $this->request->getPost('time');
         $locations      = $this->request->getPost('locations');
+        $type_price     = $this->request->getPost('type_price') ? '1' : '0';
 
         $exists = $packageModel
             ->where('package_name', $package_name)
@@ -199,6 +200,7 @@ class VendorController extends BaseController
             'package_name'  => $package_name,
             'package_description'  => $package_description,
             'price'         => $price,
+            'type_price'    => $this->request->getPost('type_price') ? '1' : '0',
             'itinerary'     => $toJson($itinerary),
             'what_included' => $toJson($what_included),
             'locations'     => $toJson($locations),

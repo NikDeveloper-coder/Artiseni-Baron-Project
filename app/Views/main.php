@@ -141,8 +141,6 @@
   $sectionStyle = ($bgType === 'image')
     ? "background-image:url('" . esc($bgVal) . "'); background-size:cover; background-position:center;"
     : "background:" . esc($bgVal) . ";";
-
-  echo $settings['id'];
   ?>
 
   <!--Card Section-->

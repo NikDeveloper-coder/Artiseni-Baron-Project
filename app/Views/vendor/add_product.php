@@ -73,6 +73,10 @@
                         placeholder="299.00"
                         required>
                 </div>
+                    <!-- Type Price -->
+                    <div class="form-control w-full">
+                        <input type="checkbox" name="type_price" id="typePriceCheck"">Check if the price is static for one package
+                    </div>
 
                 <!-- Itinerary -->
                 <div class="form-control">

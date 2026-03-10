@@ -78,6 +78,11 @@
                         <input type="checkbox" name="type_price" id="typePriceCheck"">Check if the price is static for one package
                     </div>
 
+                <label class="flex items-center space-x-2 cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 bg-gray-100 border-gray-300 rounded-full">
+                    <span>Rounded checkbox</span>
+                </label>
+
                 <!-- Itinerary -->
                 <div class="form-control">
                     <label class="label">

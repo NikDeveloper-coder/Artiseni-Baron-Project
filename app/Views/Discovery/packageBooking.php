@@ -57,17 +57,12 @@
 
   <!-- Package section -->
   <section class="py-10" data-aos="fade-up">
-    <?php if (session()->getFlashdata('error')): ?>
-      <div role="alert" class="bg-red-500 text-white p-4 rounded-lg mb-8 mx-10">
-        <span><?= esc(session()->getFlashdata('error')) ?></span>
-      </div>
-    <?php endif; ?>
     <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
       <!-- Left Section: Options -->
       <div class="lg:col-span-2 rounded-xl shadow p-6 bg-gray-100"
         style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
-
+                                                                                            
         <h2 class="text-xl font-bold mb-4">Package options</h2>
 
         <!-- Button check -->

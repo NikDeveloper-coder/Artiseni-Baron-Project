@@ -57,116 +57,174 @@
 
   <!-- Package section -->
   <section class="py-10" data-aos="fade-up">
-
-    <!--NOTIFICATION-->
-    <div role="alert" class="bg-red-500 text-white p-4 rounded-lg mb-8 mx-10">
-      <span>Error! Task failed successfully.</span>
-    </div>
-
     <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
       <!-- Left Section: Options -->
       <div class="lg:col-span-2 rounded-xl shadow p-6 bg-gray-100"
         style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
-                                                                                            
-        <h2 class="text-xl font-bold mb-4">Package options</h2>
+        
+        <!-- Package Options Skeleton (Hidden) -->
+        <div class="skeleton-package-options hidden">
+          <div class="h-6 bg-gray-300 rounded-full w-48 mb-4 animate-pulse"></div>
+          
+          <div class="h-10 bg-gray-300 rounded w-40 mb-4 animate-pulse"></div>
+          
+          <div class="h-4 bg-gray-200 rounded-full w-3/4 mb-6 animate-pulse"></div>
+          
+          <div class="h-5 bg-gray-300 rounded-full w-32 mb-3 animate-pulse"></div>
+          
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="border rounded-lg p-3">
+              <div class="h-4 bg-gray-300 rounded-full w-3/4 mb-2 animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-full mb-1 animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-2/3 mb-2 animate-pulse"></div>
+              <div class="h-4 bg-gray-300 rounded-full w-1/2 animate-pulse"></div>
+            </div>
+            <div class="border rounded-lg p-3">
+              <div class="h-4 bg-gray-300 rounded-full w-3/4 mb-2 animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-full mb-1 animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-2/3 mb-2 animate-pulse"></div>
+              <div class="h-4 bg-gray-300 rounded-full w-1/2 animate-pulse"></div>
+            </div>
+          </div>
 
-        <!-- Button check -->
-        <button id="checkAvailability"
-          class="mt-2 bg-blue-600 hover:bg-blue-900 hover:text-white text-white px-4 py-2 rounded font-bold"
-          data-aos="zoom-in">
-          Check Tour Date
-        </button>
+          <!-- Quantity Skeleton -->
+          <div class="mt-6">
+            <div class="h-5 bg-gray-300 rounded-full w-32 mb-3 animate-pulse"></div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border rounded p-2">
+                <div class="h-4 bg-gray-300 rounded-full w-16 animate-pulse"></div>
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 bg-gray-300 rounded animate-pulse"></div>
+                  <div class="w-8 h-4 bg-gray-300 rounded animate-pulse"></div>
+                  <div class="w-8 h-8 bg-gray-300 rounded animate-pulse"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between border rounded p-2">
+                <div class="h-4 bg-gray-300 rounded-full w-20 animate-pulse"></div>
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 bg-gray-300 rounded animate-pulse"></div>
+                  <div class="w-8 h-4 bg-gray-300 rounded animate-pulse"></div>
+                  <div class="w-8 h-8 bg-gray-300 rounded animate-pulse"></div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <div id="datePickerWrapper" class="hidden mt-4">
-          <label for="tourDate" class="font-medium">Choose the Date: </label>
-          <input type="date" id="tourDate" class="border rounded p-2 mt-2 w-full sm:w-auto">
-        </div>
-
-        <h6 class="">
-          Note: Package can only be booked at the very least 2 days prior to tour date of your choice and maximum 90 days from booking.
-        </h6>
-
-        <div class="mt-6" data-aos="zoom-in">
-          <h3 class="font-semibold mb-2">Package type</h3>
-
-          <div id="packageOptions" class="grid sm:grid-cols-2 gap-3">
-            <?php if (!empty($packages)): ?>
-              <?php foreach ($packages as $p): ?>
-                <?php
-                $itinerary = json_decode($p['itinerary'], true) ?: [];
-                $what_included = json_decode($p['what_included'], true) ?: [];
-                $locations = json_decode($p['locations'], true) ?: [];
-                $is_private = stripos($p['package_name'], 'Private') !== false;
-                ?>
-
-                <button
-                  type="button"
-                  class="package border rounded-lg p-3 hover:border-blue-500 font-bold text-center transition relative"
-                  data-name="<?= esc($p['package_name']) ?>"
-                  data-description="<?= esc($p['package_description']) ?>"
-                  data-price="<?= esc($p['price']) ?>"
-                  data-itinerary='<?= esc(json_encode($itinerary)) ?>'
-                  data-included='<?= esc(json_encode($what_included)) ?>'
-                  data-locations='<?= esc(json_encode($locations)) ?>'>
-
-                  <?= esc($p['package_name']) ?><br>
-
-                  <span class="text-gray-500 font-normal text-sm">
-                    <?= esc($p['package_description']) ?>
-                  </span>
-
-                  <span class="block mt-2 text-blue-600 font-bold">
-                    RM <?= esc(number_format($p['price'], 2)) ?>
-                  </span>
-                </button>
-
-              <?php endforeach; ?>
-            <?php else: ?>
-              <div class="text-gray-500 italic">No packages available.</div>
-            <?php endif; ?>
+          <!-- Price + Actions Skeleton -->
+          <div class="mt-6 flex items-center justify-between">
+            <div class="h-6 bg-gray-300 rounded-full w-24 animate-pulse"></div>
+            <div class="h-10 bg-gray-300 rounded w-24 animate-pulse"></div>
           </div>
         </div>
 
-        <!-- Container where time picker will appear -->
-        <div id="timePickerContainer" class="mt-4 hidden"></div>
+        <!-- Real Content (Visible) -->
+        <div class="real-content">
+          <h2 class="text-xl font-bold mb-4">Package options</h2>
 
-        <!-- Quantity -->
-        <div class="mt-6" data-aos="zoom-in">
-          <h3 class="font-semibold mb-2">Number of Pax:</h3>
-          <div class="space-y-3">
+          <button id="checkAvailability"
+            class="mt-2 bg-blue-600 hover:bg-blue-900 hover:text-white text-white px-4 py-2 rounded font-bold"
+            data-aos="zoom-in">
+            Check Tour Date
+          </button>
 
-            <!-- Adult -->
-            <div class="flex items-center justify-between border rounded p-2">
-              <span>Adult</span>
-              <div class="flex items-center gap-2">
-                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="adult" data-action="decrease">-</button>
-                <span id="adultQty">0</span>
-                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="adult" data-action="increase">+</button>
-              </div>
-            </div>
-
-            <!-- Children -->
-            <div class="flex items-center justify-between border rounded p-2">
-              <span>Children</span>
-              <div class="flex items-center gap-2">
-                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="children" data-action="decrease">-</button>
-                <span id="childrenQty">0</span>
-                <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="children" data-action="increase">+</button>
-              </div>
-            </div>
-
+          <div id="datePickerWrapper" class="hidden mt-4">
+            <label for="tourDate" class="font-medium">Choose the Date: </label>
+            <input type="date" id="tourDate" class="border rounded p-2 mt-2 w-full sm:w-auto">
           </div>
-        </div>
 
-        <!-- Price + Actions -->
-        <div class="mt-6 flex items-center justify-between">
-          <p class="text-lg font-bold">RM <span id="totalPrice">0.00</span></p>
-          <div class="flex gap-3">
-            <button id="openBookingPopup"
-              class="bg-blue-600 text-white px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white">
-              Book now
-            </button>
+          <h6 class="">
+            Note: Package can only be booked at the very least 2 days prior to tour date of your choice and maximum 90 days from booking.
+          </h6>
+
+          <div class="mt-6" data-aos="zoom-in">
+            <h3 class="font-semibold mb-2">Package type</h3>
+
+            <div id="packageOptions" class="grid sm:grid-cols-2 gap-3">
+              <?php
+              if (!empty($packages)): ?>
+                <?php foreach ($packages as $p): ?>
+                  <?php
+                  $itinerary = json_decode($p['itinerary'], true) ?: [];
+                  $what_included = json_decode($p['what_included'], true) ?: [];
+                  $locations = json_decode($p['locations'], true) ?: [];
+                  $is_private = stripos($p['package_name'], 'Private') !== false;
+                  $time = $p['time'] ? json_decode($p['time'], true) : [];
+                  ?>
+
+                  <button
+                    type="button"
+                    class="package border rounded-lg p-3 hover:border-blue-500 font-bold text-center transition relative"
+                    data-name="<?= esc($p['package_name']) ?>"
+                    data-description="<?= esc($p['package_description']) ?>"
+                    data-price="<?= esc($p['price']) ?>"
+                    data-itinerary='<?= esc(json_encode($itinerary)) ?>'
+                    data-included='<?= esc(json_encode($what_included)) ?>'
+                    data-time='<?= esc(json_encode($time)) ?>'
+                    data-type_price='<?= esc($p['type_price']) ?>'
+                    data-locations='<?= esc(json_encode($locations)) ?>'>
+                    
+
+                    <?= esc($p['package_name']) ?><br>
+                    <div id="timeContainer" data-times='<?= json_encode($time) ?>'></div>
+
+
+                    <span class="text-gray-500 font-normal text-sm">
+                      <?= esc($p['package_description']) ?>
+                    </span>
+
+                    <span class="block mt-2 text-blue-600 font-bold">
+                      RM <?= esc(number_format($p['price'], 2)) ?>
+                    </span>
+                  </button>
+
+                <?php endforeach; ?>
+              <?php else: ?>
+                <div class="text-gray-500 italic">No packages available.</div>
+              <?php endif; ?>
+            </div>
+          </div>
+
+          <?php if (!empty($packages)): ?>
+            <?php foreach ($packages as $p): ?><?php
+                $times = $p['time'] ? json_decode($p['time'], true) : [];
+            ?>
+          <div id="timeContainer" data-times='<?= json_encode($times) ?>'></div>
+          <div id="timePickerContainer" class="mt-4 hidden"></div>
+            <?php endforeach; ?>
+          <?php endif; ?>
+
+          <div class="mt-6" data-aos="zoom-in">
+            <h3 class="font-semibold mb-2">Number of Pax:</h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border rounded p-2">
+                <span>Adult</span>
+                <div class="flex items-center gap-2">
+                  <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="adult" data-action="decrease">-</button>
+                  <span id="adultQty">0</span>
+                  <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="adult" data-action="increase">+</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between border rounded p-2">
+                <span>Children</span>
+                <div class="flex items-center gap-2">
+                  <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="children" data-action="decrease">-</button>
+                  <span id="childrenQty">0</span>
+                  <button class="px-3 py-1 bg-gray-200 rounded quantity-btn" data-type="children" data-action="increase">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between">
+            <p class="text-lg font-bold">RM <span id="totalPrice">0.00</span></p>
+            <div class="flex gap-3">
+              <button id="openBookingPopup"
+                class="bg-blue-600 text-white px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
+                onclick="scrollToTop()">
+                Book now
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -174,40 +232,46 @@
       <!-- Popup Overlay -->
       <div id="bookingPopup" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 transition-opacity duration-300 ease-in-out">
         <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
-          <!-- Close Button -->
-          <button id="closePopup" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">&times;</button>
+          <button id="closePopup"
+            class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">&times;</button>
 
           <h2 class="text-xl font-bold mb-4">Booking Summary</h2>
 
-          <!-- Summary Section -->
           <div id="bookingSummary" class="mb-4 text-sm space-y-1"></div>
 
-          <!-- Customer Details -->
           <h3 class="font-semibold mb-2">Your Details</h3>
-          <form id="customerForm" method="post" action="<?= base_url('booking/save') ?>" class="space-y-3">
-            <?= csrf_field() ?>
-
+          <form id="customerForm" class="space-y-3" method="post" action="<?= base_url('booking/save') ?>">
             <div>
               <label class="block text-sm font-medium">Full Name</label>
-              <input type="text" id="custName" name="name" class="border rounded p-2 w-full" required>
+              <input type="text" id="custName" name="name" class="border rounded p-2 w-full" required autocomplete="name">
             </div>
-
             <div>
               <label class="block text-sm font-medium">Email</label>
-              <input type="email" id="custEmail" name="email" class="border rounded p-2 w-full" required>
+              <input type="email" id="custEmail" name="email" class="border rounded p-2 w-full" required autocomplete="email">
             </div>
-
             <div>
               <label class="block text-sm font-medium">Phone Number</label>
-              <input type="tel" id="custPhone" name="phone" class="border rounded p-2 w-full" required>
+              
+              <label class="flex items-center border rounded p-2 w-full mt-3">
+                <span class="text-gray-500 mr-1">+60</span>
+                <input
+                  type="tel"
+                  id="custPhone"
+                  name="phone"
+                  class="tabular-nums flex-1 outline-none"
+                  required
+                  autocomplete="name"
+                  pattern="[0-9]*"
+                  minLength="9"
+                  maxLength="9"/>
+              </label>
             </div>
 
             <div>
               <label class="block text-sm font-medium">Place of Stay</label>
-              <input type="text" id="custLocation" name="location" class="border rounded p-2 w-full" required>
+              <input type="text" inputmode="text" id="custLocation" name="location" class="border rounded p-2 w-full" required>
             </div>
 
-            <!-- Hidden booking values filled by JS -->
             <input type="hidden" id="packageInput" name="package">
             <input type="hidden" id="dateInput" name="date">
             <input type="hidden" id="timeInput" name="time">
@@ -215,7 +279,14 @@
             <input type="hidden" id="childrenInput" name="children">
             <input type="hidden" id="totalInput" name="total">
 
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-full font-bold">
+            <h6 class="text-sm font-bold">Reminder: please make sure all details are correct before booking confirmation.</h6>
+            <input type="checkbox" class="checkbox checkbox-primary" id="terms" />
+            <label class="label">
+              <span class="label-text">I agree to the <a href="<?php echo base_url('terms') ?>" class="link link-hover text-blue-600">terms and conditions</a></span>
+            </label>
+
+            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-full"
+              style="background: #002DFF">
               Confirm Booking
             </button>
           </form>
@@ -227,43 +298,73 @@
       <div class="bg-gray-100 rounded-xl shadow p-6" data-aos="zoom-in"
         style="box-shadow: 0 0 0 2px rgba(255,255,255,0.2),0 10px 25px rgba(110, 96, 96, 0.4),0 6px 15px rgba(107, 94, 94, 0.3);">
 
-        <details id="itineraryDetails" class="mb-3" open>
-          <summary class="cursor-pointer text-lg font-semibold">Itinerary</summary>
-          <ul id="itineraryList" class="text-base mt-2 space-y-1"></ul>
-        </details>
+        <!-- Right Section Skeletons (Hidden) -->
+        <div class="skeleton-right-section hidden">
+          <div class="mb-3">
+            <div class="h-5 bg-gray-300 rounded-full w-32 mb-2 animate-pulse"></div>
+            <div class="space-y-2">
+              <div class="h-3 bg-gray-200 rounded-full w-full animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-5/6 animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-4/6 animate-pulse"></div>
+            </div>
+          </div>
 
-        <details id="includedDetails" class="mb-3" open>
-          <summary class="cursor-pointer text-lg font-semibold">What's included</summary>
-          <ul id="includedList" class="text-base mt-2 space-y-1"></ul>
-        </details>
+          <div class="mb-3">
+            <div class="h-5 bg-gray-300 rounded-full w-40 mb-2 animate-pulse"></div>
+            <div class="space-y-2">
+              <div class="h-3 bg-gray-200 rounded-full w-full animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-5/6 animate-pulse"></div>
+              <div class="h-3 bg-gray-200 rounded-full w-4/6 animate-pulse"></div>
+            </div>
+          </div>
 
-        <details id="jettyDetails" class="mb-3" open>
-          <summary class="cursor-pointer text-lg font-semibold flex items-center gap-2">
-            📍 Jetty Locations
-          </summary>
+          <div class="mb-3">
+            <div class="h-5 bg-gray-300 rounded-full w-36 mb-2 animate-pulse"></div>
+            <div class="w-10 h-10 bg-gray-300 rounded animate-pulse"></div>
+          </div>
+        </div>
 
-          <a
-            id="jettyList"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center w-10 h-10 hover:bg-blue-200 text-blue-600 mt-2"
-            title="Open Jetty Location">
-            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
-              <path fill="#1c9957" d="M42,39V9c0-1.657-1.343-3-3-3H9C7.343,6,6,7.343,6,9v30c0,1.657,1.343,3,3,3h30C40.657,42,42,40.657,42,39z"></path>
-              <path fill="#3e7bf1" d="M9,42h30c1.657,0-15-16-15-16S7.343,42,9,42z"></path>
-              <path fill="#cbccc9" d="M42,39V9c0-1.657-16,15-16,15S42,40.657,42,39z"></path>
-              <path fill="#efefef" d="M39,42c1.657,0,3-1.343,3-3v-0.245L26.245,23L23,26.245L38.755,42H39z"></path>
-              <path fill="#ffd73d" d="M42,9c0-1.657-1.343-3-3-3h-0.245L6,38.755V39c0,1.657,1.343,3,3,3h0.245L42,9.245V9z"></path>
-              <path fill="#d73f35" d="M36,2c-5.523,0-10,4.477-10,10c0,6.813,7.666,9.295,9.333,19.851C35.44,32.531,35.448,33,36,33s0.56-0.469,0.667-1.149C38.334,21.295,46,18.813,46,12C46,6.477,41.523,2,36,2z"></path>
-              <path fill="#752622" d="M36 8.5A3.5 3.5 0 1 0 36 15.5A3.5 3.5 0 1 0 36 8.5Z"></path>
-              <path fill="#fff" d="M14.493,12.531v2.101h2.994c-0.392,1.274-1.455,2.185-2.994,2.185c-1.833,0-3.318-1.485-3.318-3.318s1.486-3.318,3.318-3.318c0.824,0,1.576,0.302,2.156,0.799l1.548-1.547C17.22,8.543,15.92,8,14.493,8c-3.038,0-5.501,2.463-5.501,5.5s2.463,5.5,5.501,5.5c4.81,0,5.637-4.317,5.184-6.461L14.493,12.531z"></path>
-            </svg>
-          </a>
-        </details>
+        <!-- Real Right Section Content (Visible) -->
+        <div class="real-right-content">
+          <details id="itineraryDetails" class="mb-3" open>
+            <summary class="cursor-pointer text-lg font-semibold">Itinerary</summary>
+            <ul id="itineraryList" class="text-base mt-2 space-y-1"></ul>
+          </details>
+
+          <details id="includedDetails" class="mb-3" open>
+            <summary class="cursor-pointer text-lg font-semibold">What's included</summary>
+            <ul id="includedList" class="text-base mt-2 space-y-1"></ul>
+          </details>
+
+          <details id="jettyDetails" class="mb-3" open>
+            <summary class="cursor-pointer text-lg font-semibold flex items-center gap-2">
+              📍 Jetty Locations
+            </summary>
+
+            <a
+              id="jettyList"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center w-10 h-10 hover:bg-blue-200 text-blue-600 mt-2"
+              title="Open Jetty Location">
+              <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
+                <path fill="#1c9957" d="M42,39V9c0-1.657-1.343-3-3-3H9C7.343,6,6,7.343,6,9v30c0,1.657,1.343,3,3,3h30C40.657,42,42,40.657,42,39z"></path>
+                <path fill="#3e7bf1" d="M9,42h30c1.657,0-15-16-15-16S7.343,42,9,42z"></path>
+                <path fill="#cbccc9" d="M42,39V9c0-1.657-16,15-16,15S42,40.657,42,39z"></path>
+                <path fill="#efefef" d="M39,42c1.657,0,3-1.343,3-3v-0.245L26.245,23L23,26.245L38.755,42H39z"></path>
+                <path fill="#ffd73d" d="M42,9c0-1.657-1.343-3-3-3h-0.245L6,38.755V39c0,1.657,1.343,3,3,3h0.245L42,9.245V9z"></path>
+                <path fill="#d73f35" d="M36,2c-5.523,0-10,4.477-10,10c0,6.813,7.666,9.295,9.333,19.851C35.44,32.531,35.448,33,36,33s0.56-0.469,0.667-1.149C38.334,21.295,46,18.813,46,12C46,6.477,41.523,2,36,2z"></path>
+                <path fill="#752622" d="M36 8.5A3.5 3.5 0 1 0 36 15.5A3.5 3.5 0 1 0 36 8.5Z"></path>
+                <path fill="#fff" d="M14.493,12.531v2.101h2.994c-0.392,1.274-1.455,2.185-2.994,2.185c-1.833,0-3.318-1.485-3.318-3.318s1.486-3.318,3.318-3.318c0.824,0,1.576,0.302,2.156,0.799l1.548-1.547C17.22,8.543,15.92,8,14.493,8c-3.038,0-5.501,2.463-5.501,5.5s2.463,5.5,5.501,5.5c4.81,0,5.637-4.317,5.184-6.461L14.493,12.531z"></path>
+              </svg>
+            </a>
+          </details>
+        </div>
       </div>
     </div>
   </section>
+  <div class="spacer" style="height: 50px;"></div>
 
   <div id="toast" class="fixed inset-0 flex items-center justify-center pointer-events-none">
     <div id="toastMessage" class="bg-red-500 text-white px-6 py-3 rounded shadow opacity-0 transform transition-all duration-300"></div>
@@ -274,6 +375,15 @@
     <?= $this->renderSection('content') ?>
     <?= $this->include('footer/footer') ?>
   </section>
+
+  <script>
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  </script>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="<?= base_url('assets/js/script.js') ?>"></script>

@@ -173,7 +173,7 @@ class VendorController extends BaseController
         $what_included  = $this->request->getPost('what_included');
         $times          = $this->request->getPost('time');
         $locations      = $this->request->getPost('locations');
-        $type_price     = $this->request->getPost('type_price') ? '1' : '0';
+        $type_price     = $this->request->getPost('type_price') ? '1' : '';
 
 
         $exists = $packageModel

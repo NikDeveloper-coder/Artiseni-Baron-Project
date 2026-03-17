@@ -20,7 +20,7 @@
 
 </head>
 
-<body class="bg-white text-gray-800">
+<body class="bg-white text-gray-800 overflow-x-hidden">
   <?php
   // fallback values (if DB empty)
   $logoUrl  = !empty($header['logo_url']) ? $header['logo_url'] : base_url('assets/images/png/Logo CCB/Icon CCB White.png');
@@ -33,7 +33,7 @@
   ?>
 
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500 rounded-b-xl">
-    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
+    <div class="w-full flex justify-between items-center px-4 py-2">
       <a href="<?= base_url('/') ?>" class="flex items-center gap-3">
         <!-- LOGO SKELETON -->
         <?php if (empty($logoUrl) || $logoUrl === base_url('assets/images/png/Logo CCB/Icon CCB White.png')): ?>
@@ -50,7 +50,7 @@
 
           <h1
             id="logo-text"
-            class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
+            class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
             <?= esc($brand) ?>
           </h1>
         <?php endif; ?>
@@ -91,7 +91,7 @@
           <span class="sr-only">Loading menu button...</span>
         </div>
       <?php else: ?>
-        <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110" type="button">
+        <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110 px-0.5" type="button">
           <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -129,8 +129,8 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
-    <div class="absolute inset-0">
+  <section class="relative w-full overflow-hidden">
+    <div class="relative aspect-video w-full max-w-full">
       <!-- VIDEO SKELETON PLACEHOLDER (from Flowbite) -->
       <?php if (empty($videoUrl) || $videoUrl === base_url('assets/images/Banner.mp4')): // Basic check for empty/default video 
       ?>
@@ -149,7 +149,7 @@
           playsinline
           disablepictureinpicture
           preload="none"
-          class="w-full h-full object-cover aspect-square">
+          class="w-full h-full object-cover">
           <source src="<?= esc($videoUrl) ?>" type="video/mp4">
         </video>
       <?php endif; ?>
@@ -264,7 +264,7 @@
   </section>
 
   <!-- Book Now Section -->
-  <section id="book" class="my-12 mx-6" data-aos="fade-down" data-aos-delay="150">
+  <section id="book" class="my-12 px-6" data-aos="fade-down" data-aos-delay="150">
     <div class="max-w-7xl mx-auto">
 
       <!-- Title with Skeletons -->
@@ -469,7 +469,7 @@
 
 
   <!-- Carousel -->
-  <section id="gallery">
+  <section id="gallery" class="overflow-hidden">
     <div class="w-full relative">
       <div class="swiper multiple-slide-carousel swiper-container relative">
         <div class="swiper-wrapper mb-16">

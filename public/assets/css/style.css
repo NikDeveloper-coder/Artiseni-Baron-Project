@@ -67,3 +67,8 @@ background: #4f46e5;
 #book .overflow-x-auto::-webkit-scrollbar {
    display: none;
 }
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}

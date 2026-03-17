@@ -47,9 +47,9 @@ Events::on('pre_system', static function (): void {
         service('toolbar')->respond();
         // Hot Reload route - for framework use on the hot reloader.
         if (ENVIRONMENT === 'development') {
-            service('routes')->get('__hot-reload', static function (): void {
-                (new HotReloader())->run();
-            });
+            //service('routes')->get('__hot-reload', static function (): void {
+                //(new HotReloader())->run();
+            //});
         }
     }
 });

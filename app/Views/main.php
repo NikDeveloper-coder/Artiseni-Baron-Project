@@ -21,7 +21,6 @@
 </head>
 
 <body class="bg-white text-gray-800">
-
   <?php
   // fallback values (if DB empty)
   $logoUrl  = !empty($header['logo_url']) ? $header['logo_url'] : base_url('assets/images/png/Logo CCB/Icon CCB White.png');
@@ -36,21 +35,39 @@
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500 rounded-b-xl">
     <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-2">
       <a href="<?= base_url('/') ?>" class="flex items-center gap-3">
-        <img
-          src="<?= esc($logoUrl) ?>"
-          alt="<?= esc($brand) ?> Logo"
-          class="h-10 w-auto" />
+        <!-- LOGO SKELETON -->
+        <?php if (empty($logoUrl) || $logoUrl === base_url('assets/images/png/Logo CCB/Icon CCB White.png')): ?>
+          <div role="status" class="flex items-center gap-3 animate-pulse">
+            <div class="h-10 w-10 bg-gray-300 rounded-lg"></div> <!-- Logo placeholder -->
+            <div class="h-8 w-48 bg-gray-300 rounded-full"></div> <!-- Brand text placeholder -->
+            <span class="sr-only">Loading header...</span>
+          </div>
+        <?php else: ?>
+          <img
+            src="<?= esc($logoUrl) ?>"
+            alt="<?= esc($brand) ?> Logo"
+            class="h-10 w-auto" />
 
-        <h1
-          id="logo-text"
-          class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
-          <?= esc($brand) ?>
-        </h1>
+          <h1
+            id="logo-text"
+            class="text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
+            <?= esc($brand) ?>
+          </h1>
+        <?php endif; ?>
       </a>
 
       <!-- Desktop Navigation -->
       <nav id="nav-links" class="hidden md:flex space-x-8">
         <?php if (empty($nav)): ?>
+          <!-- NAVIGATION SKELETON -->
+          <div role="status" class="flex space-x-8 animate-pulse">
+            <div class="h-6 w-16 bg-gray-300 rounded-full"></div> <!-- Home -->
+            <div class="h-6 w-20 bg-gray-300 rounded-full"></div> <!-- About -->
+            <div class="h-6 w-24 bg-gray-300 rounded-full"></div> <!-- Gallery -->
+            <div class="h-6 w-20 bg-gray-300 rounded-full"></div> <!-- Contact -->
+            <span class="sr-only">Loading navigation...</span>
+          </div>
+        <?php elseif (empty($nav)): ?>
           <!-- fallback if no nav items in DB -->
           <a href="<?= base_url('/') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">
             Home
@@ -68,19 +85,35 @@
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110" type="button">
-        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <?php if (empty($nav)): ?>
+        <div role="status" class="md:hidden animate-pulse">
+          <div class="h-8 w-8 bg-gray-300 rounded-lg"></div>
+          <span class="sr-only">Loading menu button...</span>
+        </div>
+      <?php else: ?>
+        <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110" type="button">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      <?php endif; ?>
     </div>
 
     <!-- Mobile Dropdown Menu -->
     <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-white/90 backdrop-blur-md rounded-xl shadow-lg mx-4 mt-3 space-y-2">
       <?php if (empty($nav)): ?>
+        <!-- MOBILE MENU SKELETON -->
+        <div role="status" class="space-y-2 p-2 animate-pulse">
+          <div class="h-12 bg-gray-200 rounded-lg w-full"></div> <!-- Menu item 1 -->
+          <div class="h-12 bg-gray-200 rounded-lg w-full"></div> <!-- Menu item 2 -->
+          <div class="h-12 bg-gray-200 rounded-lg w-full"></div> <!-- Menu item 3 -->
+          <div class="h-12 bg-gray-200 rounded-lg w-full"></div> <!-- Menu item 4 -->
+          <span class="sr-only">Loading mobile menu...</span>
+        </div>
+      <?php elseif (empty($nav)): ?>
         <a href="<?= base_url('/') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">
           Home
         </a>
@@ -98,16 +131,28 @@
   <!-- Hero Section -->
   <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
     <div class="absolute inset-0">
-      <video
-        autoplay
-        loop
-        muted
-        playsinline
-        disablepictureinpicture
-        preload="none"
-        class="w-full h-full object-cover aspect-square">
-        <source src="<?= esc($videoUrl) ?>" type="video/mp4">
-      </video>
+      <!-- VIDEO SKELETON PLACEHOLDER (from Flowbite) -->
+      <?php if (empty($videoUrl) || $videoUrl === base_url('assets/images/Banner.mp4')): // Basic check for empty/default video 
+      ?>
+        <div role="status" class="flex items-center justify-center h-full w-full bg-gray-200 animate-pulse">
+          <svg class="w-11 h-11 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M10 3v4a1 1 0 0 1-1 1H5m14-4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1ZM9 12h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Zm5.697 2.395v-.733l1.269-1.219v2.984l-1.268-1.032Z" />
+          </svg>
+          <span class="sr-only">Loading video...</span>
+        </div>
+      <?php else: ?>
+        <!-- Your actual video -->
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          disablepictureinpicture
+          preload="none"
+          class="w-full h-full object-cover aspect-square">
+          <source src="<?= esc($videoUrl) ?>" type="video/mp4">
+        </video>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -115,18 +160,32 @@
   <!-- Description -->
   <section class="p-6 bg-cover flex items-center justify-center text-center overflow-hidden">
     <!-- Content Box -->
-    <div class="relative max-w-2xl border border-blue-300 p-10 bg-[<?= esc($description['background_color']); ?>] backdrop-blur-md" data-aos="fade-down">
+    <?php if (empty($description)): ?>
+      <!-- SKELETON START - Description Placeholder (Based on Default Skeleton) -->
+      <div role="status" class="max-w-2xl w-full p-10 border border-blue-300 bg-gray-200 backdrop-blur-md animate-pulse">
+        <div class="h-8 bg-gray-300 rounded-full w-48 mb-6 mx-auto"></div> <!-- Title -->
+        <div class="w-12 h-0.5 bg-gray-400 mx-auto mb-4"></div> <!-- Small Line -->
+        <div class="space-y-3">
+          <div class="h-4 bg-gray-300 rounded-full w-full"></div>
+          <div class="h-4 bg-gray-300 rounded-full w-5/6 mx-auto"></div>
+          <div class="h-4 bg-gray-300 rounded-full w-4/6 mx-auto"></div>
+        </div>
+        <span class="sr-only">Loading description...</span>
+      </div>
+      <!-- SKELETON END -->
+    <?php else: ?>
+      <div class="relative max-w-2xl border border-blue-300 p-10 bg-[<?= esc($description['background_color']); ?>] backdrop-blur-md" data-aos="fade-down">
 
-      <h3 class="text-4xl font-bold mb-6" style="color: <?= esc($description['title_color']); ?>;" data-aos="fade-up"><?= esc($description['title']) ?></h3>
-      <!-- Small Line -->
-      <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
+        <h3 class="text-4xl font-bold mb-6" style="color: <?= esc($description['title_color']); ?>;" data-aos="fade-up"><?= esc($description['title']) ?></h3>
+        <!-- Small Line -->
+        <div class="w-12 h-0.5 bg-blue-400 mx-auto mb-4"></div>
 
-      <!-- Description -->
-      <p class=" mb-6 font-semibold whitespace-pre-line" style="color: <?= esc($description['text_color']); ?>">
-        <?= esc($description['description']) ?>
-      </p>
-    </div>
-
+        <!-- Description -->
+        <p class=" mb-6 font-semibold whitespace-pre-line" style="color: <?= esc($description['text_color']); ?>">
+          <?= esc($description['description']) ?>
+        </p>
+      </div>
+    <?php endif; ?>
   </section>
 
   <!-- About Us -->
@@ -141,18 +200,36 @@
   $sectionStyle = ($bgType === 'image')
     ? "background-image:url('" . esc($bgVal) . "'); background-size:cover; background-position:center;"
     : "background:" . esc($bgVal) . ";";
-
-  echo $settings['id'];
   ?>
 
   <!--Card Section-->
   <section class="p-6 bg-cover text-center" id="<?= esc($sid) ?>" style="<?= $sectionStyle ?>">
-    <h3 class="text-4xl font-bold mb-6" data-aos="fade-up" style="color: <?= esc($titleColor) ?>;">
-      <?= esc($title) ?>
-    </h3>
+    <!-- SECTION TITLE SKELETON -->
+    <?php if (empty($cards)): ?>
+      <div role="status" class="flex flex-col items-center mb-6 animate-pulse">
+        <div class="h-10 w-64 bg-gray-300 rounded-full"></div>
+        <span class="sr-only">Loading section title...</span>
+      </div>
+    <?php else: ?>
+      <h3 class="text-4xl font-bold mb-6" data-aos="fade-up" style="color: <?= esc($titleColor) ?>;">
+        <?= esc($title) ?>
+      </h3>
+    <?php endif; ?>
 
     <div class="flex flex-wrap justify-center gap-6 p-4">
-      <?php if (!empty($cards)): ?>
+      <?php if (empty($cards)): ?>
+        <!-- SKELETON START - Cards Placeholder (Based on Card Placeholder) -->
+        <?php for ($i = 0; $i < 4; $i++): ?>
+          <div role="status" class="w-64 h-auto min-h-72 flex flex-col items-center justify-center p-4 rounded-lg shadow-xs animate-pulse bg-gray-200">
+            <div class="w-12 h-12 bg-gray-300 rounded-full mb-3"></div> <!-- Icon Placeholder -->
+            <div class="h-4 bg-gray-300 rounded-full w-3/4 mb-2"></div> <!-- Heading -->
+            <div class="h-3 bg-gray-300 rounded-full w-5/6 mb-1"></div> <!-- Description Line 1 -->
+            <div class="h-3 bg-gray-300 rounded-full w-4/6"></div> <!-- Description Line 2 -->
+            <span class="sr-only">Loading cards...</span>
+          </div>
+        <?php endfor; ?>
+        <!-- SKELETON END -->
+      <?php else: ?>
         <?php foreach ($cards as $c): ?>
           <?php
           // Card styles (defaults)
@@ -182,9 +259,6 @@
           </div>
 
         <?php endforeach; ?>
-      <?php else: ?>
-        <!-- fallback if no cards -->
-        <div class="text-sm text-gray-500">No cards configured yet.</div>
       <?php endif; ?>
     </div>
   </section>
@@ -193,18 +267,49 @@
   <section id="book" class="my-12 mx-6" data-aos="fade-down" data-aos-delay="150">
     <div class="max-w-7xl mx-auto">
 
-      <!-- Title -->
-      <div class="text-center mb-10">
-        <h2 class="text-3xl font-bold text-slate-800">Book Now</h2>
-        <p class="mt-2 text-slate-500 text-sm">
-          Choose your trusted vendor and book instantly
-        </p>
-      </div>
+      <!-- Title with Skeletons -->
+      <?php if (empty($vendor)): ?>
+        <div role="status" class="text-center mb-10 animate-pulse">
+          <!-- Main Title Skeleton -->
+          <div class="h-8 w-48 bg-gray-300 rounded-full mx-auto mb-3"></div>
+          <!-- Subtitle Skeleton -->
+          <div class="h-5 w-64 bg-gray-200 rounded-full mx-auto"></div>
+          <span class="sr-only">Loading book now section...</span>
+        </div>
+      <?php else: ?>
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold text-slate-800">Book Now</h2>
+          <p class="mt-2 text-slate-500 text-sm">
+            Choose your trusted vendor and book instantly
+          </p>
+        </div>
+      <?php endif; ?>
 
       <?php if (empty($vendor)): ?>
-        <div class="text-center text-slate-500 py-10">
-          No vendors available.
+        <!-- SKELETON START - Vendor Cards Placeholder (Based on Card/Image Placeholder) -->
+        <div role="status" class="flex gap-6 overflow-x-auto pb-6 animate-pulse">
+          <?php for ($i = 0; $i < 3; $i++): ?>
+            <div class="snap-start shrink-0 w-[85%] sm:w-[360px]">
+              <div class="bg-white border border-blue-100 rounded-2xl overflow-hidden shadow-md">
+                <div class="h-52 w-full bg-gray-200 flex items-center justify-center">
+                  <svg class="w-11 h-11 text-gray-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m3 16 5-7 6 6.5m6.5 2.5L16 13l-4.286 6M14 10h.01M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z" />
+                  </svg>
+                </div>
+                <div class="p-6 text-center space-y-3">
+                  <div class="h-6 bg-gray-200 rounded-full w-3/4 mx-auto"></div> <!-- Vendor Name -->
+                  <div class="h-4 bg-gray-200 rounded-full w-1/2 mx-auto"></div> <!-- Subtitle -->
+                  <div class="flex gap-3 justify-center pt-3">
+                    <div class="h-9 w-20 bg-gray-200 rounded-lg"></div> <!-- Read More Button -->
+                    <div class="h-9 w-20 bg-gray-300 rounded-lg"></div> <!-- Book Now Button -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php endfor; ?>
+          <span class="sr-only">Loading vendors...</span>
         </div>
+        <!-- SKELETON END -->
       <?php else: ?>
 
         <div class="relative">
@@ -301,16 +406,13 @@
                         <a
                           href="<?= site_url('packageBooking/physical/' . urlencode($v['vendor_name'] ?? '')) ?>"
                           class="inline-flex items-center
-                         text-white
-                         bg-linear-to-r from-blue-500 to-blue-600
-                         hover:from-blue-600 hover:to-blue-700
-                         font-semibold rounded-lg
-                         text-sm px-5 py-2.5
-                         shadow-md
-                         transition
-                         focus:outline-none
-                         focus-visible:ring-2
-                         focus-visible:ring-blue-400">
+                          border border-blue-500
+                          text-white
+                          bg-blue-600   
+                          hover:bg-blue-700                          
+                          font-medium rounded-lg
+                          text-sm px-5 py-2.5
+                          transition">
                           Book Now
                         </a>
                       <?php endif; ?>
@@ -320,6 +422,37 @@
                 </div>
               </div>
             <?php endforeach; ?>
+
+            <?php
+            $vendorCount = count($vendor);
+            $ghostCards = max(0, 4 - $vendorCount);
+
+            for ($i = 0; $i < $ghostCards; $i++): ?>
+
+              <div class="snap-start shrink-0 w-[85%] sm:w-[360px] opacity-40 pointer-events-none">
+
+                <div class="bg-white border border-dashed border-slate-300
+                rounded-2xl overflow-hidden
+                shadow-sm">
+
+                  <div class="h-52 w-full bg-slate-100 flex items-center justify-center">
+                    <span class="text-slate-400 text-sm">Coming Soon</span>
+                  </div>
+
+                  <div class="p-6 text-center space-y-3">
+                    <h3 class="text-xl font-semibold text-slate-400">
+                      More Vendors Soon
+                    </h3>
+                    <p class="text-sm text-slate-400">
+                      Stay tuned for new partners
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
+
+            <?php endfor; ?>
 
           </div>
 
@@ -340,8 +473,20 @@
     <div class="w-full relative">
       <div class="swiper multiple-slide-carousel swiper-container relative">
         <div class="swiper-wrapper mb-16">
-
-          <?php if (!empty($carouselItems)): ?>
+          <?php if (empty($carouselItems)): ?>
+            <!-- SKELETON START - Carousel Placeholder (Based on Image Placeholder) -->
+            <?php for ($i = 0; $i < 3; $i++): ?>
+              <div class="swiper-slide">
+                <div role="status" class="rounded-2xl h-96 flex justify-center items-center bg-gray-200 animate-pulse">
+                  <svg class="w-11 h-11 text-gray-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m3 16 5-7 6 6.5m6.5 2.5L16 13l-4.286 6M14 10h.01M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z" />
+                  </svg>
+                  <span class="sr-only">Loading carousel...</span>
+                </div>
+              </div>
+            <?php endfor; ?>
+            <!-- SKELETON END -->
+          <?php else: ?>
             <?php foreach ($carouselItems as $it): ?>
               <div class="swiper-slide">
                 <div class="rounded-2xl h-96 flex justify-center items-center">
@@ -353,26 +498,11 @@
                 </div>
               </div>
             <?php endforeach; ?>
-          <?php else: ?>
-            <!-- fallback if no images in DB -->
-            <div class="swiper-slide">
-              <div class="rounded-2xl h-96 flex justify-center items-center bg-base-200">
-                <span class="text-gray-500 text-sm">No carousel images yet.</span>
-              </div>
-            </div>
           <?php endif; ?>
-
         </div>
       </div>
     </div>
-
-
   </section>
-
-
-  </div>
-  </section>
-
 
   <!-- Footer -->
   <?php include("footer/footer.php"); ?>

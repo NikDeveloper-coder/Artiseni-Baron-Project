@@ -11,6 +11,7 @@ class BookingModels extends Model
         'name',
         'email',
         'phone',
+        'place_stay',
         'package',
         'date',
         'time',

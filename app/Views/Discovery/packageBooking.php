@@ -220,8 +220,12 @@
             <p class="text-lg font-bold">RM <span id="totalPrice">0.00</span></p>
             <div class="flex gap-3">
               <button id="openBookingPopup"
+<<<<<<< HEAD
                 class="bg-blue-600 text-white px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white"
                 onclick="scrollToTop()">
+=======
+                class="bg-blue-600 text-white px-4 py-2 font-bold rounded-md hover:bg-blue-900 hover:text-white">
+>>>>>>> c0506413fc5dd0bb4f9a34fd11ca43156b482a53
                 Book now
               </button>
             </div>
@@ -251,6 +255,7 @@
             </div>
             <div>
               <label class="block text-sm font-medium">Phone Number</label>
+<<<<<<< HEAD
               
               <label class="flex items-center border rounded p-2 w-full mt-3">
                 <span class="text-gray-500 mr-1">+60</span>
@@ -265,6 +270,9 @@
                   minLength="9"
                   maxLength="9"/>
               </label>
+=======
+              <input type="tel" id="custPhone" name="phone" class="border rounded p-2 w-full" required autocomplete="tel">
+>>>>>>> c0506413fc5dd0bb4f9a34fd11ca43156b482a53
             </div>
 
             <div>

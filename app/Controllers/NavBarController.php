@@ -83,6 +83,7 @@ class NavBarController extends BaseController
 
         $video = $this->request->getFile('video');
         if (!$video || !$video->isValid() || $video->hasMoved()) {
+            log_message('debug', 'FILES: ' . print_r($_FILES, true));
             return redirect()->back()->with('error', 'No valid video uploaded.');
         }
 

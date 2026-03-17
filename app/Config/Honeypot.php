@@ -21,6 +21,7 @@ class Honeypot extends BaseConfig
      */
     public string $name = 'honeypot';
 
+
     /**
      * Honeypot HTML Template
      */

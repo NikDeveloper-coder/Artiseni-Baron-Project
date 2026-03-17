@@ -38,7 +38,7 @@
                 <thead>
                     <tr>
                         <th>Package Name</th>
-                        <th class="w-44 text-center">Actions</th>
+                        <th class="text-center">Actions</th>
                         <th class="text-center">Status</th>
                     </tr>
                 </thead>
@@ -61,8 +61,8 @@
                                     <?= esc($p['package_name']) ?>
                                 </td>
 
-                                <td class="text-right">
-                                    <div class="flex justify-start gap-2 flex-wrap">
+                                <td>
+                                    <div class="flex justify-center gap-2">
 
                                         <!-- Preview modal button -->
                                         <button class="btn btn-sm btn-outline" onclick="document.getElementById('<?= $modalId ?>').showModal()">
@@ -70,7 +70,7 @@
                                         </button>
 
                                         <a href="#"
-                                            class="btn btn-sm btn-warning btn-outline p-2.5 justify-start"
+                                            class="btn btn-sm btn-warning btn-outline p-2.5"
                                             data-delete-url="<?= base_url('admin/approved_package/' . $pid) ?>"
                                             data-reject-url="<?= base_url('admin/reject_package/' . $pid) ?>"
                                             onclick="openDeleteModal(this)">
@@ -175,7 +175,7 @@
                                     </dialog>
 
                                 </td>
-                                <td>
+                                <td class="text-center">
                                     <?php if ($p['status'] === "Approved"): ?>
                                         <span class="badge badge-success">Approved</span>
                                     <?php elseif ($p['status'] === "Pending"): ?>
@@ -183,6 +183,7 @@
                                     <?php else: ?>
                                         <span class="badge badge-error">Rejected</span>
                                     <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
 

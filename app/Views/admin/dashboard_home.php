@@ -207,6 +207,9 @@
           <?php endif; ?>
         </tbody>
       </table>
+      <div class="flex justify-center mt-4">
+          <?= $pager->links('default','tailwind_full') ?>
+      </div>
     </div>
 
   </div>

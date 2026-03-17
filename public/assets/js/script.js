@@ -1,3 +1,5 @@
+
+
 document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------
   // AOS
@@ -17,6 +19,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     toastMsg.classList.add("opacity-100", "scale-100");
     setTimeout(() => toastMsg.classList.remove("opacity-100"), 2000);
+  }
+
+  function checkStatus() {
+    // Get the checkbox element by its ID
+    var checkBox = document.getElementById("myCheck");
+    // Get the element where the message will be displayed
+    var messageArea = document.getElementById("statusMessage");
+
+    // Check the 'checked' property
+    if (checkBox.checked == true) {
+    } else {
+    }
   }
 
   // ----------------------------
@@ -62,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const includedList = document.getElementById("includedList");
   const includedDetails = document.getElementById("includedDetails");
 
-  const jettyList = document.getElementById("jettyList");     // <a>
+  const jettyList = document.getElementById("jettyList");     
   const jettyDetails = document.getElementById("jettyDetails");
 
   const timePickerContainer = document.getElementById("timePickerContainer");
@@ -77,11 +91,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let selectedBasePrice = 0;
   let selectedPackageName = "";
-  let selectedType = ""; // "private" or "sharing"
-  let selectedTime = "";
+  let type_price = 0;
   let quantities = { adult: 0, children: 0 };
 
-  const times = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"];
 
   function escapeHtml(str) {
     return String(str)
@@ -149,14 +161,14 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedTime = "";
   }
 
-  function renderPrivateTimePicker() {
+  function renderPrivateTimePicker($times = []) {
     if (!timePickerContainer) return;
 
     timePickerContainer.innerHTML = `
       <label for="timePicker" class="font-medium block mb-1">Select Time</label>
       <select id="timePicker" class="border rounded p-2 w-48">
-        <option value="" selected disabled>Select a time</option>
-        ${times.map((t) => `<option value="${t}">${formatTimeToAMPM(t)}</option>`).join("")}
+        <option value="" selected >Select a time</option>
+        ${$times.map((time) => `<option value="${time}">${formatTimeToAMPM(time)}</option>`).join('')}
       </select>
     `;
     timePickerContainer.classList.remove("hidden");
@@ -167,14 +179,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function updateTotal() {
+  function updateTotal($static = 0,$price = 0) {
     if (!totalPriceEl) return;
 
     let total = 0;
     const pax = quantities.adult + quantities.children;
 
-    if (selectedType === "sharing") total = selectedBasePrice * pax;
-    else if (selectedType === "private") total = selectedBasePrice;
+    if ($static == 0){
+      total = $price * pax;
+    }
+      else if ($static == 1){
+        total = $price;
+    }
 
     totalPriceEl.textContent = total.toFixed(2);
 
@@ -212,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
         selectedPackageName = "";
         selectedType = "";
         resetQty();
-        updateTotal();
+        updateTotal("","");
         clearRightPanel();
         hideTimePicker();
         return;
@@ -221,19 +237,21 @@ document.addEventListener("DOMContentLoaded", () => {
       setSelectedStyle(btn);
 
       selectedPackageName = btn.dataset.name || btn.innerText.trim();
-      selectedBasePrice = parseFloat(btn.dataset.price || "0");
-
-      // heuristic: if name contains "private"
-      selectedType = selectedPackageName.toLowerCase().includes("private") ? "private" : "sharing";
 
       // read DB JSON arrays
       let itinerary = [];
       let included = [];
       let locationsArr = [];
+      let times = [];
+      type_price = Number(btn.dataset.type_price) || 0;
+      let price = parseFloat(btn.dataset.price || "0");
 
       try { itinerary = JSON.parse(btn.dataset.itinerary || "[]"); } catch (e) {}
       try { included  = JSON.parse(btn.dataset.included  || "[]"); } catch (e) {}
       try { locationsArr = JSON.parse(btn.dataset.locations || "[]"); } catch (e) {}
+      try { times = JSON.parse(btn.dataset.time || "[]"); } catch (e) {}
+      try { type_price = btn.dataset.type_price || ""; } catch (e) { type_price = ""; }
+
 
       renderBullets(itineraryList, itinerary);
       renderBullets(includedList, included);
@@ -256,11 +274,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (includedDetails) includedDetails.open = true;
       if (jettyDetails) jettyDetails.open = true;
 
-      if (selectedType === "private") renderPrivateTimePicker();
+      if (times && times.length > 0 ) renderPrivateTimePicker(times);
       else hideTimePicker();
-
+      selectedBasePrice = price;
       resetQty();
-      updateTotal();
+      updateTotal(type_price,selectedBasePrice);
     });
   });
 
@@ -285,7 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const qtyEl = document.getElementById(type === "adult" ? "adultQty" : "childrenQty");
       if (qtyEl) qtyEl.textContent = quantities[type];
 
-      updateTotal();
+      updateTotal(type_price, selectedBasePrice);
     });
   });
 
@@ -296,6 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closePopup = document.getElementById("closePopup");
   const openBookingPopup = document.getElementById("openBookingPopup");
   const bookingSummary = document.getElementById("bookingSummary");
+
 
   function formatDateDDMMYYYY(inputDate) {
     if (!inputDate) return "Not selected";
@@ -320,17 +339,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const children = quantities.children;
       if (adults + children === 0) return showToast("⚠️ Please select pax.");
 
-      if (selectedType === "private") {
-        const picker = document.getElementById("timePicker");
-        const raw = picker?.value || "";
-        if (!raw) return showToast("⚠️ Please select a time slot for private boat.");
-        selectedTime = raw;
+      const picker = document.getElementById("timePicker");
+
+      if (picker) {
+        const selectedTime = picker.value;
+
+        if (!selectedTime) {
+          return showToast("⚠️ Please select a time slot.");
+        }
       }
 
       const totalPrice = totalPriceEl?.textContent || "0.00";
       const formattedDate = formatDateDDMMYYYY(dateValue);
 
-      const timeText = selectedType === "private" ? formatTimeToAMPM(selectedTime) : "To be informed";
+      const timeText = picker ? formatTimeToAMPM(picker.value) : "To be informed";
 
       bookingSummary.innerHTML = `
         <p><strong>Package:</strong> ${escapeHtml(selectedPackageName)}</p>
@@ -344,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // hidden values
       if (packageInput) packageInput.value = selectedPackageName;
       if (dateHidden) dateHidden.value = dateValue;
-      if (timeHidden) timeHidden.value = selectedType === "private" ? selectedTime : "";
+      if (timeHidden) timeHidden.value = type_price === 1 ? type_price : 0;
       if (adultsHidden) adultsHidden.value = adults;
       if (childrenHidden) childrenHidden.value = children;
       if (totalHidden) totalHidden.value = totalPrice;
@@ -358,69 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
     closePopup.addEventListener("click", () => {
       bookingPopup.classList.add("hidden");
       bookingPopup.classList.remove("flex");
-    });
-  }
-
-  // ----------------------------
-  // FETCH submit with CSRF + JSON
-  // ----------------------------
-  const form = document.getElementById("customerForm");
-  if (form) {
-    const csrfInput = form.querySelector('input[name="csrf_test_name"]'); // exact tokenName
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      const bookingData = {
-        name: document.getElementById("custName")?.value || "",
-        email: document.getElementById("custEmail")?.value || "",
-        phone: document.getElementById("custPhone")?.value || "",
-        location: document.getElementById("custLocation")?.value || "",
-
-        package: packageInput?.value || "",
-        date: dateHidden?.value || "",
-        time: timeHidden?.value || "",
-        adults: parseInt(adultsHidden?.value || "0", 10),
-        children: parseInt(childrenHidden?.value || "0", 10),
-        total: parseFloat(totalHidden?.value || "0"),
-      };
-
-      if (!bookingData.package) return showToast("⚠️ Please select a package.");
-      if (!bookingData.date) return showToast("⚠️ Please choose a tour date.");
-      if ((bookingData.adults + bookingData.children) <= 0) return showToast("⚠️ Please select pax.");
-
-      const csrfToken = csrfInput?.value || "";
-
-      try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Requested-With": "XMLHttpRequest",
-            "X-CSRF-TOKEN": csrfToken,
-          },
-          body: JSON.stringify(bookingData),
-        });
-
-        const newToken = res.headers.get("X-CSRF-TOKEN");
-        if (newToken && csrfInput) csrfInput.value = newToken;
-
-        const result = await res.json();
-
-        if (result.success) {
-          window.location.href = result.redirect_url;
-        } else {
-          showToast(result.message || "❌ Failed to save bookingss");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("⚠️ Network/server error.");
-      }
     });
   }
 

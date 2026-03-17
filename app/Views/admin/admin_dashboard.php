@@ -91,11 +91,11 @@
           </div>
           <div class="collapse-content p-0">
             <ul class="menu rounded-box">
-              <li><a href="<?= base_url('admin/home/header') ?>">Header</a></li>
-              <li><a href="<?= base_url('admin/home/description') ?>">Description</a></li>
-              <li><a href="<?= base_url('admin/home/card') ?>">Card</a></li>
-              <li><a href="<?= base_url('admin/home/carousel') ?>">Carousel</a></li>
-              <li><a href="<?= base_url('admin/home/media') ?>">Social Media</a></li>
+              <li><a href="<?= base_url('admin/navbar') ?>">Header</a></li>
+              <li><a href="<?= base_url('admin/description') ?>">Description</a></li>
+              <li><a href="<?= base_url('admin/card') ?>">Card</a></li>
+              <li><a href="<?= base_url('admin/carousel') ?>">Carousel</a></li>
+              <li><a href="<?= base_url('admin/media') ?>">Social Media</a></li>
             </ul>
           </div>
         </div>

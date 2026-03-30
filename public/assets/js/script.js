@@ -254,7 +254,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const itineraryDetails = document.getElementById("itineraryDetails");
   const includedList = document.getElementById("includedList");
   const includedDetails = document.getElementById("includedDetails");
-  const jettyList = document.getElementById("jettyList");     
+  const jettyList = document.getElementById("jettyList");   
+  const jettyListMobile = document.getElementById("jettyListMobile");     
   const jettyDetails = document.getElementById("jettyDetails");
   const timePickerContainer = document.getElementById("timePickerContainer");
 
@@ -434,6 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
       currentItinerary = itinerary;
       currentIncluded = included;
       currentJettyUrl = buildJettyHrefFromLocations(locationsArr);
+
       
       renderBullets(itineraryList, itinerary);
       renderBullets(includedList, included);
@@ -442,6 +444,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (jettyList) {
         if (currentJettyUrl) {
           jettyList.href = currentJettyUrl;
+          jettyListMobile.href = currentJettyUrl;
           jettyList.classList.remove("hidden");
         } else {
           jettyList.href = "#";

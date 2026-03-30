@@ -1,5 +1,3 @@
-
-
 document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------
   // AOS
@@ -7,30 +5,164 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.AOS) AOS.init();
 
   // ----------------------------
-  // Toast
+  // Responsive Toast/Popup Message System
   // ----------------------------
-  function showToast(message) {
+  
+  // Create responsive message container if it doesn't exist
+  function initResponsiveMessages() {
+    let messageContainer = document.getElementById("responsiveMessageContainer");
+    if (!messageContainer) {
+      messageContainer = document.createElement("div");
+      messageContainer.id = "responsiveMessageContainer";
+      messageContainer.className = "fixed inset-0 pointer-events-none z-[70] flex items-center justify-center px-4";
+      messageContainer.innerHTML = `
+        <div id="responsiveMessage" class="hidden transform transition-all duration-300 ease-out pointer-events-auto">
+          <div class="flex items-center gap-3 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden max-w-sm md:max-w-md">
+            <div id="messageIcon" class="w-12 h-12 flex items-center justify-center bg-blue-500 text-white text-xl">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="flex-1 py-3 pr-4">
+              <p id="messageText" class="text-gray-800 text-sm md:text-base font-medium"></p>
+            </div>
+            <button id="closeMessageBtn" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors mr-2">
+              <i class="fas fa-times text-sm"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(messageContainer);
+    }
+    return messageContainer;
+  }
+
+  // Show responsive message (works on both desktop and mobile)
+  function showResponsiveMessage(message, type = "info", duration = 3000) {
+    const container = initResponsiveMessages();
+    const messageEl = document.getElementById("responsiveMessage");
+    const messageIcon = document.getElementById("messageIcon");
+    const messageText = document.getElementById("messageText");
+    const closeBtn = document.getElementById("closeMessageBtn");
+    
+    if (!messageEl || !messageIcon || !messageText) return;
+    
+    // Set icon and color based on type
+    let iconClass = "fa-info-circle";
+    let bgColor = "#3b82f6"; // blue
+    let iconColor = "white";
+    
+    switch(type) {
+      case "success":
+        iconClass = "fa-check-circle";
+        bgColor = "#10b981"; // green
+        break;
+      case "error":
+        iconClass = "fa-exclamation-circle";
+        bgColor = "#ef4444"; // red
+        break;
+      case "warning":
+        iconClass = "fa-exclamation-triangle";
+        bgColor = "#f59e0b"; // orange
+        break;
+      case "info":
+      default:
+        iconClass = "fa-info-circle";
+        bgColor = "#3b82f6"; // blue
+        break;
+    }
+    
+    messageIcon.innerHTML = `<i class="fas ${iconClass} text-xl"></i>`;
+    messageIcon.style.backgroundColor = bgColor;
+    messageText.textContent = message;
+    
+    // Show message with animation
+    messageEl.classList.remove("hidden");
+    messageEl.style.transform = "translateY(-20px)";
+    messageEl.style.opacity = "0";
+    
+    setTimeout(() => {
+      messageEl.style.transform = "translateY(0)";
+      messageEl.style.opacity = "1";
+    }, 10);
+    
+    // Auto hide after duration
+    if (duration > 0) {
+      setTimeout(() => {
+        hideResponsiveMessage();
+      }, duration);
+    }
+    
+    // Close button handler
+    if (closeBtn) {
+      closeBtn.onclick = () => hideResponsiveMessage();
+    }
+  }
+  
+  function hideResponsiveMessage() {
+    const messageEl = document.getElementById("responsiveMessage");
+    if (messageEl) {
+      messageEl.style.transform = "translateY(-20px)";
+      messageEl.style.opacity = "0";
+      setTimeout(() => {
+        messageEl.classList.add("hidden");
+      }, 300);
+    }
+  }
+  
+  // Keep original showToast for compatibility
+  function showToast(message, type = "info") {
     const toastMsg = document.getElementById("toastMessage");
     if (!toastMsg) return alert(message);
 
-    toastMsg.className =
-      "bg-blue-900 text-white px-6 py-3 rounded shadow opacity-0 transform transition-all duration-300 font-bold text-lg";
-    toastMsg.textContent = message;
+    // Clear previous timeout if exists
+    if (window.toastTimeout) clearTimeout(window.toastTimeout);
 
+    // Set icon based on message type
+    let icon = "fa-info-circle";
+    let bgColor = "bg-gray-900";
+    
+    if (type === "error") {
+      icon = "fa-exclamation-circle";
+      bgColor = "bg-red-600";
+    } else if (type === "success") {
+      icon = "fa-check-circle";
+      bgColor = "bg-green-600";
+    } else if (type === "warning") {
+      icon = "fa-exclamation-triangle";
+      bgColor = "bg-yellow-600";
+    }
+
+    // Set message content with icon
+    toastMsg.innerHTML = `<i class="fas ${icon} mr-2 text-sm"></i> <span>${message}</span>`;
+    
+    // Apply background color
+    toastMsg.className = `${bgColor} text-white px-5 py-3 rounded-xl shadow-lg opacity-0 transition-all duration-300 text-sm font-medium flex items-center gap-2 justify-center mx-auto`;
+    
+    // Force reflow
+    void toastMsg.offsetWidth;
+    
+    // Show toast with animation
+    toastMsg.classList.remove("opacity-0");
     toastMsg.classList.add("opacity-100", "scale-100");
-    setTimeout(() => toastMsg.classList.remove("opacity-100"), 2000);
+    
+    // Auto-hide after 3 seconds
+    window.toastTimeout = setTimeout(() => {
+      toastMsg.classList.remove("opacity-100", "scale-100");
+      toastMsg.classList.add("opacity-0");
+    }, 3000);
   }
 
-  function checkStatus() {
-    // Get the checkbox element by its ID
-    var checkBox = document.getElementById("myCheck");
-    // Get the element where the message will be displayed
-    var messageArea = document.getElementById("statusMessage");
-
-    // Check the 'checked' property
-    if (checkBox.checked == true) {
-    } else {
-    }
+  // ----------------------------
+  // Header Scroll Effect
+  // ----------------------------
+  const header = document.getElementById("mainHeader");
+  if (header) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    });
   }
 
   // ----------------------------
@@ -65,43 +197,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ----------------------------
-  // Package selection (DB driven)
+  // Helper Functions
   // ----------------------------
-  const packageButtons = document.querySelectorAll(".package");
-  const totalPriceEl = document.getElementById("totalPrice");
-
-  const itineraryList = document.getElementById("itineraryList");
-  const itineraryDetails = document.getElementById("itineraryDetails");
-
-  const includedList = document.getElementById("includedList");
-  const includedDetails = document.getElementById("includedDetails");
-
-  const jettyList = document.getElementById("jettyList");     
-  const jettyDetails = document.getElementById("jettyDetails");
-
-  const timePickerContainer = document.getElementById("timePickerContainer");
-
-  // Booking hidden inputs
-  const packageInput = document.getElementById("packageInput");
-  const dateHidden = document.getElementById("dateInput");
-  const timeHidden = document.getElementById("timeInput");
-  const adultsHidden = document.getElementById("adultsInput");
-  const childrenHidden = document.getElementById("childrenInput");
-  const totalHidden = document.getElementById("totalInput");
-
-  let selectedBasePrice = 0;
-  let selectedPackageName = "";
-  let type_price = 0;
-  let quantities = { adult: 0, children: 0 };
-
-
   function escapeHtml(str) {
+    if (!str) return "";
     return String(str)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
   }
 
   function formatTimeToAMPM(time) {
@@ -110,6 +215,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const ampm = hour >= 12 ? "PM" : "AM";
     const displayHour = hour % 12 === 0 ? 12 : hour % 12;
     return `${displayHour}:${String(minute).padStart(2, "0")} ${ampm}`;
+  }
+
+  function formatDateDDMMYYYY(inputDate) {
+    if (!inputDate) return "Not selected";
+    const [y, m, d] = inputDate.split("-");
+    return `${d}-${m}-${y}`;
   }
 
   function renderBullets(ul, items) {
@@ -126,7 +237,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function resetQty() {
+  function buildJettyHrefFromLocations(locArr) {
+    if (!Array.isArray(locArr) || locArr.length === 0) return "";
+    const first = String(locArr[0] || "").trim();
+    if (!first) return "";
+    if (/^https?:\/\//i.test(first)) return first;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(first)}`;
+  }
+
+  // ----------------------------
+  // Package Selection State
+  // ----------------------------
+  const packageButtons = document.querySelectorAll(".package");
+  const totalPriceEl = document.getElementById("totalPrice");
+  const itineraryList = document.getElementById("itineraryList");
+  const itineraryDetails = document.getElementById("itineraryDetails");
+  const includedList = document.getElementById("includedList");
+  const includedDetails = document.getElementById("includedDetails");
+  const jettyList = document.getElementById("jettyList");     
+  const jettyDetails = document.getElementById("jettyDetails");
+  const timePickerContainer = document.getElementById("timePickerContainer");
+
+  // Mobile popup elements
+  const mobileItineraryList = document.getElementById("mobileItineraryList");
+  const mobileIncludedList = document.getElementById("mobileIncludedList");
+  const mobileJettyLink = document.getElementById("mobileJettyLink");
+
+  // Booking hidden inputs
+  const packageInput = document.getElementById("packageInput");
+  const dateHidden = document.getElementById("dateInput");
+  const timeHidden = document.getElementById("timeInput");
+  const adultsHidden = document.getElementById("adultsInput");
+  const childrenHidden = document.getElementById("childrenInput");
+  const totalHidden = document.getElementById("totalInput");
+
+  let selectedBasePrice = 0;
+  let selectedPackageName = "";
+  let selectedTypePrice = 0;
+  let selectedTime = "";
+  let currentItinerary = [];
+  let currentIncluded = [];
+  let currentJettyUrl = "";
+  let quantities = { adult: 0, children: 0 };
+
+  function resetQuantities() {
     quantities = { adult: 0, children: 0 };
     const adultQtyEl = document.getElementById("adultQty");
     const childrenQtyEl = document.getElementById("childrenQty");
@@ -134,67 +288,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (childrenQtyEl) childrenQtyEl.textContent = "0";
   }
 
-  function setSelectedStyle(btn) {
-    packageButtons.forEach((b) => b.classList.remove("border-blue-500", "bg-blue-50", "ring-2", "ring-blue-300"));
-    btn.classList.add("border-blue-500", "bg-blue-50", "ring-2", "ring-blue-300");
-  }
-
-  function clearRightPanel() {
-    if (itineraryList) itineraryList.innerHTML = "";
-    if (includedList) includedList.innerHTML = "";
-
-    // reset jetty icon link
-    if (jettyList) {
-      jettyList.href = "#";
-      jettyList.classList.add("hidden");
-    }
-
-    if (itineraryDetails) itineraryDetails.open = false;
-    if (includedDetails) includedDetails.open = false;
-    if (jettyDetails) jettyDetails.open = false;
-  }
-
-  function hideTimePicker() {
-    if (!timePickerContainer) return;
-    timePickerContainer.classList.add("hidden");
-    timePickerContainer.innerHTML = "";
-    selectedTime = "";
-  }
-
-  function renderPrivateTimePicker($times = []) {
-    if (!timePickerContainer) return;
-
-    timePickerContainer.innerHTML = `
-      <label for="timePicker" class="font-medium block mb-1">Select Time</label>
-      <select id="timePicker" class="border rounded p-2 w-48">
-        <option value="" selected >Select a time</option>
-        ${$times.map((time) => `<option value="${time}">${formatTimeToAMPM(time)}</option>`).join('')}
-      </select>
-    `;
-    timePickerContainer.classList.remove("hidden");
-
-    const picker = document.getElementById("timePicker");
-    picker.addEventListener("change", () => {
-      selectedTime = picker.value;
-    });
-  }
-
-  function updateTotal($static = 0,$price = 0) {
+  function updateTotal() {
     if (!totalPriceEl) return;
-
     let total = 0;
-    const pax = quantities.adult + quantities.children;
-
-    if ($static == 0){
-      total = $price * pax;
+    const totalPax = quantities.adult + quantities.children;
+    
+    if (selectedTypePrice == 1) {
+      total = selectedBasePrice;
+    } else {
+      total = selectedBasePrice * totalPax;
     }
-      else if ($static == 1){
-        total = $price;
-    }
-
+    
     totalPriceEl.textContent = total.toFixed(2);
-
-    // update hidden fields
+    
     if (packageInput) packageInput.value = selectedPackageName;
     if (adultsHidden) adultsHidden.value = quantities.adult;
     if (childrenHidden) childrenHidden.value = quantities.children;
@@ -202,177 +308,332 @@ document.addEventListener("DOMContentLoaded", () => {
     if (dateHidden && dateInput) dateHidden.value = dateInput.value || "";
   }
 
-  // Turn array value (maps url or place text) into a valid href
-  function buildJettyHrefFromLocations(locArr) {
-    if (!Array.isArray(locArr) || locArr.length === 0) return "";
-
-    // take first entry (you can expand later)
-    const first = String(locArr[0] || "").trim();
-    if (!first) return "";
-
-    // if already a url
-    if (/^https?:\/\//i.test(first)) return first;
-
-    // else treat as place name and build google maps search
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(first)}`;
+  function renderTimePicker(times) {
+    if (!timePickerContainer) return;
+    
+    if (!times || times.length === 0) {
+      timePickerContainer.classList.add("hidden");
+      timePickerContainer.innerHTML = "";
+      return;
+    }
+    
+    timePickerContainer.innerHTML = `
+      <label for="timePicker" class="font-medium block mb-1">Select Time</label>
+      <select id="timePicker" class="border border-gray-300 rounded-xl p-2 w-full sm:w-48 bg-white">
+        <option value="" selected>Select a time</option>
+        ${times.map((time) => `<option value="${time}">${formatTimeToAMPM(time)}</option>`).join('')}
+      </select>
+    `;
+    timePickerContainer.classList.remove("hidden");
+    
+    const picker = document.getElementById("timePicker");
+    if (picker) {
+      picker.addEventListener("change", () => {
+        selectedTime = picker.value;
+        if (timeHidden) timeHidden.value = selectedTime;
+      });
+    }
   }
 
-  // click package
+  function updateMobilePopups() {
+    if (mobileItineraryList) {
+      mobileItineraryList.innerHTML = "";
+      if (currentItinerary.length > 0) {
+        currentItinerary.forEach(text => {
+          const li = document.createElement("li");
+          li.className = "flex items-start gap-2 py-2 border-b border-gray-100";
+          li.innerHTML = `<i class="fas fa-umbrella-beach text-blue-400 text-sm mt-0.5"></i><span class="flex-1">${escapeHtml(text)}</span>`;
+          mobileItineraryList.appendChild(li);
+        });
+      } else {
+        mobileItineraryList.innerHTML = '<li class="italic text-gray-400">No data available</li>';
+      }
+    }
+    
+    if (mobileIncludedList) {
+      mobileIncludedList.innerHTML = "";
+      if (currentIncluded.length > 0) {
+        currentIncluded.forEach(text => {
+          const li = document.createElement("li");
+          li.className = "flex items-center gap-2 py-2 border-b border-gray-100";
+          li.innerHTML = `<i class="fas fa-check-circle text-green-500 text-sm"></i><span class="flex-1">${escapeHtml(text)}</span>`;
+          mobileIncludedList.appendChild(li);
+        });
+      } else {
+        mobileIncludedList.innerHTML = '<li class="italic text-gray-400">No data available</li>';
+      }
+    }
+    
+    if (mobileJettyLink && currentJettyUrl) {
+      mobileJettyLink.href = currentJettyUrl;
+    }
+  }
+
+  function clearRightPanel() {
+    if (itineraryList) itineraryList.innerHTML = "";
+    if (includedList) includedList.innerHTML = "";
+    if (mobileItineraryList) mobileItineraryList.innerHTML = '<li class="italic text-gray-400">Select a package to see itinerary</li>';
+    if (mobileIncludedList) mobileIncludedList.innerHTML = '<li class="italic text-gray-400">—</li>';
+    
+    if (jettyList) {
+      jettyList.href = "#";
+      jettyList.classList.add("hidden");
+    }
+    if (mobileJettyLink) mobileJettyLink.href = "#";
+    
+    if (itineraryDetails) itineraryDetails.open = false;
+    if (includedDetails) includedDetails.open = false;
+    if (jettyDetails) jettyDetails.open = false;
+    
+    currentItinerary = [];
+    currentIncluded = [];
+    currentJettyUrl = "";
+  }
+
+  function setSelectedStyle(btn) {
+    packageButtons.forEach((b) => b.classList.remove("border-blue-500", "bg-blue-50", "ring-2", "ring-blue-300"));
+    btn.classList.add("border-blue-500", "bg-blue-50", "ring-2", "ring-blue-300");
+  }
+
+  // ----------------------------
+  // Package Button Event Handlers
+  // ----------------------------
   packageButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const isSelected = btn.classList.contains("border-blue-500");
-
+      
       if (isSelected) {
         btn.classList.remove("border-blue-500", "bg-blue-50", "ring-2", "ring-blue-300");
         selectedBasePrice = 0;
         selectedPackageName = "";
-        selectedType = "";
-        resetQty();
-        updateTotal("","");
+        selectedTypePrice = 0;
+        selectedTime = "";
+        resetQuantities();
+        updateTotal();
         clearRightPanel();
-        hideTimePicker();
+        if (timePickerContainer) timePickerContainer.classList.add("hidden");
         return;
       }
-
+      
       setSelectedStyle(btn);
-
+      
       selectedPackageName = btn.dataset.name || btn.innerText.trim();
-
-      // read DB JSON arrays
+      selectedBasePrice = parseFloat(btn.dataset.price || "0");
+      selectedTypePrice = parseInt(btn.dataset.type_price || "0");
+      
       let itinerary = [];
       let included = [];
       let locationsArr = [];
       let times = [];
-      type_price = Number(btn.dataset.type_price) || 0;
-      let price = parseFloat(btn.dataset.price || "0");
-
+      
       try { itinerary = JSON.parse(btn.dataset.itinerary || "[]"); } catch (e) {}
-      try { included  = JSON.parse(btn.dataset.included  || "[]"); } catch (e) {}
+      try { included = JSON.parse(btn.dataset.included || "[]"); } catch (e) {}
       try { locationsArr = JSON.parse(btn.dataset.locations || "[]"); } catch (e) {}
       try { times = JSON.parse(btn.dataset.time || "[]"); } catch (e) {}
-      try { type_price = btn.dataset.type_price || ""; } catch (e) { type_price = ""; }
-
-
+      
+      currentItinerary = itinerary;
+      currentIncluded = included;
+      currentJettyUrl = buildJettyHrefFromLocations(locationsArr);
+      
       renderBullets(itineraryList, itinerary);
       renderBullets(includedList, included);
-
-      // ✅ Jetty icon href (A tag)
-      const jettyHref = buildJettyHrefFromLocations(locationsArr);
-
+      updateMobilePopups();
+      
       if (jettyList) {
-        if (jettyHref) {
-          jettyList.href = jettyHref;
+        if (currentJettyUrl) {
+          jettyList.href = currentJettyUrl;
           jettyList.classList.remove("hidden");
         } else {
           jettyList.href = "#";
           jettyList.classList.add("hidden");
         }
       }
-
-
+      
       if (itineraryDetails) itineraryDetails.open = true;
       if (includedDetails) includedDetails.open = true;
       if (jettyDetails) jettyDetails.open = true;
-
-      if (times && times.length > 0 ) renderPrivateTimePicker(times);
-      else hideTimePicker();
-      selectedBasePrice = price;
-      resetQty();
-      updateTotal(type_price,selectedBasePrice);
+      
+      if (times && times.length > 0) {
+        renderTimePicker(times);
+      } else {
+        if (timePickerContainer) timePickerContainer.classList.add("hidden");
+        selectedTime = "";
+      }
+      
+      resetQuantities();
+      updateTotal();
+      showToast(`${selectedPackageName} selected`, "success");
     });
   });
 
-  // quantity buttons
+  // ----------------------------
+  // Quantity Button Handlers
+  // ----------------------------
   document.querySelectorAll(".quantity-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const type = btn.dataset.type;
       const action = btn.dataset.action;
-
+      
       const totalPeople = quantities.adult + quantities.children;
-
+      
       if (action === "increase") {
         if (totalPeople >= 10) {
-          showToast("⚠️ Maximum 10 people allowed per boat (including adults and children).");
+          showToast("⚠️ Maximum 10 people allowed per boat (including adults and children).", "error");
           return;
         }
         quantities[type]++;
       } else if (action === "decrease" && quantities[type] > 0) {
         quantities[type]--;
       }
-
+      
       const qtyEl = document.getElementById(type === "adult" ? "adultQty" : "childrenQty");
       if (qtyEl) qtyEl.textContent = quantities[type];
-
-      updateTotal(type_price, selectedBasePrice);
+      
+      updateTotal();
     });
   });
 
   // ----------------------------
-  // Booking Popup
+  // Mobile Popup Controls
+  // ----------------------------
+  const mobileItineraryBtn = document.getElementById("mobileItineraryBtn");
+  const mobileIncludedBtn = document.getElementById("mobileIncludedBtn");
+  const mobileJettyBtn = document.getElementById("mobileJettyBtn");
+  
+  const mobileItineraryPopup = document.getElementById("mobileItineraryPopup");
+  const mobileIncludedPopup = document.getElementById("mobileIncludedPopup");
+  const mobileJettyPopup = document.getElementById("mobileJettyPopup");
+  
+  const closeItineraryPopup = document.getElementById("closeItineraryPopup");
+  const closeIncludedPopup = document.getElementById("closeIncludedPopup");
+  const closeJettyPopup = document.getElementById("closeJettyPopup");
+
+  function openMobilePopup(popup) {
+    if (popup) {
+      popup.classList.remove("hidden");
+      popup.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeMobilePopup(popup) {
+    if (popup) {
+      popup.classList.add("hidden");
+      popup.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+  }
+
+  if (mobileItineraryBtn && mobileItineraryPopup) {
+    mobileItineraryBtn.addEventListener("click", () => openMobilePopup(mobileItineraryPopup));
+    if (closeItineraryPopup) closeItineraryPopup.addEventListener("click", () => closeMobilePopup(mobileItineraryPopup));
+    mobileItineraryPopup.addEventListener("click", (e) => { if (e.target === mobileItineraryPopup) closeMobilePopup(mobileItineraryPopup); });
+  }
+
+  if (mobileIncludedBtn && mobileIncludedPopup) {
+    mobileIncludedBtn.addEventListener("click", () => openMobilePopup(mobileIncludedPopup));
+    if (closeIncludedPopup) closeIncludedPopup.addEventListener("click", () => closeMobilePopup(mobileIncludedPopup));
+    mobileIncludedPopup.addEventListener("click", (e) => { if (e.target === mobileIncludedPopup) closeMobilePopup(mobileIncludedPopup); });
+  }
+
+  if (mobileJettyBtn && mobileJettyPopup) {
+    mobileJettyBtn.addEventListener("click", () => openMobilePopup(mobileJettyPopup));
+    if (closeJettyPopup) closeJettyPopup.addEventListener("click", () => closeMobilePopup(mobileJettyPopup));
+    mobileJettyPopup.addEventListener("click", (e) => { if (e.target === mobileJettyPopup) closeMobilePopup(mobileJettyPopup); });
+  }
+
+  // ----------------------------
+  // Enhanced Booking Summary Rendering
+  // ----------------------------
+  function renderEnhancedBookingSummary() {
+    const selectedBtn = document.querySelector(".package.border-blue-500");
+    if (!selectedBtn) return;
+    
+    const packageName = selectedBtn.dataset.name || "";
+    const dateValue = dateInput?.value || "";
+    const formattedDate = formatDateDDMMYYYY(dateValue);
+    const timePicker = document.getElementById("timePicker");
+    const timeDisplay = (timePicker && timePicker.value) ? formatTimeToAMPM(timePicker.value) : (selectedTime ? formatTimeToAMPM(selectedTime) : "Flexible timing");
+    const totalPrice = totalPriceEl?.textContent || "0.00";
+    
+    const summaryHtml = `
+      <div class="summary-item">
+        <div class="summary-icon"><i class="fas fa-ship"></i></div>
+        <div class="summary-content">
+          <div class="summary-label">Tour Package</div>
+          <div class="summary-value">${escapeHtml(packageName)}</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon"><i class="fas fa-calendar-alt"></i></div>
+        <div class="summary-content">
+          <div class="summary-label">Tour Date</div>
+          <div class="summary-value">${escapeHtml(formattedDate)}</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon"><i class="fas fa-clock"></i></div>
+        <div class="summary-content">
+          <div class="summary-label">Time Slot</div>
+          <div class="summary-value">${escapeHtml(timeDisplay)}</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon"><i class="fas fa-users"></i></div>
+        <div class="summary-content">
+          <div class="summary-label">Number of Guests</div>
+          <div class="summary-value">
+            ${quantities.adult > 0 ? `<span class="inline-flex items-center gap-1 mr-3"><i class="fas fa-user text-blue-500 text-xs"></i> ${quantities.adult} Adult${quantities.adult > 1 ? 's' : ''}</span>` : ''}
+            ${quantities.children > 0 ? `<span class="inline-flex items-center gap-1"><i class="fas fa-child text-cyan-500 text-xs"></i> ${quantities.children} Child${quantities.children > 1 ? 'ren' : ''}</span>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+    
+    const bookingSummary = document.getElementById("bookingSummary");
+    if (bookingSummary) bookingSummary.innerHTML = summaryHtml;
+    
+    const popupTotalPrice = document.getElementById("popupTotalPrice");
+    if (popupTotalPrice) popupTotalPrice.textContent = `RM ${totalPrice}`;
+  }
+
+  // ----------------------------
+  // Booking Popup Logic
   // ----------------------------
   const bookingPopup = document.getElementById("bookingPopup");
   const closePopup = document.getElementById("closePopup");
   const openBookingPopup = document.getElementById("openBookingPopup");
-  const bookingSummary = document.getElementById("bookingSummary");
 
-
-  function formatDateDDMMYYYY(inputDate) {
-    if (!inputDate) return "Not selected";
-    const [y, m, d] = inputDate.split("-");
-    return `${d}-${m}-${y}`;
-  }
-
-  function getSelectedBtn() {
-    return document.querySelector(".package.border-blue-500");
-  }
-
-  if (openBookingPopup && bookingPopup && bookingSummary) {
+  if (openBookingPopup && bookingPopup) {
     openBookingPopup.addEventListener("click", () => {
-      const selectedBtn = getSelectedBtn();
-
-      if (!selectedBtn) return showToast("⚠️ Please select a package.");
-
+      const selectedBtn = document.querySelector(".package.border-blue-500");
+      if (!selectedBtn) return showToast("Please select a package.", "error");
+      
       const dateValue = dateInput?.value || "";
-      if (!dateValue) return showToast("⚠️ Please choose a tour date.");
-
+      if (!dateValue) return showToast("Please choose a tour date.", "error");
+      
       const adults = quantities.adult;
       const children = quantities.children;
-      if (adults + children === 0) return showToast("⚠️ Please select pax.");
-
+      if (adults + children === 0) return showToast("Please select at least 1 passenger.", "error");
+      
       const picker = document.getElementById("timePicker");
-
-      if (picker) {
-        const selectedTime = picker.value;
-
-        if (!selectedTime) {
-          return showToast("⚠️ Please select a time slot.");
-        }
+      if (picker && !picker.value && timePickerContainer && !timePickerContainer.classList.contains("hidden")) {
+        return showToast("Please select a time slot.", "error");
       }
-
-      const totalPrice = totalPriceEl?.textContent || "0.00";
-      const formattedDate = formatDateDDMMYYYY(dateValue);
-
-      const timeText = picker ? formatTimeToAMPM(picker.value) : "To be informed";
-
-      bookingSummary.innerHTML = `
-        <p><strong>Package:</strong> ${escapeHtml(selectedPackageName)}</p>
-        <p><strong>Date:</strong> ${escapeHtml(formattedDate)}</p>
-        <p><strong>Time Slot:</strong> ${escapeHtml(timeText)}</p>
-        <p><strong>Adults:</strong> ${adults}</p>
-        <p><strong>Children:</strong> ${children}</p>
-        <p><strong>Total Price:</strong> RM ${escapeHtml(totalPrice)}</p>
-      `;
-
-      // hidden values
-      if (packageInput) packageInput.value = selectedPackageName;
+      
+      renderEnhancedBookingSummary();
+      
+      const packageName = selectedBtn.dataset.name || "";
+      if (packageInput) packageInput.value = packageName;
       if (dateHidden) dateHidden.value = dateValue;
-      if (timeHidden) timeHidden.value = type_price === 1 ? type_price : 0;
-      if (adultsHidden) adultsHidden.value = adults;
-      if (childrenHidden) childrenHidden.value = children;
-      if (totalHidden) totalHidden.value = totalPrice;
-
+      if (timeHidden) timeHidden.value = picker ? picker.value : selectedTime;
+      if (adultsHidden) adultsHidden.value = quantities.adult;
+      if (childrenHidden) childrenHidden.value = quantities.children;
+      if (totalHidden) totalHidden.value = totalPriceEl?.textContent || "0";
+      
       bookingPopup.classList.remove("hidden");
       bookingPopup.classList.add("flex");
+      document.body.style.overflow = "hidden";
     });
   }
 
@@ -380,6 +641,57 @@ document.addEventListener("DOMContentLoaded", () => {
     closePopup.addEventListener("click", () => {
       bookingPopup.classList.add("hidden");
       bookingPopup.classList.remove("flex");
+      document.body.style.overflow = "";
+    });
+  }
+  
+  if (bookingPopup) {
+    bookingPopup.addEventListener("click", (e) => {
+      if (e.target === bookingPopup) {
+        bookingPopup.classList.add("hidden");
+        bookingPopup.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  // ----------------------------
+  // Form Submission Handler
+  // ----------------------------
+  const customerForm = document.getElementById("customerForm");
+  const confirmBtn = document.getElementById("confirmBookingBtn");
+  const loadingOverlay = document.getElementById("loadingOverlay");
+
+  if (customerForm) {
+    customerForm.addEventListener("submit", (e) => {
+      const termsCheckbox = document.getElementById("terms");
+      if (!termsCheckbox || !termsCheckbox.checked) {
+        e.preventDefault();
+        showToast("Please accept the terms and conditions.", "error");
+        return;
+      }
+      
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.innerHTML = '<div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span class="ml-2">Processing...</span>';
+      }
+      
+      if (loadingOverlay) {
+        loadingOverlay.classList.remove("hidden");
+        loadingOverlay.classList.add("flex");
+      }
+    });
+  }
+
+  // ----------------------------
+  // Real-time validation for phone input
+  // ----------------------------
+  const phoneInput = document.getElementById("custPhone");
+  if (phoneInput) {
+    phoneInput.addEventListener("input", (e) => {
+      let value = e.target.value.replace(/\D/g, "");
+      if (value.length > 10) value = value.slice(0, 10);
+      e.target.value = value;
     });
   }
 
@@ -387,24 +699,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mobile menu toggle
   // ----------------------------
   const menuBtn = document.getElementById("menu-btn");
-  const menuIcon = document.getElementById("menu-icon");
-  const closeIcon = document.getElementById("close-icon");
   const mobileMenu = document.getElementById("mobile-menu");
 
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener("click", () => {
       const isOpen = mobileMenu.classList.contains("max-h-60");
-
+      
       if (isOpen) {
         mobileMenu.classList.remove("max-h-60", "p-3");
         mobileMenu.classList.add("max-h-0", "p-0");
-        menuIcon?.classList.remove("hidden");
-        closeIcon?.classList.add("hidden");
       } else {
         mobileMenu.classList.remove("max-h-0", "p-0");
         mobileMenu.classList.add("max-h-60", "p-3");
-        menuIcon?.classList.add("hidden");
-        closeIcon?.classList.remove("hidden");
       }
     });
   }

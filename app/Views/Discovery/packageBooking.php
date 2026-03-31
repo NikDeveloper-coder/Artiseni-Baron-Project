@@ -56,7 +56,11 @@
     <div class="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
 
       <!-- LEFT CARD: Options -->
+<<<<<<< HEAD
       <div class="lg:col-span-2 bg-gray-50 rounded-2xl p-5 sm:p-6 lg:p-7 shadow-md border border-gray-200" data-aos="fade-up" data-aos-duration="600">
+=======
+      <div class="lg:col-span-2 bg-gray-50 rounded-2xl p-5 sm:p-6 lg:p-7 shadow-md border border-gray-100" data-aos="fade-up" data-aos-duration="600">
+>>>>>>> 9b670ecd226a69e2c74e4a0c515389c5192d16d8
         <div class="real-content">
           <!-- Date + availability row -->
           <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
@@ -182,7 +186,7 @@
           </button>
           <details id="jettyDetails" class="group" open>
             <summary class="detail-summary flex justify-between items-center cursor-pointer list-none font-bold text-gray-800"><span><i class="fas fa-map-pin text-red-500 mr-2"></i> Jetty Locations</span> <i class="fas fa-chevron-down text-gray-400"></i></summary>
-            <a id="jettyList" href="#" target="_blank" class="inline-flex items-center gap-2 mt-3 bg-gray-100 hover:bg-blue-100 rounded-2xl px-4 py-2 transition-all"><i class="fas fa-map-marker-alt text-blue-600 text-xl"></i> <span class="text-sm font-medium">Open in Google Maps</span> <i class="fas fa-external-link-alt text-xs"></i></a>
+            <a id="jettyListMobile" href="#" target="_blank" class="inline-flex items-center gap-2 mt-3 bg-gray-100 hover:bg-blue-100 rounded-2xl px-4 py-2 transition-all"><i class="fas fa-map-marker-alt text-blue-600 text-xl"></i> <span class="text-sm font-medium">Open in Google Maps</span> <i class="fas fa-external-link-alt text-xs"></i></a>
           </details>
         </div>
 

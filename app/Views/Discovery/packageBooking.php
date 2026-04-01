@@ -44,8 +44,7 @@
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-wrap justify-between items-end gap-3">
         <div data-aos="fade-right">
-          <span class="text-xs sm:text-sm font-semibold text-blue-700 bg-blue-100 px-3 sm:px-4 py-1 rounded-full"><i class="fas fa-water mr-1"></i> Langkawi Exclusive</span>
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mt-2 tracking-tight">Island Explorer <span class="text-blue-600">Jet Ski</span></h2>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mt-2 tracking-tight">Package List</h2>
         </div>
       </div>
     </div>
@@ -153,7 +152,7 @@
       </div>
 
       <!-- RIGHT CARD: Itinerary & included -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 h-fit sticky top-28 shadow-md border border-gray-100" data-aos="fade-up" data-aos-delay="150">
+      <div class="bg-gray-50 rounded-2xl p-5 sm:p-6 h-fit sticky top-28 shadow-md border border-gray-100" data-aos="fade-up" data-aos-delay="150">
         <!-- Desktop View -->
         <div class="hidden md:block desktop-details">
           <details id="itineraryDetails" class="mb-5 group" open>

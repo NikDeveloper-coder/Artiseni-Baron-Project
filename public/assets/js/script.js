@@ -718,3 +718,142 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/*rate*/
+(function() {
+      const overlay = document.getElementById('ratingModalOverlay');
+      const panel = document.getElementById('ratingModalPanel');
+      const openBtn = document.getElementById('openRatingModalBtn');
+      const closeBtn = document.getElementById('closeRatingModalBtn');
+      const submitBtn = document.getElementById('submitRatingBtn');
+      const formError = document.getElementById('formErrorMsg');
+      const formSuccess = document.getElementById('formSuccessMsg');
+      
+      function openModal() {
+        overlay.classList.remove('invisible', 'opacity-0');
+        overlay.classList.add('opacity-100', 'visible');
+        requestAnimationFrame(() => {
+          if (window.innerWidth >= 768) {
+            panel.classList.remove('md:scale-95', 'md:opacity-0');
+            panel.classList.add('md:scale-100', 'md:opacity-100');
+          } else {
+            panel.classList.remove('translate-y-full');
+            panel.classList.add('translate-y-0');
+          }
+        });
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeModal() {
+        if (window.innerWidth >= 768) {
+          panel.classList.remove('md:scale-100', 'md:opacity-100');
+          panel.classList.add('md:scale-95', 'md:opacity-0');
+        } else {
+          panel.classList.remove('translate-y-0');
+          panel.classList.add('translate-y-full');
+        }
+        setTimeout(() => {
+          overlay.classList.add('invisible', 'opacity-0');
+          overlay.classList.remove('opacity-100', 'visible');
+          document.body.style.overflow = '';
+          formSuccess.classList.add('hidden');
+          formError.classList.add('hidden');
+        }, 300);
+      }
+      
+      function getOtherValue(radioName, otherInputId) {
+        const radios = document.getElementsByName(radioName);
+        let selectedValue = '';
+        for (let radio of radios) {
+          if (radio.checked) {
+            selectedValue = radio.value;
+            break;
+          }
+        }
+        const otherInput = document.getElementById(otherInputId);
+        if (otherInput && otherInput.value.trim() !== '') {
+          return selectedValue ? `${selectedValue} (Other: ${otherInput.value.trim()})` : otherInput.value.trim();
+        }
+        return selectedValue;
+      }
+      
+      function handleSubmit() {
+        const design = getOtherValue('design', 'designOther');
+        const layout = getOtherValue('layout', 'layoutOther');
+        const speed = getOtherValue('speed', 'speedOther');
+        const issues = getOtherValue('issues', 'issuesOther');
+        const missingFeatures = document.getElementById('missingFeatures')?.value.trim() || '';
+        const dislikes = document.getElementById('dislikes')?.value.trim() || '';
+        
+        let improvement = '';
+        const improvementRadios = document.getElementsByName('improvement');
+        for (let radio of improvementRadios) {
+          if (radio.checked) {
+            improvement = radio.value;
+            break;
+          }
+        }
+        const improvementDetails = document.getElementById('improvementDetails')?.value.trim() || '';
+        
+        // Validation - check required fields
+        if (!design || !layout || !speed || !issues || !improvement) {
+          formError.classList.remove('hidden');
+          formError.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> Please fill in all required fields (*)';
+          formSuccess.classList.add('hidden');
+          return;
+        }
+        
+        formError.classList.add('hidden');
+        
+        const feedbackData = {
+          design, layout, speed, issues,
+          missingFeatures,
+          dislikes,
+          improvement: improvement + (improvementDetails ? `: ${improvementDetails}` : ''),
+          timestamp: new Date().toISOString()
+        };
+        
+        console.log('Feedback Submitted:', feedbackData);
+        
+        formSuccess.innerHTML = `
+          <div class="bg-green-600/20 text-green-300 rounded-lg py-2 px-3 flex items-center gap-2 border border-green-500/30">
+            <i class="fas fa-check-circle"></i> Thank you for your valuable feedback!
+          </div>
+        `;
+        formSuccess.classList.remove('hidden');
+        
+        // Reset form after 2 seconds and close
+        setTimeout(() => {
+          closeModal();
+          // Reset form fields
+          document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+          document.querySelectorAll('.other-input').forEach(i => i.value = '');
+          document.querySelectorAll('textarea').forEach(t => t.value = '');
+          formSuccess.classList.add('hidden');
+        }, 2000);
+      }
+      
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (overlay) overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+      if (submitBtn) submitBtn.addEventListener('click', handleSubmit);
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('visible')) closeModal();
+      });
+      
+      window.addEventListener('resize', () => {
+        if (overlay && overlay.classList.contains('visible')) {
+          const isDesktop = window.innerWidth >= 768;
+          if (isDesktop) {
+            panel.classList.remove('translate-y-full', 'translate-y-0');
+            panel.classList.add('md:scale-100', 'md:opacity-100');
+            panel.classList.remove('md:scale-95', 'md:opacity-0');
+          } else {
+            panel.classList.remove('md:scale-100', 'md:opacity-100');
+            panel.classList.add('translate-y-0');
+            panel.classList.remove('translate-y-full');
+          }
+        }
+      });
+    })();

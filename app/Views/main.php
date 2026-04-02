@@ -11,14 +11,17 @@
   <style>
     /* Custom skeleton animation - 1.5 seconds */
     @keyframes skeleton-pulse {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: 1;
       }
+
       50% {
         opacity: 0.5;
       }
     }
-    
+
     .animate-skeleton {
       animation: skeleton-pulse 1.5s ease-in-out infinite;
     }
@@ -30,6 +33,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 </head>
 
@@ -46,98 +50,70 @@
   ?>
 
   <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-500 rounded-b-xl">
-    <div class="w-full flex justify-between items-center px-4 py-2">
-      <a href="<?= base_url('/') ?>" class="flex items-center gap-3">
-        <!-- LOGO SKELETON with 1.5s animation -->
+    <div class="w-full flex justify-between items-center px-4 py-3 sm:py-4">
+
+      <a href="<?= base_url('/') ?>" class="flex items-center gap-3 group">
         <?php if (empty($logoUrl) || $logoUrl === base_url('assets/images/png/Logo CCB/Icon CCB White.png')): ?>
           <div role="status" class="flex items-center gap-3">
-            <div class="h-10 w-10 bg-gray-300 rounded-lg animate-skeleton"></div>
-            <div class="h-8 w-48 bg-gray-300 rounded-full animate-skeleton"></div>
+            <div class="h-10 w-10 bg-gray-300/50 rounded-lg animate-pulse"></div>
+            <div class="h-8 w-32 bg-gray-300/50 rounded-full animate-pulse"></div>
             <span class="sr-only">Loading header...</span>
           </div>
         <?php else: ?>
-          <img
-            src="<?= esc($logoUrl) ?>"
-            alt="<?= esc($brand) ?> Logo"
-            class="h-10 w-auto" />
-
-          <h1
-            id="logo-text"
-            class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight text-white transition-colors duration-500">
+          <div class="bg-blue-600 rounded-xl p-1.5 shadow-md transition-all duration-300 group-hover:shadow-lg group-hover:scale-105">
+            <img src="<?= esc($logoUrl) ?>" alt="<?= esc($brand) ?> Logo" class="h-5 w-5 sm:h-6 sm:w-6" />
+          </div>
+          <h1 id="logo-text" class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight text-white transition-colors duration-500 group-hover:text-blue-700">
             <?= esc($brand) ?>
           </h1>
         <?php endif; ?>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav id="nav-links" class="hidden md:flex space-x-8">
+      <nav id="nav-links-container" class="hidden md:flex items-center space-x-6 lg:space-x-8">
         <?php if (empty($nav)): ?>
-          <!-- NAVIGATION SKELETON with 1.5s animation -->
-          <div role="status" class="flex space-x-8">
-            <div class="h-6 w-16 bg-gray-300 rounded-full animate-skeleton"></div>
-            <div class="h-6 w-20 bg-gray-300 rounded-full animate-skeleton"></div>
-            <div class="h-6 w-24 bg-gray-300 rounded-full animate-skeleton"></div>
-            <div class="h-6 w-20 bg-gray-300 rounded-full animate-skeleton"></div>
-            <span class="sr-only">Loading navigation...</span>
+          <div role="status" class="flex space-x-6">
+            <div class="h-5 w-16 bg-gray-300/50 rounded-full animate-pulse"></div>
+            <div class="h-5 w-20 bg-gray-300/50 rounded-full animate-pulse"></div>
+            <div class="h-5 w-16 bg-gray-300/50 rounded-full animate-pulse"></div>
           </div>
-        <?php elseif (empty($nav)): ?>
-          <!-- fallback if no nav items in DB -->
-          <a href="<?= base_url('/') ?>" class="text-xl nav-item relative text-white font-semibold transition duration-300 group">
-            Home
-            <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
-          </a>
         <?php else: ?>
           <?php foreach ($nav as $item): ?>
-            <a href="<?= esc($item['link']) ?>"
-              class="text-xl nav-item relative text-white font-semibold transition duration-300 group">
+            <a href="<?= esc($item['link']) ?>" class="nav-item relative text-white font-semibold text-base lg:text-xl transition-all duration-300 py-2 hover:text-blue-700">
               <?= esc($item['text']) ?>
-              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-300 transition-all duration-300 group-hover:w-full"></span>
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
           <?php endforeach; ?>
         <?php endif; ?>
       </nav>
 
-      <!-- Mobile Menu Button -->
-      <?php if (empty($nav)): ?>
-        <div role="status" class="md:hidden">
-          <div class="h-8 w-8 bg-gray-300 rounded-lg animate-skeleton"></div>
-          <span class="sr-only">Loading menu button...</span>
-        </div>
-      <?php else: ?>
-        <button id="menu-btn" class="md:hidden text-white focus:outline-none transition-transform duration-300 hover:scale-110 px-0.5" type="button">
-          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      <?php endif; ?>
+      <div class="md:hidden flex items-center">
+        <?php if (empty($nav)): ?>
+          <div class="h-8 w-8 bg-gray-300/50 rounded-lg animate-pulse"></div>
+        <?php else: ?>
+          <button id="menu-btn" class="text-white focus:outline-none transition-transform duration-300 hover:scale-110 active:scale-95 z-50">
+            <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        <?php endif; ?>
+      </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden bg-white/90 backdrop-blur-md rounded-xl shadow-lg mx-4 mt-3 space-y-2">
-      <?php if (empty($nav)): ?>
-        <!-- MOBILE MENU SKELETON with 1.5s animation -->
-        <div role="status" class="space-y-2 p-2">
-          <div class="h-12 bg-gray-200 rounded-lg w-full animate-skeleton"></div>
-          <div class="h-12 bg-gray-200 rounded-lg w-full animate-skeleton"></div>
-          <div class="h-12 bg-gray-200 rounded-lg w-full animate-skeleton"></div>
-          <div class="h-12 bg-gray-200 rounded-lg w-full animate-skeleton"></div>
-          <span class="sr-only">Loading mobile menu...</span>
-        </div>
-      <?php elseif (empty($nav)): ?>
-        <a href="<?= base_url('/') ?>" class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">
-          Home
-        </a>
-      <?php else: ?>
-        <?php foreach ($nav as $item): ?>
-          <a href="<?= esc($item['link']) ?>"
-            class="block px-6 py-3 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-lg transition">
-            <?= esc($item['text']) ?>
-          </a>
-        <?php endforeach; ?>
-      <?php endif; ?>
+    <nav id="mobile-menu" class="md:hidden max-h-0 overflow-hidden bg-white/95 backdrop-blur-md rounded-2xl shadow-xl mx-3 sm:mx-4 transition-all duration-500 ease-in-out">
+      <div class="p-3 space-y-1">
+        <?php if (!empty($nav)): ?>
+          <?php foreach ($nav as $index => $item): ?>
+            <a href="<?= esc($item['link']) ?>"
+              class="block px-5 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-all duration-300 transform hover:translate-x-1"
+              style="transition-delay: <?= $index * 0.05 ?>s">
+              <?= esc($item['text']) ?>
+            </a>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </div>
     </nav>
   </header>
 
@@ -509,6 +485,120 @@
       </div>
     </div>
   </section>
+
+  <!-- ========== RATING FORM MODAL - UPDATED WITH NEW QUESTIONS ========== -->
+  <!-- Rating Button -->
+  <button id="openRatingModalBtn" class="fixed bottom-6 right-6 z-40 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-5 rounded-full shadow-xl transition-all duration-300 flex items-center gap-2 group">
+    <i class="fas fa-star text-yellow-300 group-hover:animate-pulse"></i>
+    <span class="hidden sm:inline">Rate Us</span>
+    <i class="fas fa-comment-dots sm:hidden"></i>
+  </button>
+
+  <!-- Rating Modal Overlay -->
+  <div id="ratingModalOverlay" class="rating-modal-overlay fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 invisible transition-all duration-300">
+    <!-- Modal Panel - with increased opacity (solid dark background) -->
+    <div id="ratingModalPanel" class="rating-modal-panel bg-gray-900/95 w-full md:max-w-lg md:rounded-2xl rounded-2xl shadow-2xl transform transition-all duration-400 ease-out translate-y-full md:translate-y-0 md:scale-95 md:opacity-0 max-w-[95%] md:max-w-lg mx-auto">
+
+      <!-- Rating Form Content -->
+      <div class="p-5 md:p-6 rating-modal-scroll overflow-y-auto max-h-[85vh]">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fas fa-star text-white-400"></i>
+            Share Your Feedback
+          </h2>
+          <button id="closeRatingModalBtn" class="text-gray-400 hover:text-white transition-colors text-2xl leading-none">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <p class="text-sm text-gray-300 mb-5 border-l-4 border-blue-500 pl-3">Your feedback helps us improve!</p>
+
+        <form id="ratingForm">
+          <!-- Question 1: Design -->
+          <div class="form-section">
+            <label class="form-label">How do you find the design of the website? <span class="required-star">*</span></label>
+            <div class="radio-group-horizontal">
+              <label class="radio-option"><input type="radio" name="design" value="Poor"> Poor</label>
+              <label class="radio-option"><input type="radio" name="design" value="Average"> Average</label>
+              <label class="radio-option"><input type="radio" name="design" value="Good"> Good</label>
+              <label class="radio-option"><input type="radio" name="design" value="Excellent"> Excellent</label>
+            </div>
+            <input type="text" id="designOther" placeholder="Other (please specify)" class="other-input mt-2">
+          </div>
+
+          <!-- Question 2: Layout clarity -->
+          <div class="form-section">
+            <label class="form-label">Is the layout clear and easy to understand? <span class="required-star">*</span></label>
+            <div class="radio-group-horizontal">
+              <label class="radio-option"><input type="radio" name="layout" value="Yes"> Yes</label>
+              <label class="radio-option"><input type="radio" name="layout" value="No"> No</label>
+              <label class="radio-option"><input type="radio" name="layout" value="Other"> Other</label>
+            </div>
+            <input type="text" id="layoutOther" placeholder="Other (please specify)" class="other-input mt-2">
+          </div>
+
+          <!-- Question 3: Load speed -->
+          <div class="form-section">
+            <label class="form-label">How fast does the website load? <span class="required-star">*</span></label>
+            <div class="radio-group-horizontal">
+              <label class="radio-option"><input type="radio" name="speed" value="Very Slow"> Very Slow</label>
+              <label class="radio-option"><input type="radio" name="speed" value="Slow"> Slow</label>
+              <label class="radio-option"><input type="radio" name="speed" value="Average"> Average</label>
+              <label class="radio-option"><input type="radio" name="speed" value="Fast"> Fast</label>
+              <label class="radio-option"><input type="radio" name="speed" value="Very Fast"> Very Fast</label>
+            </div>
+            <input type="text" id="speedOther" placeholder="Other (please specify)" class="other-input mt-2">
+          </div>
+
+          <!-- Question 4: Lag/issues -->
+          <div class="form-section">
+            <label class="form-label">Did you experience any lag or issues? <span class="required-star">*</span></label>
+            <div class="radio-group-horizontal">
+              <label class="radio-option"><input type="radio" name="issues" value="Yes"> Yes</label>
+              <label class="radio-option"><input type="radio" name="issues" value="No"> No</label>
+              <label class="radio-option"><input type="radio" name="issues" value="Other"> Other</label>
+            </div>
+            <input type="text" id="issuesOther" placeholder="Other (please specify)" class="other-input mt-2">
+          </div>
+
+          <!-- Question 5: Missing features -->
+          <div class="form-section">
+            <label class="form-label">Is there any feature missing that you expected?</label>
+            <textarea id="missingFeatures" rows="2" class="feedback-textarea" placeholder="What feature would you like to see?"></textarea>
+          </div>
+
+          <!-- Question 6: What did you NOT like? -->
+          <div class="form-section">
+            <label class="form-label">What did you NOT like about the website?</label>
+            <textarea id="dislikes" rows="2" class="feedback-textarea" placeholder="Tell us what didn't meet your expectations..."></textarea>
+          </div>
+
+          <!-- Question 7: What can we improve? -->
+          <div class="form-section">
+            <label class="form-label">What can we improve? <span class="required-star">*</span></label>
+            <div class="radio-group-horizontal mb-2">
+              <label class="radio-option"><input type="radio" name="improvement" value="Good"> Good</label>
+              <label class="radio-option"><input type="radio" name="improvement" value="Ok"> Ok</label>
+              <label class="radio-option"><input type="radio" name="improvement" value="Bad"> Bad</label>
+            </div>
+            <textarea id="improvementDetails" rows="2" class="feedback-textarea" placeholder="Please share your improvement suggestions..."></textarea>
+          </div>
+
+          <!-- Error Message -->
+          <div id="formErrorMsg" class="text-red-400 text-sm mt-2 hidden"></div>
+
+          <!-- Submit Button -->
+          <button id="submitRatingBtn" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-md mt-4">
+            Submit Feedback
+          </button>
+
+          <!-- Success Message -->
+          <div id="formSuccessMsg" class="mt-3 text-center text-sm font-medium hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <?php include("footer/footer.php"); ?>

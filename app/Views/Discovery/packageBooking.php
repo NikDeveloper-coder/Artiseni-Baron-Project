@@ -34,8 +34,29 @@
       <button id="menu-btn" class="md:hidden text-gray-700 text-xl"><i class="fas fa-bars"></i></button>
     </div>
     <!-- Mobile Dropdown Menu -->
-    <nav id="mobile-menu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden flex-col bg-white rounded-b-2xl shadow-lg">
-      <a href="<?= base_url('/') ?>" class="block px-5 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Home</a>
+    <nav id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md rounded-2xl shadow-xl mx-3 sm:mx-4 mt-2 overflow-hidden transition-all duration-300 ease-out" style="max-height: 0;">
+      <?php if (empty($nav)): ?>
+        <!-- MOBILE MENU SKELETON with 1.5s animation -->
+        <div role="status" class="space-y-2 p-3">
+          <div class="h-12 bg-gray-200 rounded-xl w-full animate-skeleton"></div>
+          <div class="h-12 bg-gray-200 rounded-xl w-full animate-skeleton"></div>
+          <div class="h-12 bg-gray-200 rounded-xl w-full animate-skeleton"></div>
+          <div class="h-12 bg-gray-200 rounded-xl w-full animate-skeleton"></div>
+          <span class="sr-only">Loading mobile menu...</span>
+        </div>
+      <?php elseif (empty($nav)): ?>
+        <a href="<?= base_url('/') ?>" class="block px-5 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-all duration-300 mx-1 my-1">
+          Home
+        </a>
+      <?php else: ?>
+        <?php foreach ($nav as $index => $item): ?>
+          <a href="<?= esc($item['link']) ?>"
+            class="block px-5 py-3.5 text-gray-800 font-semibold hover:bg-blue-50 hover:text-blue-700 rounded-xl transition-all duration-300 mx-1 my-1 transform hover:translate-x-1"
+            style="animation: slideIn 0.25s ease-out <?= $index * 0.03 ?>s forwards; opacity: 0; transform: translateX(-10px);">
+            <?= esc($item['text']) ?>
+          </a>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </nav>
   </header>
 
@@ -56,11 +77,7 @@
     <div class="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
 
       <!-- LEFT CARD: Options -->
-<<<<<<< HEAD
       <div class="lg:col-span-2 bg-gray-50 rounded-2xl p-5 sm:p-6 lg:p-7 shadow-md border border-gray-200" data-aos="fade-up" data-aos-duration="600">
-=======
-      <div class="lg:col-span-2 bg-gray-50 rounded-2xl p-5 sm:p-6 lg:p-7 shadow-md border border-gray-100" data-aos="fade-up" data-aos-duration="600">
->>>>>>> 9b670ecd226a69e2c74e4a0c515389c5192d16d8
         <div class="real-content">
           <!-- Date + availability row -->
           <div class="flex flex-wrap justify-between items-center gap-3 mb-5">

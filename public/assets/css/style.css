@@ -542,3 +542,19 @@ input[type="checkbox"]:hover {
       margin-bottom: 0.75rem;
       font-size: 0.95rem;
     }
+
+    /* Custom skeleton animation - 1.5 seconds */
+    @keyframes skeleton-pulse {
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .animate-skeleton {
+      animation: skeleton-pulse 1.5s ease-in-out infinite;
+    }

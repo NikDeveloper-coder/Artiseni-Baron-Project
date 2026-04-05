@@ -345,14 +345,14 @@
   </div>
 
   <!-- Loading Overlay -->
-  <div id="loadingOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-[60]">
+  <div id="loadingOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-60">
     <div class="bg-white rounded-2xl p-6 flex flex-col items-center gap-3">
       <div class="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
       <p class="text-gray-700 font-medium">Processing your booking...</p>
     </div>
   </div>
 
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none w-full max-w-[90%] sm:max-w-md md:max-w-lg">
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-100 pointer-events-none w-full max-w-[90%] sm:max-w-md md:max-w-lg">
     <div id="toastMessage" class="bg-gray-900 text-white px-5 py-3 rounded-xl shadow-lg opacity-0 transition-all duration-300 text-sm font-medium flex items-center gap-2 justify-center mx-auto"></div>
   </div>
 
